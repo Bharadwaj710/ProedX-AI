@@ -1,73 +1,99 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const isActiveRoute = (path) => location.pathname === path;
+  
+  const isHomePage = location.pathname === '/';
 
   return (
-    <nav className="bg-white shadow-lg fixed w-full top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex-shrink-0">
-            <Link to="/" className="flex items-center">
-              <span className="text-2xl font-bold text-black-600">Velocitix AI</span>
+    <nav 
+      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
+        isScrolled || !isHomePage ? 'bg-white border-b border-slate-200 py-4' : 'bg-transparent py-6'
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6 lg:px-12">
+        <div className="flex justify-between items-center">
+          {/* Logo */}
+          <Link to="/" className="flex items-center group">
+            <span className={`text-2xl font-bold tracking-tight transition-colors duration-300 ${
+              isScrolled || !isHomePage ? 'text-slate-900' : 'text-slate-900'
+            }`}>
+              Proedx<span className="text-blue-600">.</span>
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            <Link to="/login" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+              Login
             </Link>
+            <button
+              onClick={() => navigate('/register')}
+              className="bg-slate-900 text-white px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-slate-800 transition-all shadow-lg shadow-slate-200"
+            >
+              Sign Up
+            </button>
           </div>
 
+          {/* Mobile Menu Button */}
           <div className="md:hidden">
             <button
               onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
-              aria-expanded="false"
+              className="p-2 text-slate-600 hover:text-slate-900 focus:outline-none"
             >
-              <span className="sr-only">Open main menu</span>
-              {isMenuOpen ? (
-                <X className="block h-6 w-6" />
-              ) : (
-                <Menu className="block h-6 w-6" />
-              )}
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
       </div>
 
-      {isMenuOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white shadow-lg">
-            <Link to="/" className={`nav-link block ${isActiveRoute('/') && 'nav-link-active'}`} onClick={() => setIsMenuOpen(false)}>
-              Home
-            </Link>
-            <Link to="/features" className={`nav-link block ${isActiveRoute('/features') && 'nav-link-active'}`} onClick={() => setIsMenuOpen(false)}>
-              Features
-            </Link>
-            <Link to="/about" className={`nav-link block ${isActiveRoute('/about') && 'nav-link-active'}`} onClick={() => setIsMenuOpen(false)}>
-              About
-            </Link>
-            <Link to="/contact" className={`nav-link block ${isActiveRoute('/contact') && 'nav-link-active'}`} onClick={() => setIsMenuOpen(false)}>
-              Contact
-            </Link>
-            <div className="px-3 py-2 space-y-2">
-              <Link to="/login" 
-                className="block text-center px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors duration-200"
+      {/* Mobile Menu Dropdown */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-xl md:hidden"
+          >
+            <div className="px-6 py-8 space-y-6">
+              <Link 
+                to="/login" 
+                className="block text-lg font-medium text-slate-600 hover:text-slate-900"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Login
               </Link>
-              <Link to="/register" 
-                className="block text-center px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors duration-200"
-                onClick={() => setIsMenuOpen(false)}
+              <button
+                onClick={() => {
+                  navigate('/register');
+                  setIsMenuOpen(false);
+                }}
+                className="w-full bg-slate-900 text-white px-6 py-4 rounded-xl font-semibold text-lg"
               >
-                Sign Up
-              </Link>
+                Get Started
+              </button>
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
