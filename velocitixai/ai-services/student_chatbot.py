@@ -5,8 +5,13 @@ from dotenv import load_dotenv
 from pymongo import MongoClient
 from bson import ObjectId
 
-# Load environment variables
-load_dotenv("../server/.env")
+# Load environment variables from a stable path based on this file.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SERVER_ENV_PATH = os.path.abspath(os.path.join(BASE_DIR, "..", "server", ".env"))
+if os.path.exists(SERVER_ENV_PATH):
+    load_dotenv(SERVER_ENV_PATH)
+else:
+    load_dotenv()
 
 chatbot_bp = Blueprint("chatbot", __name__)
 
@@ -43,6 +48,7 @@ def generate():
         user_id = data.get("userId")
         course_id = data.get("courseId")
         messages = data.get("messages", [])
+        print(f"[AI-CHAT] /generate hit userId={user_id} courseId={course_id} messages={len(messages)}")
 
         if not user_id or not course_id:
             return jsonify({"reply": "Missing userId or courseId"}), 400
@@ -157,6 +163,7 @@ def suggest_questions():
         data = request.get_json()
         user_id = data.get("userId")
         course_id = data.get("courseId")
+        print(f"[AI-CHAT] /suggestions hit userId={user_id} courseId={course_id}")
 
         if not user_id or not course_id:
             return jsonify({"error": "Missing userId or courseId"}), 400
@@ -192,6 +199,7 @@ Return the questions as a clean bullet list using `•`. Do not include any expl
         raw = response.text.strip().split("\n")
         questions = [q.lstrip("-•* ").strip() for q in raw if q.strip()]
 
+        print(f"[AI-CHAT] /suggestions generated={len(questions[:5])}")
         return jsonify({ "questions": questions[:5] })
 
     except Exception as e:

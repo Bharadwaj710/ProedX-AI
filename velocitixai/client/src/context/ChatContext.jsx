@@ -21,32 +21,41 @@ export const ChatProvider = ({ children, courseId }) => {
   const sendMessageAPI = useChatBot();
   const [suggestions, setSuggestions] = useState([]);
   const [suggestionsVisible, setSuggestionsVisible] = useState(false);
+  const resolvedUserId = (() => {
+    if (user?._id || user?.id) return user._id || user.id;
+    try {
+      const stored = JSON.parse(localStorage.getItem("user") || "{}");
+      return stored?._id || stored?.id || null;
+    } catch {
+      return null;
+    }
+  })();
 
   const fetchSuggestions = async () => {
+    if (!resolvedUserId || !courseId) return;
     try {
       const res = await apiClient.post("/api/chat/suggestions", {
-        userId: user?._id || user?.id,
-        courseId, // <- received from props to ChatProvider
+        userId: resolvedUserId,
+        courseId,
       });
       const questions = Array.isArray(res.data.questions)
         ? res.data.questions
         : [];
       console.log("Fetched suggestions:", questions);
-      if (questions.length) {
-        setSuggestions(questions);
-        setSuggestionsVisible(true);
-      }
+      setSuggestions(questions);
+      setSuggestionsVisible(true);
     } catch (err) {
       console.error("Suggestion error", err.message);
+      setSuggestionsVisible(true);
     }
   };
 
   // When chat is opened
   useEffect(() => {
-    if (isOpen && messages.length === 0) {
+    if (isOpen && messages.length === 0 && resolvedUserId && courseId) {
       fetchSuggestions();
     }
-  }, [isOpen]);
+  }, [isOpen, messages.length, resolvedUserId, courseId]);
 
   // Scroll to bottom on new message
   useEffect(() => {

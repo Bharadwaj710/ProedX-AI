@@ -18,11 +18,15 @@ from generate_next_question import generate_next_question
 # =========================
 #  LOAD ENV VARIABLES
 # =========================
-# For production, load .env from same folder. For local, prefer server/.env.
-if os.path.exists("../server/.env"):
-    load_dotenv("../server/.env")
+# Resolve env path from this file location (not process CWD) so service works
+# consistently in local/prod launch commands.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SERVER_ENV_PATH = os.path.abspath(os.path.join(BASE_DIR, "..", "server", ".env"))
+
+if os.path.exists(SERVER_ENV_PATH):
+    load_dotenv(SERVER_ENV_PATH)
 else:
-    load_dotenv()  
+    load_dotenv()
 
 MONGO_CONN = os.getenv("MONGO_CONN")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
@@ -272,7 +276,7 @@ def next_question_api():
         timedOut = data.get("timedOut", False)
 
         client = MongoClient(MONGO_CONN)
-        db = client["auth_db"]
+        db = client["proedx_db"]
         sessions = db["interviewsessions"]
         courses = db["courses"]
 
@@ -499,5 +503,5 @@ def suggest_course_metadata():
 #  START SERVER (RENDER COMPATIBLE)
 # =====================================
 if __name__ == "__main__":
-    PORT = int(os.getenv("AI_PORT", 5000))
+    PORT = int(os.getenv("AI_PORT", 8000))
     app.run(host="0.0.0.0", port=PORT)
