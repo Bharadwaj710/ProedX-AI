@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   Users,
   GraduationCap,
@@ -7,6 +8,9 @@ import {
   TrendingUp,
   UserPlus,
   Building,
+  Activity,
+  ArrowRight,
+  BookOpen,
 } from "lucide-react";
 import UserList from "./UserList";
 import StudentList from "./StudentList";
@@ -15,14 +19,76 @@ import HRList from "./HRList";
 import ProfileSettings from "./ProfileSettings";
 import AdminHeader from "../../components/AdminDashboard/AdminHeader";
 import AdminSidebar from "../../components/AdminDashboard/AdminSidebar";
-import {
-  fetchOverviewStats,
-  fetchRecentNotifications,
-} from "../../services/api";
+import { fetchOverviewStats, fetchRecentNotifications } from "../../services/api";
 import RecentActivityPage from "./RecentActivityPage";
 import CourseManager from "./CourseManager";
 import HiredStudents from "./HiredStudents";
 import apiClient from "../../api/apiClient";
+
+// --- Animation Helper ---
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 15 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay },
+});
+
+// --- Theme Dictionaries ---
+const themeColors = {
+  blue: { bg: "bg-blue-50", text: "text-blue-600", border: "border-blue-100", hover: "hover:border-blue-300 hover:shadow-blue-900/5" },
+  emerald: { bg: "bg-emerald-50", text: "text-emerald-600", border: "border-emerald-100", hover: "hover:border-emerald-300 hover:shadow-emerald-900/5" },
+  violet: { bg: "bg-violet-50", text: "text-violet-600", border: "border-violet-100", hover: "hover:border-violet-300 hover:shadow-violet-900/5" },
+  orange: { bg: "bg-orange-50", text: "text-orange-600", border: "border-orange-100", hover: "hover:border-orange-300 hover:shadow-orange-900/5" },
+};
+
+// --- Reusable Premium Components ---
+const StatCard = ({ title, value, icon: Icon, change, colorKey = "blue", onClick, delay }) => {
+  const theme = themeColors[colorKey];
+  return (
+    <motion.div 
+      {...fadeUp(delay)}
+      onClick={onClick}
+      className={`bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm cursor-pointer transition-all duration-300 group ${theme.hover} hover:-translate-y-0.5`}
+    >
+      <div className="flex justify-between items-start">
+        <div>
+          <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">{title}</p>
+          <h3 className="text-3xl font-bold text-slate-900 tracking-tight mb-2">{value}</h3>
+          {change && (
+            <div className="flex items-center gap-1.5">
+              <span className={`inline-flex items-center gap-0.5 text-xs font-bold px-1.5 py-0.5 rounded-md ${change > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+                <TrendingUp size={12} className={change < 0 ? "rotate-180" : ""} />
+                {change > 0 ? "+" : ""}{change}%
+              </span>
+              <span className="text-xs font-medium text-slate-400">vs last month</span>
+            </div>
+          )}
+        </div>
+        <div className={`p-3.5 rounded-xl ${theme.bg} ${theme.text} transition-transform duration-300 group-hover:scale-110`}>
+          <Icon size={22} strokeWidth={2.5} />
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+const QuickAction = ({ icon: Icon, title, description, onClick, colorKey = "blue", delay }) => {
+  const theme = themeColors[colorKey];
+  return (
+    <motion.button 
+      {...fadeUp(delay)}
+      onClick={onClick}
+      className="flex items-start gap-4 p-5 bg-white border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300 text-left group w-full"
+    >
+      <div className={`p-3 rounded-xl ${theme.bg} ${theme.text} group-hover:bg-slate-900 group-hover:text-white transition-colors duration-300 flex-shrink-0`}>
+        <Icon size={20} strokeWidth={2.5} />
+      </div>
+      <div className="flex-1 min-w-0">
+        <h4 className="text-sm font-bold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">{title}</h4>
+        <p className="text-xs font-medium text-slate-500 leading-relaxed">{description}</p>
+      </div>
+    </motion.button>
+  );
+};
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -31,6 +97,7 @@ const Dashboard = () => {
   const [selectedUser, setSelectedUser] = useState(null);
   const [selectedRole, setSelectedRole] = useState("all");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  
   const [dashboardStats, setDashboardStats] = useState({
     totalUsers: 0,
     activeStudents: 0,
@@ -60,31 +127,26 @@ const Dashboard = () => {
       try {
         const res = await apiClient.get(`/admin/recent-activity`);
         setRecentActivity(res.data);
-      } catch (err) {
-        // Optionally handle error
-      }
+      } catch (err) {}
     };
     fetchRecentActivity();
   }, []);
 
+  // Event Listeners for Navigation
   useEffect(() => {
-    const handleNavigate = () => setActiveTab("recent-activity");
-    window.addEventListener("navigateToRecentActivity", handleNavigate);
-    return () =>
-      window.removeEventListener("navigateToRecentActivity", handleNavigate);
-  }, []);
+    const handleNavigateActivity = () => setActiveTab("recent-activity");
+    const handleNavigateSettings = () => setActiveTab("settings");
+    const handleNavigateOverview = () => setActiveTab("overview");
 
-  useEffect(() => {
-    const listener = () => setActiveTab("settings");
-    window.addEventListener("navigateToSettings", listener);
-    return () => window.removeEventListener("navigateToSettings", listener);
-  }, []);
+    window.addEventListener("navigateToRecentActivity", handleNavigateActivity);
+    window.addEventListener("navigateToSettings", handleNavigateSettings);
+    window.addEventListener("navigateToOverview", handleNavigateOverview);
 
-  useEffect(() => {
-    const handleNavigate = () => setActiveTab("overview");
-    window.addEventListener("navigateToOverview", handleNavigate);
-    return () =>
-      window.removeEventListener("navigateToOverview", handleNavigate);
+    return () => {
+      window.removeEventListener("navigateToRecentActivity", handleNavigateActivity);
+      window.removeEventListener("navigateToSettings", handleNavigateSettings);
+      window.removeEventListener("navigateToOverview", handleNavigateOverview);
+    };
   }, []);
 
   useEffect(() => {
@@ -101,7 +163,7 @@ const Dashboard = () => {
       })
       .catch((err) => {
         setStatsError("Failed to load stats");
-        console.error("Failed to fetch overview stats:", err);
+        console.error(err);
       })
       .finally(() => setStatsLoading(false));
   }, []);
@@ -116,6 +178,7 @@ const Dashboard = () => {
     };
     setSelectedRole(filterStates[filterType]);
   };
+
   useEffect(() => {
     const reloadHandler = () => {
       if (activeTab === "overview") {
@@ -134,105 +197,19 @@ const Dashboard = () => {
           .finally(() => setStatsLoading(false));
       }
     };
-
     window.addEventListener("reloadOverview", reloadHandler);
     return () => window.removeEventListener("reloadOverview", reloadHandler);
   }, [activeTab]);
 
-  const StatCard = ({
-    title,
-    value,
-    icon: Icon,
-    change,
-    color = "blue",
-    onClick,
-  }) => (
-    <div
-      className="bg-white p-4 sm:p-6 rounded-xl shadow-sm border hover:shadow-md cursor-pointer transition-all duration-200 transform hover:-translate-y-1 select-none"
-      onClick={onClick}
-    >
-      <div className="flex items-center justify-between">
-        <div className="space-y-1 sm:space-y-2">
-          <p className="text-sm text-gray-600 line-clamp-1">{title}</p>
-          <p className="text-2xl sm:text-3xl font-bold text-gray-900">
-            {value}
-          </p>
-          {change && (
-            <p
-              className={`text-xs sm:text-sm mt-1 flex items-center ${
-                change > 0 ? "text-green-600" : "text-red-600"
-              }`}
-            >
-              <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-              {change > 0 ? "+" : ""}
-              {change}% from last month
-            </p>
-          )}
-        </div>
-        <div
-          className={`p-2 sm:p-3 rounded-full bg-${color}-100 flex-shrink-0 ml-2`}
-        >
-          <Icon className={`h-8 w-8 text-${color}-600`} />
-        </div>
-      </div>
-    </div>
-  );
-
-  const QuickAction = ({ icon: Icon, title, description, onClick, color }) => {
-    const colorMap = {
-      blue: "from-blue-50 to-blue-100 border-blue-200 hover:from-blue-100 hover:to-blue-200",
-      green:
-        "from-green-50 to-green-100 border-green-200 hover:from-green-100 hover:to-green-200",
-      yellow:
-        "from-yellow-50 to-yellow-100 border-yellow-200 hover:from-yellow-100 hover:to-yellow-200",
-      purple:
-        "from-purple-50 to-purple-100 border-purple-200 hover:from-purple-100 hover:to-purple-200",
-      orange:
-        "from-orange-50 to-orange-100 border-orange-200 hover:from-orange-100 hover:to-orange-200",
-    };
-
-    const iconColors = {
-      blue: "text-blue-600 group-hover:text-blue-700",
-      green: "text-green-600 group-hover:text-green-700",
-      yellow: "text-yellow-600 group-hover:text-yellow-700",
-      purple: "text-purple-600 group-hover:text-purple-700",
-      orange: "text-orange-600 group-hover:text-orange-700",
-    };
-
-    return (
-      <button
-        onClick={onClick}
-        className={`group flex items-center p-4 bg-gradient-to-br ${colorMap[color]} border rounded-lg transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 transform relative overflow-hidden w-full`}
-      >
-        <div
-          className={`flex items-center justify-center transition-transform duration-300 group-hover:scale-110 relative z-10`}
-        >
-          <Icon
-            className={`h-8 w-8 mr-3 transition-colors duration-300 ${iconColors[color]}`}
-          />
-          <div className="text-left">
-            <div
-              className={`font-semibold text-gray-900 transition-colors duration-300 group-hover:text-gray-800`}
-            >
-              {title}
-            </div>
-            <div className="text-sm text-gray-600 group-hover:text-gray-700 transition-colors duration-300">
-              {description}
-            </div>
-          </div>
-        </div>
-      </button>
-    );
-  };
-
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#F8F9FA] font-sans text-slate-900">
       <AdminHeader
         notifications={notifications}
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
       />
-      <div className="flex h-[calc(100vh-4rem)]">
+      <div className="flex h-[calc(100vh-4rem)] overflow-hidden">
+        
         <div className="md:relative md:block">
           <AdminSidebar
             activeTab={activeTab}
@@ -247,134 +224,157 @@ const Dashboard = () => {
           />
         </div>
 
-        <main
-          className={`flex-1 overflow-y-auto transition-all duration-300 ease-in-out ${
-            sidebarOpen ? "md:pl-64" : ""
-          } w-full p-4 md:p-6 pb-16`}
-        >
+        <main className={`flex-1 overflow-y-auto transition-all duration-300 ease-in-out ${sidebarOpen ? "md:pl-64" : ""} w-full p-6 md:p-10 pb-20`}>
+          
           {activeTab === "overview" && (
-            <div className="space-y-4 md:space-y-6">
+            <div className="max-w-7xl mx-auto space-y-10">
+              
+              {/* Header */}
+              <motion.div {...fadeUp(0)}>
+                <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">Platform Overview</h1>
+                <p className="text-sm text-slate-500">Monitor key metrics, manage users, and track recent system activity.</p>
+              </motion.div>
+
               {statsError && (
-                <div className="text-red-500 text-sm">{statsError}</div>
+                <div className="p-4 bg-red-50 text-red-600 text-sm font-medium rounded-xl border border-red-100">
+                  {statsError}
+                </div>
               )}
+
               {statsLoading ? (
-                <div className="text-center py-8">Loading stats...</div>
+                <div className="flex flex-col items-center justify-center py-20">
+                  <div className="w-8 h-8 border-2 border-slate-300 border-t-blue-600 rounded-full animate-spin mb-4" />
+                  <p className="text-sm font-medium text-slate-500">Loading platform metrics...</p>
+                </div>
               ) : (
                 <>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+                  {/* Stats Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
                     <StatCard
                       title="Total Users"
                       value={dashboardStats.totalUsers ?? 0}
                       icon={Users}
                       change={12.5}
-                      color="blue"
+                      colorKey="blue"
                       onClick={() => handleCardClick("total")}
+                      delay={0.05}
                     />
                     <StatCard
                       title="Active Students"
                       value={dashboardStats.activeStudents ?? 0}
                       icon={GraduationCap}
                       change={8.3}
-                      color="green"
+                      colorKey="emerald"
                       onClick={() => setActiveTab("students")}
+                      delay={0.1}
                     />
                     <StatCard
                       title="Partner Colleges"
                       value={dashboardStats.partnerColleges ?? 0}
-                      icon={GraduationCap}
+                      icon={Building}
                       change={15.2}
-                      color="purple"
+                      colorKey="violet"
                       onClick={() => setActiveTab("colleges")}
+                      delay={0.15}
                     />
                     <StatCard
                       title="Active HRs"
                       value={dashboardStats.activeHRs ?? 0}
                       icon={Briefcase}
                       change={22.1}
-                      color="orange"
+                      colorKey="orange"
                       onClick={() => setActiveTab("hrs")}
+                      delay={0.2}
                     />
                   </div>
 
-                  <div className="bg-white p-6 rounded-xl border">
-                    <h3 className="text-lg font-semibold mb-4">
-                      Quick Actions
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <QuickAction
-                        icon={Users}
-                        title="View User Details"
-                        description="Manage user accounts"
-                        onClick={() => {
-                          setActiveTab("users");
-                          setSelectedRole("all");
-                        }}
-                        color="green"
-                      />
-                      <QuickAction
-                        icon={UserPlus}
-                        title="Student Details"
-                        description="Course and college info"
-                        onClick={() => setActiveTab("students")}
-                        color="blue"
-                      />
-                      <QuickAction
-                        icon={Building}
-                        title="Course Content"
-                        description="Manage courses and content"
-                        onClick={() => setActiveTab("courses")}
-                        color="purple"
-                      />
+                  {/* Main Grid Layout for Actions & Activity */}
+                  <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-8">
+                    
+                    {/* Left: Quick Actions */}
+                    <div className="space-y-5">
+                      <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <Activity size={18} className="text-slate-400"/> Workspace Actions
+                      </h2>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <QuickAction
+                          icon={Users}
+                          title="User Management"
+                          description="View and manage all platform accounts, roles, and permissions."
+                          onClick={() => { setActiveTab("users"); setSelectedRole("all"); }}
+                          colorKey="emerald"
+                          delay={0.25}
+                        />
+                        <QuickAction
+                          icon={UserPlus}
+                          title="Student Directory"
+                          description="Access detailed student profiles, college info, and progress."
+                          onClick={() => setActiveTab("students")}
+                          colorKey="blue"
+                          delay={0.3}
+                        />
+                        <QuickAction
+                          icon={BookOpen}
+                          title="Course Content"
+                          description="Create, edit, and organize learning paths and video modules."
+                          onClick={() => setActiveTab("courses")}
+                          colorKey="violet"
+                          delay={0.35}
+                        />
+                        <QuickAction
+                          icon={Building}
+                          title="College Network"
+                          description="Manage university partnerships and organizational structures."
+                          onClick={() => setActiveTab("colleges")}
+                          colorKey="orange"
+                          delay={0.4}
+                        />
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="bg-white p-6 rounded-xl border">
-                    <h3 className="text-lg font-semibold mb-4">
-                      Recent Activity
-                    </h3>
-                    <div className="space-y-3">
-                      {notifications.slice(0, 4).map((notification, index) => (
-                        <div
-                          key={notification._id || index}
-                          className="flex items-center p-3 bg-gray-50 rounded-lg"
-                        >
-                          <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                          <div>
-                            <p className="text-sm text-gray-800 break-words">
-                              {notification.message}
-                            </p>
-                            <p className="text-xs text-gray-500 mt-1">
-                              {new Date(
-                                notification.createdAt
-                              ).toLocaleString()}
-                            </p>
+                    {/* Right: Activity Timeline */}
+                    <div className="space-y-5">
+                      <div className="flex items-center justify-between">
+                        <h2 className="text-lg font-bold text-slate-900">Recent Activity</h2>
+                        {notifications.length > 5 && (
+                          <button onClick={() => setActiveTab("recent-activity")} className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+                            View All <ArrowRight size={12}/>
+                          </button>
+                        )}
+                      </div>
+                      
+                      <motion.div {...fadeUp(0.45)} className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm">
+                        {notifications.length === 0 ? (
+                          <p className="text-sm text-slate-500 text-center py-6">No recent activity detected.</p>
+                        ) : (
+                          <div className="relative pl-3 border-l-2 border-slate-100 space-y-6">
+                            {notifications.slice(0, 5).map((notification, index) => (
+                              <div key={notification._id || index} className="relative">
+                                {/* Timeline Dot */}
+                                <div className="absolute -left-[17px] top-1.5 w-2.5 h-2.5 bg-blue-500 rounded-full ring-4 ring-white" />
+                                <div className="pl-4">
+                                  <p className="text-[13px] font-medium text-slate-800 leading-snug break-words">
+                                    {notification.message}
+                                  </p>
+                                  <p className="text-[11px] font-semibold text-slate-400 mt-1 uppercase tracking-wider">
+                                    {new Date(notification.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                                  </p>
+                                </div>
+                              </div>
+                            ))}
                           </div>
-                        </div>
-                      ))}
-                      {notifications.length > 4 && (
-                        <button
-                          onClick={() => setActiveTab("recent-activity")}
-                          className="text-blue-600 text-sm mt-2 underline"
-                        >
-                          View More
-                        </button>
-                      )}
+                        )}
+                      </motion.div>
                     </div>
+
                   </div>
                 </>
               )}
             </div>
           )}
 
-          {activeTab === "users" && (
-            <UserList
-              setShowUserModal={setShowUserModal}
-              setSelectedUser={setSelectedUser}
-              showUserModal={showUserModal}
-              selectedUser={selectedUser}
-              selectedRole={selectedRole}
-            />
-          )}
+          {/* Other Tabs Rendering */}
+          {activeTab === "users" && <UserList setShowUserModal={setShowUserModal} setSelectedUser={setSelectedUser} showUserModal={showUserModal} selectedUser={selectedUser} selectedRole={selectedRole} />}
           {activeTab === "students" && <StudentList />}
           {activeTab === "colleges" && <Colleges />}
           {activeTab === "hrs" && <HRList />}
@@ -382,6 +382,7 @@ const Dashboard = () => {
           {activeTab === "recent-activity" && <RecentActivityPage />}
           {activeTab === "courses" && <CourseManager />}
           {activeTab === "hired" && <HiredStudents />}
+
         </main>
       </div>
     </div>

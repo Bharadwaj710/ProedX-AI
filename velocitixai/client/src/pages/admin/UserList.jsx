@@ -1,14 +1,21 @@
 import React, { useState, useEffect } from "react";
-import {
-  Search,
-  UserPlus,
-  Edit3,
-  Trash2,
-  CheckCircle,
-  XCircle,
-} from "lucide-react";
+import { Search, Edit3, Trash2, ChevronDown, UserX } from "lucide-react";
 import EditUser from "./EditUser";
 import { fetchUsers, updateUser, deleteUser } from "../../services/api";
+import { motion, AnimatePresence } from "framer-motion";
+
+// --- Animation Helper ---
+const fadeUp = {
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.3 },
+};
+
+// --- Helpers ---
+const getInitials = (name) => {
+  if (!name) return "U";
+  return name.substring(0, 2).toUpperCase();
+};
 
 const UserList = ({
   setShowUserModal,
@@ -35,7 +42,7 @@ const UserList = ({
         setUsers(res.data);
         setError(null);
       })
-      .catch(() => setError("Failed to fetch users"))
+      .catch(() => setError("Failed to fetch users. Please try refreshing."))
       .finally(() => setLoading(false));
   }, []);
 
@@ -51,160 +58,196 @@ const UserList = ({
     const user = users.find((u) => u._id === userId);
     if (!user) return;
     try {
-      setLoading(true);
+      // Optimistic update for snappier UI
+      setUsers(users.map((u) => (u._id === userId ? { ...u, role: newRole } : u)));
       const { data } = await updateUser(userId, { ...user, role: newRole });
       setUsers(users.map((u) => (u._id === userId ? data : u)));
     } catch {
-      setError("Failed to update user role");
-    } finally {
-      setLoading(false);
+      setError("Failed to update user role.");
+      setUsers([...users]); // Revert on fail
     }
   };
 
-  const handleStatusChange = (userId, newStatus) => {
-    // Implement if status is part of user schema and backend
-  };
-
   const handleDeleteUser = async (userId) => {
-    if (!window.confirm("Are you sure you want to delete this user?")) return;
+    if (!window.confirm("Are you sure you want to permanently delete this user?")) return;
     try {
-      setLoading(true);
-      const res = await deleteUser(userId);
-      console.log('Delete user response:', res.data);
-      setUsers(users.filter((u) => u._id !== userId));
+      setUsers(users.filter((u) => u._id !== userId)); // Optimistic UI
+      await deleteUser(userId);
       setError(null);
     } catch (err) {
-      if (err.response && err.response.status === 404) {
-        setError("User not found (404)");
-      } else {
-        setError("Failed to delete the user. Server error.");
-      }
-      console.error('Delete user error:', err);
-    } finally {
-      setLoading(false);
+      setError(err.response?.status === 404 ? "User not found (404)" : "Failed to delete the user. Server error.");
+      setUsers([...users]); // Revert on fail
     }
   };
 
   const handleSave = async (userData) => {
     if (!userData._id) return;
     try {
-      setLoading(true);
       const { data } = await updateUser(userData._id, userData);
       setUsers(users.map((u) => (u._id === userData._id ? data : u)));
       setShowUserModal(false);
       setSelectedUser(null);
       setError(null);
     } catch {
-      setError("Failed to update user");
-    } finally {
-      setLoading(false);
+      setError("Failed to update user details.");
     }
   };
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white p-6 rounded-xl shadow-sm border">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
-          <div className="flex items-center space-x-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search users..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <select
-              value={currentRole}
-              onChange={(e) => setCurrentRole(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="all">All Roles</option>
-              <option value="student">Students</option>
-              <option value="college">Colleges</option>
-              <option value="hr">HRs</option>
-              <option value="admin">Admins</option>
-            </select>
-          </div>
+    <motion.div {...fadeUp} className="space-y-6">
+      
+      {/* --- Control Bar (Search & Filter) --- */}
+      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <input
+            type="text"
+            placeholder="Search by name or email..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
+          />
+        </div>
+        <div className="relative min-w-[160px]">
+          <select
+            value={currentRole}
+            onChange={(e) => setCurrentRole(e.target.value)}
+            className="w-full appearance-none pl-4 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none cursor-pointer"
+          >
+            <option value="all">All Roles</option>
+            <option value="student">Students</option>
+            <option value="college">Colleges</option>
+            <option value="hr">HR Partners</option>
+            <option value="admin">Administrators</option>
+          </select>
+          <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
         </div>
       </div>
 
-      {error && <div className="text-red-500 text-sm px-6">{error}</div>}
-      {loading ? (
-        <div className="text-center py-8">Loading...</div>
-      ) : (
-        <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Name
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Email
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Role
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    isAdmin
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                {filteredUsers.map((user) => (
-                  <tr key={user._id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">{user.name}</td>
-                    <td className="px-6 py-4">{user.email}</td>
-                    <td className="px-6 py-4">
-                      <select
-                        value={user.role}
-                        onChange={(e) =>
-                          handleRoleChange(user._id, e.target.value)
-                        }
-                        className="text-sm border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      >
-                        <option value="student">Student</option>
-                        <option value="college">College</option>
-                        <option value="hr">HR</option>
-                        <option value="admin">Admin</option>
-                      </select>
-                    </td>
-                    <td className="px-6 py-4">{user.isAdmin ? "Yes" : "No"}</td>
-                    <td className="px-6 py-4 text-sm font-medium">
-                      <div className="flex items-center space-x-2">
-                        <button
-                          onClick={() => {
-                            setSelectedUser(user);
-                            setShowUserModal(true);
-                          }}
-                          className="text-blue-600 hover:text-blue-900"
-                        >
-                          <Edit3 className="h-4 w-4" />
-                        </button>
-                        <button
-                          onClick={() => handleDeleteUser(user._id)}
-                          className="text-red-600 hover:text-red-900"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                        {/* Add status actions if needed */}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      {error && (
+        <div className="p-4 bg-red-50 text-red-600 text-sm font-medium rounded-xl border border-red-100">
+          {error}
         </div>
       )}
 
+      {/* --- Data Table --- */}
+      {loading ? (
+        <div className="flex flex-col items-center justify-center py-20 bg-white border border-slate-200/80 rounded-2xl shadow-sm">
+          <div className="w-8 h-8 border-2 border-slate-300 border-t-blue-600 rounded-full animate-spin mb-4" />
+          <p className="text-sm font-medium text-slate-500">Loading user database...</p>
+        </div>
+      ) : (
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          {filteredUsers.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-24 text-center px-6">
+              <div className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mb-4 border border-slate-100">
+                <UserX size={20} className="text-slate-400" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1">No users found</h3>
+              <p className="text-sm text-slate-500">Try adjusting your search or role filters.</p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-50/50 border-b border-slate-200/80">
+                    <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">User</th>
+                    <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Contact</th>
+                    <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Platform Role</th>
+                    <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Access</th>
+                    <th className="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  <AnimatePresence>
+                    {filteredUsers.map((user) => (
+                      <motion.tr 
+                        key={user._id} 
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="hover:bg-slate-50/50 transition-colors group"
+                      >
+                        {/* Name & Avatar */}
+                        <td className="px-6 py-4">
+                          <div className="flex items-center gap-3">
+                            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-900 to-blue-950 flex items-center justify-center text-white text-xs font-bold flex-shrink-0 shadow-sm">
+                              {getInitials(user.name)}
+                            </div>
+                            <div>
+                              <p className="text-sm font-bold text-slate-900">{user.name}</p>
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* Email */}
+                        <td className="px-6 py-4">
+                          <p className="text-sm text-slate-500">{user.email}</p>
+                        </td>
+
+                        {/* Role Select Dropdown (Unified Navy Tint) */}
+                        <td className="px-6 py-4">
+                          <div className="relative inline-block">
+                            <select
+                              value={user.role}
+                              onChange={(e) => handleRoleChange(user._id, e.target.value)}
+                              className="appearance-none text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 pr-7 rounded-md border outline-none cursor-pointer transition-colors bg-blue-50 text-blue-900 border-blue-200/60 hover:bg-blue-100/50 hover:border-blue-300"
+                            >
+                              <option value="student">Student</option>
+                              <option value="college">College</option>
+                              <option value="hr">HR</option>
+                              <option value="admin">Admin</option>
+                            </select>
+                            <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 h-3 w-3 opacity-50 pointer-events-none text-blue-900" />
+                          </div>
+                        </td>
+
+                        {/* Admin Badge */}
+                        <td className="px-6 py-4">
+                          {user.isAdmin ? (
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-blue-950 text-white shadow-sm border border-blue-950">
+                              Admin
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-slate-50 text-slate-500 border border-slate-200">
+                              Standard
+                            </span>
+                          )}
+                        </td>
+
+                        {/* Actions */}
+                        <td className="px-6 py-4 text-right">
+                          <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button
+                              onClick={() => {
+                                setSelectedUser(user);
+                                setShowUserModal(true);
+                              }}
+                              className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                              title="Edit User"
+                            >
+                              <Edit3 size={16} />
+                            </button>
+                            <button
+                              onClick={() => handleDeleteUser(user._id)}
+                              className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                              title="Delete User"
+                            >
+                              <Trash2 size={16} />
+                            </button>
+                          </div>
+                        </td>
+                      </motion.tr>
+                    ))}
+                  </AnimatePresence>
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* --- Modals --- */}
       {showUserModal && (
         <EditUser
           user={selectedUser}
@@ -215,7 +258,7 @@ const UserList = ({
           onSave={handleSave}
         />
       )}
-    </div>
+    </motion.div>
   );
 };
 
