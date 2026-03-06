@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import StackedDashboardPreview from "./StackedDashboardPreview";
 
 const Hero = ({ handleNavigation }) => {
   const containerVariants = {
@@ -15,107 +16,120 @@ const Hero = ({ handleNavigation }) => {
   
   return (
     
-<section className="relative overflow-hidden bg-white min-h-[90vh] flex items-center">      {/* Subtle Background Grid */}
+<section className="relative overflow-hidden bg-white min-h-[90vh] flex items-center pt-20 lg:pt-0">
+      {/* Architectural Grid Background */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none opacity-[0.025]"
+        className="absolute inset-0 z-0 pointer-events-none"
         style={{
-          backgroundImage:
-            "radial-gradient(#000 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
+          backgroundImage: `
+            linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+            linear-gradient(to bottom, #e5e7eb 1px, transparent 1px)
+          `,
+          backgroundSize: "80px 80px",
+          opacity: 0.05,
         }}
       />
 
-      {/* Ambient Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[500px] pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-1/4 w-[500px] h-[500px] bg-blue-500/10 blur-[120px] rounded-full" />
-        <div className="absolute top-[0%] right-1/4 w-[400px] h-[400px] bg-violet-500/10 blur-[120px] rounded-full" />
-      </div>
+      {/* Large Abstract Gradient Shape (Stripe-inspired) */}
+      <div 
+        className="absolute top-[-200px] right-[-300px] w-[900px] h-[900px] bg-gradient-to-br from-blue-500 via-violet-500 to-indigo-400 opacity-30 blur-[120px] rounded-full z-0 pointer-events-none"
+      />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12 text-center">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="max-w-3xl mx-auto"
-        >
-          {/* Micro Label */}
+      {/* Ambient Glow Accent */}
+      <div 
+        className="absolute top-[20%] left-[40%] w-[600px] h-[600px] bg-blue-500/10 blur-3xl rounded-full z-0 pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          
+          {/* Left Column: Content */}
           <motion.div
-            variants={itemVariants}
-            className="inline-flex items-center px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200 mb-8"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col items-start text-left"
           >
-            <span className="text-xs font-medium tracking-widest uppercase text-blue-600">
-              AI Career Platform
-            </span>
+            {/* Micro Label */}
+            <motion.div
+              variants={itemVariants}
+              className="inline-flex items-center px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200 mb-8"
+            >
+              <span className="text-sm font-semibold tracking-widest uppercase text-blue-600">
+                AI Career Platform
+              </span>
+            </motion.div>
+
+            {/* Headline */}
+            <motion.h1
+              variants={itemVariants}
+              className="text-6xl md:text-7xl font-semibold tracking-tight text-slate-900 leading-[1.05] mb-8"
+            >
+              Prepare smarter. <br className="hidden md:block" />
+              <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+                Get hired faster.
+              </span>
+            </motion.h1>
+
+            {/* Subheading */}
+            <motion.p
+              variants={itemVariants}
+              className="text-lg text-slate-600 leading-relaxed max-w-xl mb-12"
+            >
+              Proedx helps students assess their skills, practice real interview scenarios,
+              and track job readiness — all in one structured AI-powered platform.
+            </motion.p>
+
+            {/* Buttons */}
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
+            >
+              <button
+                onClick={() => handleNavigation("/register")}
+                className="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-blue-600 to-violet-600 text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center group"
+              >
+                Get Started
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+
+              <button
+                onClick={() => handleNavigation("/login")}
+                className="w-full sm:w-auto px-10 py-4 bg-white text-slate-900 border border-slate-200 rounded-xl font-semibold hover:bg-slate-50 transition-all shadow-sm"
+              >
+                Sign In
+              </button>
+            </motion.div>
           </motion.div>
 
-          {/* Headline */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-5xl md:text-7xl font-semibold tracking-tight text-slate-900 leading-[1.05] mb-8"
-          >
-            Prepare smarter. <br className="hidden md:block" />
-            <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
-              Get hired faster.
-            </span>
-          </motion.h1>
-
-          {/* Subheading */}
-          <motion.p
-            variants={itemVariants}
-            className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-12"
-          >
-            Proedx helps students assess their skills, practice real interview scenarios,
-            and track job readiness — all in one structured AI-powered platform.
-          </motion.p>
-
-          {/* Buttons */}
+          {/* Right Column: Interactive Stacked Preview */}
           <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative lg:block"
           >
-            <button
-              onClick={() => handleNavigation("/register")}
-              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-blue-600 to-violet-600 text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-xl shadow-blue-200 flex items-center justify-center group"
-            >
-              Get Started
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
-
-            <button
-              onClick={() => handleNavigation("/login")}
-              className="w-full sm:w-auto px-8 py-4 bg-white text-slate-900 border border-slate-200 rounded-xl font-semibold hover:bg-slate-50 transition-all"
-            >
-              Already a user? Sign In
-            </button>
+            <StackedDashboardPreview />
           </motion.div>
-        </motion.div>
+
+        </div>
       </div>
+
+      {/* Scroll Indicator (Hidden on small screens in split layout to avoid clutter) */}
       <motion.div
-  initial={{ opacity: 0 }}
-  animate={{ opacity: 1 }}
-  transition={{ delay: 1.2, duration: 0.8 }}
-  className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center z-10"
->
-  {/* Outer Capsule */}
-  <div className="relative w-[22px] h-[38px] border border-slate-300 rounded-full flex items-start justify-center p-1">
-    
-    {/* Animated Dot */}
-    <motion.div
-      animate={{ y: [0, 12, 0] }}
-      transition={{
-        duration: 2,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-      className="w-1.5 h-1.5 rounded-full bg-gradient-to-b from-blue-600 to-violet-600"
-    />
-  </div>
-
-  {/* Subtle Label */}
-  <span className="mt-3 text-xs tracking-widest uppercase text-slate-400">
-    Scroll To Explore
-  </span>
-</motion.div>
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
+        className="absolute bottom-10 left-12 hidden lg:flex flex-col items-center z-10"
+      >
+        <div className="relative w-[22px] h-[38px] border border-slate-300 rounded-full flex items-start justify-center p-1">
+          <motion.div
+            animate={{ y: [0, 12, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="w-1.5 h-1.5 rounded-full bg-gradient-to-b from-blue-600 to-violet-600"
+          />
+        </div>
+      </motion.div>
     </section>
   );
 };

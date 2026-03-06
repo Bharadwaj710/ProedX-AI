@@ -1,44 +1,56 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import apiClient from "../../api/apiClient";
 import { useNavigate, useLocation } from "react-router-dom";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Sparkles, Target, Briefcase, BookOpen, CheckCircle, ExternalLink, AlertCircle } from "lucide-react";
 import { useNotification } from "../../context/NotificationContext";
 import { ensureAbsoluteUrl } from "../../utils/urlHelper";
+import { motion, AnimatePresence } from "framer-motion";
+
+// --- Animation & Styling Helpers ---
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 15 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay },
+});
+
+const cardBaseClass = "bg-white border border-slate-200/60 rounded-2xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]";
+
+const formatArray = (value) => {
+  if (Array.isArray(value)) return value;
+  if (typeof value === "string") return value.split(",").map(s => s.trim());
+  return [];
+};
 
 const StudentCourses = () => {
   const user = JSON.parse(localStorage.getItem("user")) || {};
   const studentId = user.id || user._id;
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { addNotification, notifications, removeNotification } = useNotification();
+  
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [enrolledCourses, setEnrolledCourses] = useState([]);
   const [recommendedCourses, setRecommendedCourses] = useState([]);
-  // previousCourses will store the IDs of courses from the last successful fetch
-  // This is crucial for detecting *newly added* recommendations.
   const [previousCourses, setPreviousCourses] = useState([]);
   const [profile, setProfile] = useState(null);
-  const [studentDoc, setStudentDoc] = useState(null); // For checking if details are incomplete
+  const [studentDoc, setStudentDoc] = useState(null);
   const [enrollLoading, setEnrollLoading] = useState("");
   const [showDetailsModal, setShowDetailsModal] = useState(false);
-  const { addNotification, notifications, removeNotification } =
-    useNotification();
+  const [refreshing, setRefreshing] = useState(false);
+  const [highlightedCourse, setHighlightedCourse] = useState(null);
+  
   const [loadingMessageIndex, setLoadingMessageIndex] = useState(0);
   const loadingMessages = [
-    "Analyzing your responses with our AI engine... 🧠",
-    "Extracting key skills from your answers... ✍️",
-    "Matching your interests to relevant domains... 🔍",
-    "Scanning your video for communication cues... 🎥",
-    "Finding the best YouTube courses for you... 📚",
-    "Running a few AI models in the background... 🤖",
-    "Summarizing your profile insights... 📊",
-    "Almost there... Just fine-tuning the results! 🛠️",
-    "Thank you for being patient. Smart things take time! ⏳",
+    "Analyzing your responses with our AI engine...",
+    "Extracting key skills from your profile...",
+    "Matching your interests to relevant domains...",
+    "Finding the best learning paths for you...",
+    "Running proficiency models in the background...",
+    "Almost there... fine-tuning the results!"
   ];
-  const [isProcessed, setIsProcessed] = useState(true); // assume processed by default
-  const [refreshing, setRefreshing] = useState(false);
-  const navigate = useNavigate();
 
   const courseRefs = useRef({});
-  const location = useLocation();
 
   const fieldLabels = {
     domain: "Domain",
@@ -51,81 +63,52 @@ const StudentCourses = () => {
 
   const removeNotificationByCourseId = async (courseId) => {
     try {
-      await apiClient.delete(
-        `/api/notifications/remove/${studentId}/${courseId}`
-      );
-      // No need to update context as your navbar fetches directly from backend on mount
+      await apiClient.delete(`/api/notifications/remove/${studentId}/${courseId}`);
     } catch (err) {
       console.error("Error removing notification", err);
     }
   };
 
+  // Redirect modal logic
   useEffect(() => {
     if (showDetailsModal) {
-      const timeout = setTimeout(() => {
-        navigate("/student/details");
-      }, 5000); // 5 seconds
-
-      return () => clearTimeout(timeout); // Cleanup if component unmounts or modal closes
+      const timeout = setTimeout(() => navigate("/student/details"), 5000);
+      return () => clearTimeout(timeout);
     }
-  }, [showDetailsModal, navigate]); // Added navigate to dependency array
+  }, [showDetailsModal, navigate]);
 
-  // Fetch enrolled and recommended courses
-  // The `triggerNotifications` flag determines if new course notifications should be sent.
-  // It's true for manual refresh, but false for initial load.
   const fetchCourses = async (triggerNotifications = false) => {
     setLoading(true);
     setError("");
     try {
-      // Fetch current recommendations
-      const recRes = await apiClient.get(
-        `/api/recommendations/${studentId}${
-          triggerNotifications ? "?refresh=1" : ""
-        }`
-      );
+      const recRes = await apiClient.get(`/api/recommendations/${studentId}${triggerNotifications ? "?refresh=1" : ""}`);
       setProfile(recRes.data.profile_analysis || null);
 
-      // Fetch currently enrolled courses
-      const enrollRes = await apiClient.get(
-        `/api/students/enrollments/${studentId}`
-      );
+      const enrollRes = await apiClient.get(`/api/students/enrollments/${studentId}`);
       const enrolled = enrollRes.data || [];
       setEnrolledCourses(enrolled);
 
       const currentRecommended = recRes.data.recommended_courses || [];
 
-      // --- New Course Detection Logic ---
-      // Only send notifications if `triggerNotifications` is true AND
-      // if `previousCourses` is not empty (meaning it's not the very first load)
+      // New Course Detection Logic
       if (triggerNotifications && previousCourses.length > 0) {
-        const previousCourseIds = new Set(
-          previousCourses.map((c) => c._id || c)
-        );
-
-        // Filter for courses that are in the current recommended list but NOT in the previous list
-        const newCourses = currentRecommended.filter(
-          (course) => !previousCourseIds.has(course._id || course)
-        );
+        const previousCourseIds = new Set(previousCourses.map((c) => c._id || c));
+        const newCourses = currentRecommended.filter((course) => !previousCourseIds.has(course._id || course));
 
         if (newCourses.length > 0) {
           newCourses.forEach(async (course) => {
             try {
-              // Send notification for each genuinely new course
               await apiClient.post("/api/notifications", {
                 type: "new_course",
                 message: `New course added: ${course.title}`,
                 userId: studentId,
                 meta: { courseId: course._id, link: "/student/courses" },
               });
-            } catch (err) {
-              console.error("Error adding notification for new course:", err);
-            }
+            } catch (err) {}
           });
         }
       }
-      // --- End New Course Detection Logic ---
 
-      // Merge enrolled and recommended courses for display
       const recommendedIds = new Set(currentRecommended.map((c) => c._id || c));
       const mergedCourses = [
         ...currentRecommended,
@@ -133,16 +116,9 @@ const StudentCourses = () => {
       ];
 
       setRecommendedCourses(mergedCourses);
-
-      // ALWAYS update previousCourses with the current recommended list
-      // This sets the baseline for the next comparison.
       setPreviousCourses(currentRecommended);
 
-      setIsProcessed(recRes.data.isProcessed !== false);
-
-      const studentRes = await apiClient.get(
-        `/api/students/details/${studentId}`
-      );
+      const studentRes = await apiClient.get(`/api/students/details/${studentId}`);
       setStudentDoc(studentRes.data || null);
     } catch (err) {
       setError(err.response?.data?.error || "Failed to fetch courses.");
@@ -152,399 +128,393 @@ const StudentCourses = () => {
     }
   };
 
-  // Initial fetch on component mount or studentId change (e.g., re-login)
   useEffect(() => {
-    if (studentId) {
-      // On initial load/re-login, we fetch courses but DO NOT trigger notifications.
-      // The `previousCourses` state will be populated for future comparisons.
-      fetchCourses(false);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [studentId]); // Only re-run if studentId changes
+    if (studentId) fetchCourses(false);
+    // eslint-disable-next-line
+  }, [studentId]);
 
+  // Loading message rotation
   useEffect(() => {
-    if (!loading) return; // only rotate messages while loading
+    if (!loading) return;
     const interval = setInterval(() => {
       setLoadingMessageIndex((prev) => (prev + 1) % loadingMessages.length);
     }, 3000);
-
     return () => clearInterval(interval);
-  }, [loading, loadingMessages.length]); // Added loadingMessages.length to dependencies
+  }, [loading, loadingMessages.length]);
 
-  // Helper: is course enrolled?
-  const isEnrolled = (courseId) =>
-    enrolledCourses.some((c) => (c._id || c) === courseId);
-
-  // Helper: is student details incomplete (only user and course fields exist)
-  const isStudentDetailsIncomplete = () => {
-    if (!studentDoc || !studentDoc.user || !studentDoc.course) return false;
-    // If only user and course fields exist (no rollNumber, college, etc.)
-    const keys = Object.keys(studentDoc);
-    const requiredFields = [
-      "rollNumber",
-      "collegecourse",
-      "branch",
-      "yearOfStudy",
-      "college",
-      "phoneNumber",
-      "address",
-    ];
-    return requiredFields.every((f) => !studentDoc[f]);
-  };
-
+  // Scroll to course logic (React-way)
   useEffect(() => {
-    if (location.state && location.state.courseId) {
-      const courseElement = courseRefs.current[location.state.courseId];
+    if (location.state && location.state.courseId && !loading && recommendedCourses.length > 0) {
+      const id = location.state.courseId;
+      setHighlightedCourse(id);
+      
+      setTimeout(() => {
+        if (courseRefs.current[id]) {
+          courseRefs.current[id].scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 100);
 
-      if (courseElement) {
-        setTimeout(() => {
-          courseElement.scrollIntoView({ behavior: "smooth", block: "center" });
-          // ✅ Add Tailwind highlight class
-          courseElement.classList.add(
-            "ring-4",
-            "ring-blue-400",
-            "transition",
-            "duration-300"
-          );
-
-          // ✅ Remove highlight after 2 seconds
-          setTimeout(() => {
-            courseElement.classList.remove(
-              "ring-4",
-              "ring-blue-400",
-              "transition",
-              "duration-300"
-            );
-          }, 2000);
-        }, 200);
-
-        window.history.replaceState({}, document.title);
-      }
+      const timer = setTimeout(() => setHighlightedCourse(null), 2500);
+      window.history.replaceState({}, document.title);
+      return () => clearTimeout(timer);
     }
-  }, [location.state, recommendedCourses]);
+  }, [location.state, recommendedCourses, loading]);
 
-  // Helper: does student details exist (for modal logic)
+  const isEnrolled = (courseId) => enrolledCourses.some((c) => (c._id || c) === courseId);
+
   const studentExists = !!(
-    studentDoc &&
-    studentDoc.user &&
-    [
-      "rollNumber",
-      "collegecourse",
-      "branch",
-      "yearOfStudy",
-      "college",
-      "phoneNumber",
-      "address",
-    ].every(
-      (field) => studentDoc[field] && studentDoc[field].toString().trim() !== ""
-    )
+    studentDoc && studentDoc.user &&
+    ["rollNumber", "collegecourse", "branch", "yearOfStudy", "college", "phoneNumber", "address"]
+      .every((field) => studentDoc[field] && studentDoc[field].toString().trim() !== "")
   );
-
-  // ENROLL
 
   const handleEnroll = async (course) => {
     setEnrollLoading(course._id);
     try {
-      await apiClient.post("/api/students/enroll", {
-        userId: studentId,
-        courseId: course._id,
-      });
-
-      // ✅ Add to enrolledCourses if not already present
-      setEnrolledCourses((prev) => {
-        const exists = prev.some((c) => (c._id || c) === course._id);
-        return exists ? prev : [...prev, course];
-      });
-
-      // ✅ Automatically remove the related notification
+      await apiClient.post("/api/students/enroll", { userId: studentId, courseId: course._id });
+      setEnrolledCourses((prev) => prev.some((c) => (c._id || c) === course._id) ? prev : [...prev, course]);
       removeNotificationByCourseId(course._id);
-
-      // ✅ Show modal if student details are not filled
-      if (!studentExists) {
-        setShowDetailsModal(true);
-      }
+      
+      if (!studentExists) setShowDetailsModal(true);
     } catch (err) {
-      alert(err.response?.data?.error || "Failed to enroll. Please try again.");
+      alert(err.response?.data?.error || "Failed to enroll.");
     } finally {
       setEnrollLoading("");
     }
   };
 
-  // UNENROLL
   const handleUnenroll = async (course) => {
     setEnrollLoading(course._id);
     try {
-      await apiClient.post("/api/students/unenroll", {
-        userId: studentId,
-        courseId: course._id,
-      });
-
-      // Remove from enrolledCourses
-      setEnrolledCourses((prev) =>
-        prev.filter((c) => (c._id || c) !== course._id)
-      );
-
-      // Add back to recommendedCourses only if not already present
-      setRecommendedCourses((prev) => {
-        const alreadyExists = prev.some((c) => (c._id || c) === course._id);
-        return alreadyExists ? prev : [...prev, course];
-      });
+      await apiClient.post("/api/students/unenroll", { userId: studentId, courseId: course._id });
+      setEnrolledCourses((prev) => prev.filter((c) => (c._id || c) !== course._id));
+      setRecommendedCourses((prev) => prev.some((c) => (c._id || c) === course._id) ? prev : [...prev, course]);
     } catch (err) {
-      alert(
-        err.response?.data?.error || "Failed to unenroll. Please try again."
-      );
+      alert(err.response?.data?.error || "Failed to unenroll.");
     } finally {
       setEnrollLoading("");
     }
   };
 
-  // Refresh recommendations handler
   const handleRefreshRecommendations = async () => {
     setRefreshing(true);
-    // Manual refresh always triggers new course detection and notifications
     await fetchCourses(true);
   };
 
-  if (!studentId) {
-    setError("User not found. Please log in again.");
-    setLoading(false);
-    return null;
+  if (!studentId) return null;
+
+  // --- PREMIUM LOADING STATE ---
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center px-6">
+        <div className="relative w-20 h-20 flex items-center justify-center mb-8">
+          <div className="absolute inset-0 border-4 border-blue-100 rounded-full"></div>
+          <div className="absolute inset-0 border-4 border-blue-600 rounded-full border-t-transparent animate-spin"></div>
+          <Sparkles className="text-blue-600 animate-pulse" size={24} />
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={loadingMessageIndex}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.5 }}
+            className="text-lg font-bold text-blue-950 text-center max-w-sm"
+          >
+            {loadingMessages[loadingMessageIndex]}
+          </motion.p>
+        </AnimatePresence>
+        <p className="text-sm text-slate-500 mt-4">This usually takes about 10-15 seconds.</p>
+      </div>
+    );
   }
 
-  if (loading || refreshing) {
-    // Video still processing: show fun rotating messages + spinner
+  // --- ERROR STATE ---
+  if (error) {
     return (
-      <div className="min-h-screen flex flex-col justify-center items-center bg-white  text-gray-700  px-4 text-center">
-        {/* Spinner */}
-        <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-blue-500 border-opacity-50 mb-6"></div>
-
-        {/* Rotating message */}
-        <div className="text-xl md:text-2xl font-semibold animate-pulse">
-          {loadingMessages[loadingMessageIndex]}
-        </div>
-
-        {/* Static fallback */}
-        <div className="text-sm text-gray-500  mt-4">
-          If this takes long, please come back in 2–3 minutes.
+      <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center px-6">
+        <div className="bg-white p-8 rounded-2xl shadow-sm border border-red-100 max-w-md text-center">
+          <div className="w-12 h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <AlertCircle size={24} />
+          </div>
+          <h2 className="text-lg font-bold text-slate-800 mb-2">Something went wrong</h2>
+          <p className="text-sm text-slate-500 mb-6">{error}</p>
+          <button onClick={() => window.location.reload()} className="px-6 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-xl hover:bg-slate-800">
+            Refresh Page
+          </button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-pink-50 py-10 px-2 sm:px-4 md:px-8">
-      {/* Modal for student details completion */}
-      {showDetailsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-          <div className="bg-white rounded-2xl shadow-xl p-8 max-w-sm w-full flex flex-col items-center">
-            <h3 className="text-lg font-bold mb-3 text-gray-800 text-center">
-              Please complete your student details to proceed.
-            </h3>
-            <p className="text-sm text-gray-600 text-center mb-4">
-              You will be redirected in 5 seconds...
-            </p>
-            <div className="animate-pulse text-blue-600 font-medium">
-              Redirecting...
-            </div>
+    <div className="min-h-screen bg-[#F8F9FA] font-sans text-slate-800 pb-24 relative overflow-x-hidden">
+      
+      {/* Ambient Background Glows */}
+      <div className="absolute top-0 inset-x-0 h-[400px] bg-gradient-to-b from-blue-50/80 to-transparent -z-10 pointer-events-none" />
+      <div className="absolute top-[-5%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/10 blur-[120px] -z-10 pointer-events-none" />
+
+      {/* --- Redirect Modal --- */}
+      <AnimatePresence>
+        {showDetailsModal && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center">
+              <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-5">
+                <CheckCircle size={32} />
+              </div>
+              <h3 className="text-xl font-bold mb-2 text-blue-950">Enrollment Successful!</h3>
+              <p className="text-sm text-slate-500 mb-6 leading-relaxed">
+                Before you begin learning, we need a few more details to complete your student profile.
+              </p>
+              <div className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 bg-blue-50 px-4 py-2 rounded-lg animate-pulse">
+                Redirecting you... <span className="text-xl leading-none">⏳</span>
+              </div>
+            </motion.div>
           </div>
-        </div>
-      )}
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-8">
-        {/* Left Column: Profile Analysis (unchanged) */}
-        <div className="w-full md:w-1/4 flex-shrink-0 order-1 md:order-none">
-          {profile && (
-            <div className="sticky top-24 mb-8 p-6 bg-white rounded-2xl shadow-lg transition-all duration-300">
-              <h2 className="text-xl font-semibold mb-2 text-blue-600">
-                Profile Analysis
-              </h2>
-              <div className="grid grid-cols-1 gap-3">
-                {Object.entries(profile).map(([key, value]) => (
-                  <div key={key}>
-                    <span className="font-medium text-gray-700 capitalize">
-                      {fieldLabels[key] || key}
-                    </span>{" "}
-                    <span className="text-gray-900">
-                      {Array.isArray(value) ? value.join(", ") : value}
-                    </span>
+        )}
+      </AnimatePresence>
+
+      {/* --- Header --- */}
+      <div className="pt-12 pb-10 px-6 sm:px-10 max-w-7xl mx-auto">
+        <motion.div {...fadeUp(0)} className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <div className="flex items-center gap-2 text-[11px] font-bold text-blue-600 uppercase tracking-widest mb-3">
+              <Sparkles size={14} className="fill-current"/> Library
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-bold text-blue-950 tracking-tight leading-tight mb-2">
+              Course Catalog
+            </h1>
+            <p className="text-sm sm:text-base text-slate-500">
+              Browse AI-curated courses tailored to your specific goals and skills.
+            </p>
+          </div>
+          <button
+            onClick={handleRefreshRecommendations}
+            disabled={refreshing}
+            className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 hover:text-blue-700 hover:border-blue-200 transition-all shadow-sm disabled:opacity-50"
+          >
+            <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />
+            {refreshing ? "Updating..." : "Refresh Catalog"}
+          </button>
+        </motion.div>
+      </div>
+
+      <main className="max-w-7xl mx-auto px-6 sm:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-8 xl:gap-12">
+          
+          <div className="w-full">
+            {profile && (
+              <motion.div {...fadeUp(0.1)} className={`sticky top-8 ${cardBaseClass} overflow-hidden`}>
+                {/* Accent strip */}
+                <div className="h-1 w-full bg-gradient-to-r from-blue-500 to-indigo-400" />
+                <div className="p-5">
+                  <div className="flex items-center gap-2.5 mb-5">
+                    <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+                      <Target size={15}/>
+                    </div>
+                    <h2 className="text-[15px] font-bold text-blue-950 tracking-tight">Your Profile</h2>
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-        {/* Right Column: Recommended Courses only */}
-        <div className="w-full md:w-3/4 flex flex-col gap-8 order-0 md:order-1">
-          {/* Recommended Courses */}
-          <section>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-semibold text-blue-700">
-                Recommended Courses
-              </h2>
-              <button
-                onClick={handleRefreshRecommendations}
-                disabled={refreshing}
-                className="flex items-center gap-2 px-3 py-1.5 rounded bg-blue-100 text-blue-700 font-medium hover:bg-blue-200 transition disabled:opacity-60"
-                title="Refresh Recommendations"
-              >
-                <RefreshCw
-                  className={`h-5 w-5 ${refreshing ? "animate-spin" : ""}`}
-                />
-                Click here to fetch latest courses
-              </button>
-            </div>
+                  
+                  <div className="space-y-4">
+                    {Object.entries(profile).map(([key, value], idx) => {
+                      if (!value || (Array.isArray(value) && value.length === 0)) return null;
+                      const formattedValue = formatArray(value);
+                      return (
+                        <div key={idx} className="border-b border-slate-100 last:border-0 pb-3.5 last:pb-0">
+                          <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">
+                            {fieldLabels[key] || key}
+                          </p>
+                          {Array.isArray(formattedValue) ? (
+                            <div className="flex flex-wrap gap-1.5">
+                              {formattedValue.map((item, i) => (
+                                <span key={i} className="px-2 py-0.5 bg-slate-50 border border-slate-200/80 text-slate-700 text-[12px] font-semibold rounded-md">
+                                  {item}
+                                </span>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="text-sm font-semibold text-slate-800 leading-snug">
+                              {value}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </div>
+
+          {/* --- RIGHT CONTENT: Course List --- */}
+          <div className="w-full">
             {recommendedCourses.length === 0 ? (
-              <div className="text-gray-500 italic mb-4">
-                No recommendations found. Try updating your assessment.
-              </div>
+              <motion.div {...fadeUp(0.15)} className={`${cardBaseClass} p-12 text-center flex flex-col items-center`}>
+                <BookOpen size={40} className="text-slate-300 mb-4"/>
+                <h3 className="text-lg font-bold text-blue-950 mb-2">No courses available</h3>
+                <p className="text-sm text-slate-500 max-w-sm mx-auto">
+                  We couldn't find courses perfectly matching your profile right now. Try updating your career assessment.
+                </p>
+              </motion.div>
             ) : (
-              <div className="flex flex-col gap-6">
+              <div className="space-y-6">
                 {recommendedCourses.map((course, idx) => {
                   const enrolled = isEnrolled(course._id);
+                  const skills = formatArray(course.skillsCovered).slice(0, 4);
+                  const roles = formatArray(course.idealRoles).slice(0, 3);
+                  const isHighlighted = highlightedCourse === course._id;
+
                   return (
-                    <div
-                      key={course._id || idx}
+                    <motion.div 
+                      {...fadeUp(0.1 + idx * 0.05)}
+                      key={course._id || idx} 
                       ref={(el) => (courseRefs.current[course._id] = el)}
-                      className={`flex items-center bg-white rounded-2xl shadow-md p-6 transition-all duration-300 hover:shadow-xl border gap-6 ${
-                        enrolled ? "border-green-200" : "border-blue-100"
-                      }`}
+                      className={`
+                        relative overflow-hidden rounded-2xl border transition-all duration-500
+                        bg-white shadow-[0_2px_12px_-4px_rgba(0,0,0,0.08)]
+                        ${isHighlighted ? "ring-2 ring-blue-500 shadow-xl -translate-y-1" : "hover:shadow-md hover:-translate-y-0.5"}
+                        ${enrolled ? "border-emerald-200" : "border-slate-200/60"}
+                      `}
                     >
-                      {/* Left: Details */}
-                      <div className="flex-1 min-w-0">
-                        <h3
-                          className={`text-lg font-bold mb-1 truncate transition-all duration-300 ${
-                            enrolled ? "text-green-700" : "text-blue-700"
-                          } cursor `}
-                          // Removed onClick for learning path
-                        >
-                          {course.title}
-                        </h3>
-                        {/* --- Show match score and label --- */}
-                        <div className="flex items-center gap-3 mb-1">
-                          {/* Remove % from match score */}
-                          {typeof course.match_score === "number" && (
-                            <span className="text-xs font-semibold text-blue-600 bg-blue-100 px-2 py-1 rounded">
-                              Match: {course.match_score}
+                      {/* Gradient accent bar */}
+                      <div className={`h-[3px] w-full ${enrolled ? "bg-gradient-to-r from-emerald-400 to-teal-400" : "bg-gradient-to-r from-blue-500 to-violet-500"}`} />
+
+                      <div className="p-5">
+                        {/* Top Row: Badges & Status */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest border border-slate-200 bg-slate-50 text-slate-500">
+                              {course.level || "Beginner"}
                             </span>
-                          )}
-                          {course.recommendation_label && (
-                            <span
-                              className={`text-xs font-semibold px-2 py-1 rounded
-                              ${
-                                course.recommendation_label ===
-                                "Highly Recommended"
-                                  ? "bg-green-100 text-green-700"
-                                  : course.recommendation_label ===
-                                    "Recommended"
-                                  ? "bg-yellow-100 text-yellow-700"
-                                  : "bg-gray-100 text-gray-700"
-                              }
-                            `}
-                            >
-                              {course.recommendation_label}
-                            </span>
+                            
+                            {typeof course.match_score === "number" && (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest border border-blue-200 bg-blue-50 text-blue-700">
+                                Score: {course.match_score}
+                              </span>
+                            )}
+
+                            {course.recommendation_label && (
+                              <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest border
+                                ${course.recommendation_label === "Highly Recommended" ? "bg-emerald-50 border-emerald-200 text-emerald-700" : 
+                                  course.recommendation_label === "Recommended" ? "bg-yellow-50 border-yellow-200 text-yellow-700" : 
+                                  "bg-slate-50 border-slate-200 text-slate-600"}
+                              `}>
+                                {course.recommendation_label}
+                              </span>
+                            )}
+                          </div>
+
+                          {enrolled && (
+                            <div className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
+                              <CheckCircle size={12} /> Enrolled
+                            </div>
                           )}
                         </div>
-                        <p className="text-gray-700 mb-2 line-clamp-2">
-                          {course.description}
-                        </p>
-                        <div className="flex flex-wrap gap-4 text-sm text-gray-600 mb-1">
-                          <span>
-                            <span className="font-medium">Level:</span>{" "}
-                            <span className="text-gray-900">
-                              {course.level}
-                            </span>
-                          </span>
-                          {course.skillsCovered && (
-                            <span>
-                              <span className="font-medium">Skills:</span>{" "}
-                              <span className="text-gray-900">
-                                {Array.isArray(course.skillsCovered)
-                                  ? course.skillsCovered.join(", ")
-                                  : course.skillsCovered}
-                              </span>
-                            </span>
-                          )}
-                          {course.idealRoles && (
-                            <span>
-                              <span className="font-medium">Ideal Roles:</span>{" "}
-                              <span className="text-gray-900">
-                                {Array.isArray(course.idealRoles)
-                                  ? course.idealRoles.join(", ")
-                                  : course.idealRoles}
-                              </span>
-                            </span>
-                          )}
+
+                        {/* Title & Description */}
+                        <div className="mb-3">
+                          <h3 className="text-[17px] font-bold text-blue-950 mb-1 leading-snug">
+                            {course.title}
+                          </h3>
+                          <p className="text-[13px] text-slate-500 leading-relaxed line-clamp-2">
+                            {course.description}
+                          </p>
                         </div>
-                        {course.modules &&
-                          Array.isArray(course.modules) &&
-                          course.modules.length > 0 && (
-                            <div className="mt-1">
-                              <span className="font-medium text-gray-600">
-                                Modules:
-                              </span>
-                              <ul className="list-disc list-inside mt-1 space-y-1">
-                                {course.modules.map((mod, i) => (
-                                  <li
-                                    key={mod.title || i}
-                                    className="text-gray-800"
-                                  >
-                                    <span className="font-semibold">
-                                      {mod.title}
-                                    </span>
-                                    {mod.resources &&
-                                      mod.resources.length > 0 && (
-                                        <>
-                                          {": "}
-                                          <a
-                                            href={ensureAbsoluteUrl(mod.resources[0].url)}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-blue-600 underline hover:text-pink-500 transition-colors duration-200 ml-1"
-                                          >
-                                            {mod.resources[0].name ||
-                                              "View Resource"}
-                                          </a>
-                                        </>
-                                      )}
+
+                        {/* Meta Information */}
+                        <div className="space-y-3 mb-4">
+                          
+                          {skills.length > 0 && (
+                            <div>
+                              <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5 flex items-center gap-1">
+                                <Target size={11}/> Core Skills
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {skills.map((skill, i) => (
+                                  <span key={i} className="px-2 py-0.5 bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-semibold rounded-md">
+                                    {skill}
+                                  </span>
+                                ))}
+                                {formatArray(course.skillsCovered).length > 4 && (
+                                  <span className="px-2 py-0.5 bg-slate-50 text-slate-400 text-[11px] font-bold rounded-md border border-slate-100">
+                                    +{formatArray(course.skillsCovered).length - 4}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          )}
+
+                          {roles.length > 0 && (
+                            <div>
+                              <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1">
+                                <Briefcase size={11}/> Ideal For
+                              </p>
+                              <p className="text-[13px] font-medium text-slate-700">
+                                {roles.join(" · ")}
+                              </p>
+                            </div>
+                          )}
+
+                          {course.modules && Array.isArray(course.modules) && course.modules.length > 0 && (
+                            <div className="p-3 bg-slate-50 border border-slate-100 rounded-xl">
+                              <p className="text-[10px] font-extrabold text-slate-500 mb-2 flex items-center gap-1.5">
+                                <BookOpen size={11} className="text-blue-500"/> Syllabus — {course.modules.length} Modules
+                              </p>
+                              <ul className="space-y-1.5">
+                                {course.modules.slice(0, 3).map((mod, i) => (
+                                  <li key={i} className="text-[12px] text-slate-600 flex items-start gap-1.5">
+                                    <span className="text-blue-400 mt-px leading-none">•</span>
+                                    <span className="font-medium leading-snug">{mod.title}</span>
+                                    {mod.resources && mod.resources.length > 0 && (
+                                      <a href={ensureAbsoluteUrl(mod.resources[0].url)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-blue-500 hover:text-blue-700 transition-colors ml-0.5 flex-shrink-0">
+                                        <ExternalLink size={11}/>
+                                      </a>
+                                    )}
                                   </li>
                                 ))}
+                                {course.modules.length > 3 && (
+                                  <li className="text-[11px] font-bold text-slate-400 pl-3">
+                                    +{course.modules.length - 3} more
+                                  </li>
+                                )}
                               </ul>
                             </div>
                           )}
+                        </div>
+
+                        {/* Action Button */}
+                        <div className="pt-3 border-t border-slate-100 flex justify-end">
+                          <button
+                            onClick={() => enrolled ? handleUnenroll(course) : handleEnroll(course)}
+                            disabled={enrollLoading === course._id}
+                            className={`px-6 py-2.5 rounded-xl text-[13px] font-bold transition-all duration-200 min-w-[120px] flex items-center justify-center gap-2
+                              ${enrollLoading === course._id ? "opacity-70 cursor-wait" : ""}
+                              ${enrolled 
+                                ? "bg-white border-2 border-slate-200 text-slate-600 hover:bg-red-50 hover:text-red-600 hover:border-red-200" 
+                                : "bg-blue-600 text-white hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                              }
+                            `}
+                          >
+                            {enrollLoading === course._id ? (
+                              <><RefreshCw size={14} className="animate-spin"/> Processing</>
+                            ) : enrolled ? (
+                              "Unenroll"
+                            ) : (
+                              "Enroll Now"
+                            )}
+                          </button>
+                        </div>
                       </div>
-                      {/* Right: Enroll/Unenroll Button */}
-                      <div className="flex-shrink-0 flex flex-col items-end justify-center">
-                        <button
-                          onClick={() => {
-                            if (enrolled) {
-                              handleUnenroll(course);
-                            } else {
-                              handleEnroll(course);
-                            }
-                          }}
-                          disabled={enrollLoading === course._id}
-                          className={`py-2 px-6 rounded-lg font-semibold shadow min-w-[120px] ${
-                            enrolled
-                              ? "bg-gradient-to-r from-pink-500 to-pink-600 text-white hover:from-pink-600 hover:to-pink-700"
-                              : "bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800"
-                          } transition-all duration-300`}
-                        >
-                          {enrollLoading === course._id
-                            ? "Processing..."
-                            : enrolled
-                            ? "Unenroll"
-                            : "Enroll"}
-                        </button>
-                        {/* Removed Resume/Get Started button */}
-                      </div>
-                    </div>
+
+                    </motion.div>
                   );
                 })}
               </div>
             )}
-          </section>
+          </div>
+
         </div>
-      </div>
+      </main>
     </div>
   );
 };

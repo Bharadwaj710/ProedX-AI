@@ -5,7 +5,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white border-t border-slate-100 py-20 pb-12">
+    <footer className="bg-slate-100 border-t border-slate-200 py-20 pb-12">
       <div className="container mx-auto max-w-6xl px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           {/* Brand Column */}

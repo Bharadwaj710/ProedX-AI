@@ -50,11 +50,20 @@ const AppContent = () => {
     "/student",
     "/course-player",
     "/ai-interview",
+    "/login",
+    "/register",
   ];
+
+  // Auth pages: navbar shows BUT no pt-16 padding (they manage their own layout)
+  const noTopPaddingRoutes = ["/login", "/register", "/forgot-password", "/reset-password"];
 
   const shouldHideNavbar = hideNavbarRoutes.some((path) =>
     location.pathname.startsWith(path)
   );
+
+  const shouldRemovePadding =
+    shouldHideNavbar ||
+    noTopPaddingRoutes.some((path) => location.pathname.startsWith(path));
 
   const showChatbot =
     ["/student/CoursePlayer"].includes(location.pathname) &&
@@ -63,7 +72,7 @@ const AppContent = () => {
   return (
     <>
       {!shouldHideNavbar && <Navbar />}
-      <main className={shouldHideNavbar ? "w-full" : "pt-16 w-full"}>
+      <main className={shouldRemovePadding ? "w-full" : "pt-16 w-full"}>
         <Routes>
           {/* Public routes */}
           <Route path="/" element={<Home />} />

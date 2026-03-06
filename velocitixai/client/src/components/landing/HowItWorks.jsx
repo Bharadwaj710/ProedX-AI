@@ -45,7 +45,7 @@ const HowItWorks = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 relative border border-slate-200 rounded-3xl bg-white overflow-hidden divide-y md:divide-y-0 md:divide-x divide-slate-200 transition-all duration-300">
+        <div className="grid grid-cols-1 md:grid-cols-3 relative border border-slate-200 rounded-3xl bg-white overflow-hidden divide-y md:divide-y-0 md:divide-x divide-slate-200">
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
@@ -55,9 +55,9 @@ const HowItWorks = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="p-12 text-center flex flex-col items-center hover:bg-slate-50 transition-colors duration-300 group"
+                className="p-12 text-center flex flex-col items-center hover:bg-slate-50/50 transition-colors duration-300 group"
               >
-                <div className="relative w-24 h-24 flex items-center justify-center rounded-2xl bg-slate-50 mb-10 transition-all duration-300 group-hover:bg-blue-600/5 group-hover:scale-105">
+                <div className="relative w-24 h-24 flex items-center justify-center rounded-2xl bg-slate-50 mb-10 transition-all duration-300 group-hover:bg-blue-600/5">
                   {/* Subtle Glow */}
                   <div className="absolute inset-0 bg-blue-500/5 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                   
@@ -76,11 +76,11 @@ const HowItWorks = () => {
                   </motion.div>
                 </div>
 
-                <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-5 text-slate-900 transition-colors group-hover:text-blue-600">
+                <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-5 text-slate-900 group-hover:text-blue-600 transition-colors">
                   {step.title}
                 </h3>
 
-                <p className="text-base text-slate-600 leading-relaxed max-w-sm mx-auto">
+                <p className="text-lg text-slate-600 leading-relaxed max-w-sm mx-auto">
                   {step.description}
                 </p>
               </motion.div>

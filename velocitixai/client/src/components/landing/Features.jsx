@@ -11,18 +11,18 @@ const EditorialBlock = ({
   isDark = false,
 }) => (
   <motion.div
-    initial={{ opacity: 0 }}
-    whileInView={{ opacity: 1 }}
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.5 }}
     className={`relative border border-slate-200 flex flex-col justify-center p-12 group overflow-hidden ${bgColor} ${className}`}
   >
     {index && (
       <span
-        className={`text-xs font-medium tracking-wider uppercase mb-6 block transition-colors ${
+        className={`text-sm font-semibold tracking-widest uppercase mb-6 block transition-colors ${
           isDark
             ? "text-white/60 group-hover:text-white"
-            : "text-slate-400 group-hover:text-slate-900"
+            : "text-blue-600"
         }`}
       >
         {index}
@@ -31,7 +31,7 @@ const EditorialBlock = ({
 
     {title && (
       <h3
-        className={`text-2xl md:text-3xl font-semibold tracking-tight mb-5 ${
+        className={`text-3xl font-semibold tracking-tight mb-5 ${
           isDark ? "text-white" : "text-slate-900"
         }`}
       >
@@ -41,7 +41,7 @@ const EditorialBlock = ({
 
     {description && (
       <p
-        className={`leading-relaxed text-base ${
+        className={`leading-relaxed text-lg ${
           isDark ? "text-blue-50/90" : "text-slate-600"
         } max-w-sm`}
       >
@@ -64,8 +64,9 @@ const ImageBlock = ({ src, className }) => (
     <img 
       src={src} 
       alt="Proedx Feature" 
-      className="w-full h-full object-cover transition-transform duration-700 transition-all duration-500 group-hover:shadow-xl"
+      className="w-full h-full object-cover transition-transform duration-700 h-full group-hover:scale-105"
     />
+    <div className="absolute inset-0 bg-slate-900/5 group-hover:bg-transparent transition-colors duration-500" />
   </motion.div>
 );
 
@@ -139,7 +140,7 @@ description="Video lessons are automatically transcribed, summarized, and conver
         />
 
         <div className="border border-slate-200 aspect-square md:aspect-auto lg:h-[500px] bg-slate-50 flex items-center justify-center">
-           <div className="w-12 h-12 rounded-full border border-slate-200" />
+           <div className="w-16 h-16 rounded-full border border-slate-200 bg-white/50 backdrop-blur-sm" />
         </div>
 
         <ImageBlock 

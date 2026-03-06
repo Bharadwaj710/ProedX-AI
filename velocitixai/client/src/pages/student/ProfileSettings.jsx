@@ -1,12 +1,14 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import apiClient from "../../api/apiClient";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { User, Camera, Shield, Lock, Trash2, Save } from "lucide-react";
 
 const ProfileSettings = () => {
   const [profile, setProfile] = useState({});
   const [imagePreview, setImagePreview] = useState(null);
   const [showPasswordFields, setShowPasswordFields] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [passwords, setPasswords] = useState({
     newPassword: "",
     confirmPassword: "",
@@ -20,7 +22,6 @@ const ProfileSettings = () => {
       try {
         const res = await apiClient.get(`/api/users/${userId}`);
         setProfile(res.data.user);
-        // Use imageUrl if available, else fallback to profilePicture
         if (res.data.user?.imageUrl) {
           setImagePreview(res.data.user.imageUrl);
         } else if (res.data.user?.profilePicture) {
@@ -30,85 +31,94 @@ const ProfileSettings = () => {
         toast.error("Failed to load profile");
       }
     };
-    fetchProfile();
+    if (userId) fetchProfile();
   }, [userId]);
 
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    
+    // Optimistic UI update
     setImagePreview(URL.createObjectURL(file));
-    // Upload to backend immediately for preview and persistence
+    
     const formData = new FormData();
     formData.append("profilePicture", file);
+    
     try {
-      const res = await apiClient.put(
-        `/api/users/upload-profile/${userId}`,
-        formData
-      );
+      const res = await apiClient.put(`/api/users/upload-profile/${userId}`, formData);
       setProfile({ ...profile, newImage: file, imageUrl: res.data.imageUrl });
-      // Update localStorage with new imageUrl
+      
       const userObj = JSON.parse(localStorage.getItem("user")) || {};
       userObj.imageUrl = res.data.imageUrl;
       localStorage.setItem("user", JSON.stringify(userObj));
-      toast.success("Profile image updated!");
+      
+      toast.success("Profile image updated successfully!");
     } catch (err) {
-      toast.error("Failed to upload image");
+      toast.error("Failed to upload image. Please try again.");
     }
   };
 
   const handleSave = async () => {
     if (!userId) return toast.error("User not found");
+    setIsSaving(true);
 
     try {
       const formData = new FormData();
       formData.append("name", profile.name || "");
       formData.append("email", profile.email || "");
 
-      // No need to append image here, already uploaded
-
       if (showPasswordFields) {
         if (passwords.newPassword !== passwords.confirmPassword) {
           toast.error("Passwords do not match");
+          setIsSaving(false);
+          return;
+        }
+        if (passwords.newPassword.length < 6) {
+          toast.error("Password must be at least 6 characters long");
+          setIsSaving(false);
           return;
         }
         formData.append("password", passwords.newPassword);
       }
 
       const res = await apiClient.put(`/api/users/profile/${userId}`, formData);
+      toast.success("Profile updated successfully!");
 
-      toast.success("Profile updated!");
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify({
-          id: res.data._id,
-          name: res.data.name,
-          email: res.data.email,
-          imageUrl: res.data.imageUrl || res.data.profilePicture || null,
-        })
-      );
+      localStorage.setItem("user", JSON.stringify({
+        id: res.data._id,
+        name: res.data.name,
+        email: res.data.email,
+        imageUrl: res.data.imageUrl || res.data.profilePicture || null,
+      }));
+      
       const studentObj = JSON.parse(localStorage.getItem("student")) || {};
       studentObj.name = res.data.name;
       studentObj.email = res.data.email;
-      studentObj.imageUrl =
-        res.data.imageUrl || res.data.profilePicture || null;
+      studentObj.imageUrl = res.data.imageUrl || res.data.profilePicture || null;
       localStorage.setItem("student", JSON.stringify(studentObj));
-      // Always redirect to dashboard after save
+      
+      // Clear password fields on success
+      if (showPasswordFields) {
+        setPasswords({ newPassword: "", confirmPassword: "" });
+        setShowPasswordFields(false);
+      }
+
       setTimeout(() => {
         window.location.href = "/student/dashboard";
-      }, 800);
+      }, 1000);
     } catch (err) {
-      toast.error("Failed to update profile");
+      toast.error(err.response?.data?.message || "Failed to update profile");
+    } finally {
+      setIsSaving(false);
     }
   };
 
   const handleDeleteAccount = async () => {
-    if (!window.confirm("Are you sure you want to delete your account?"))
-      return;
+    if (!window.confirm("Are you absolutely sure? This action cannot be undone and all your learning progress will be lost.")) return;
 
     try {
       await apiClient.delete(`/api/users/${userId}`);
-      toast.success("Account deleted");
+      toast.success("Account deleted permanently");
       localStorage.clear();
       window.location.href = "/login";
     } catch (err) {
@@ -117,79 +127,186 @@ const ProfileSettings = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-md">
-      <ToastContainer position="top-right" autoClose={3000} />
-      <h2 className="text-xl font-semibold mb-4">Profile Settings</h2>
+    <div className="min-h-screen bg-[#F8F9FA] font-sans py-12 px-6 sm:px-10">
+      <ToastContainer position="top-center" autoClose={3000} hideProgressBar={true} />
+      
+      <div className="max-w-3xl mx-auto">
+        {/* --- Page Header --- */}
+        <div className="mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+            Account Settings
+          </h1>
+          <p className="text-sm text-slate-500">
+            Manage your personal profile, security preferences, and account data.
+          </p>
+        </div>
 
-      <div className="flex flex-col items-center space-y-4 mb-6">
-        <img
-          src={imagePreview || "/default-avatar.png"}
-          alt="Profile"
-          className="w-24 h-24 rounded-full object-cover shadow"
-        />
-        <input type="file" accept="image/*" onChange={handleImageChange} />
-      </div>
+        {/* --- Main Settings Card --- */}
+        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+          
+          <div className="p-6 sm:p-10 space-y-10">
+            
+            {/* 1. Profile Picture Section */}
+            <section className="flex flex-col sm:flex-row sm:items-center gap-6 pb-8 border-b border-slate-100">
+              <div className="relative group">
+                <div className="w-24 h-24 rounded-full overflow-hidden border border-slate-200 bg-slate-50 shadow-sm flex items-center justify-center">
+                  {imagePreview ? (
+                    <img src={imagePreview} alt="Profile" className="w-full h-full object-cover" />
+                  ) : (
+                    <User size={32} className="text-slate-300" />
+                  )}
+                </div>
+              </div>
+              <div>
+                <h3 className="text-base font-semibold text-slate-900 mb-1">Profile Avatar</h3>
+                <p className="text-sm text-slate-500 mb-4">
+                  We recommend a square image, at least 256x256px.
+                </p>
+                {/* Custom File Upload Button */}
+                <label htmlFor="avatar-upload" className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors shadow-sm">
+                  <Camera size={14} /> Upload New Picture
+                  <input 
+                    id="avatar-upload" 
+                    type="file" 
+                    accept="image/*" 
+                    className="hidden" 
+                    onChange={handleImageChange} 
+                  />
+                </label>
+              </div>
+            </section>
 
-      <div className="grid grid-cols-1 gap-4">
-        <input
-          type="text"
-          value={profile.name || ""}
-          onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-          placeholder="Full Name"
-          className="p-2 border rounded"
-        />
-        <input
-          type="email"
-          value={profile.email || ""}
-          onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-          placeholder="Email"
-          className="p-2 border rounded"
-        />
+            {/* 2. Personal Information */}
+            <section>
+              <h3 className="text-base font-semibold text-slate-900 mb-5 flex items-center gap-2">
+                <User size={16} className="text-slate-400" /> Personal Information
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    value={profile.name || ""}
+                    onChange={(e) => setProfile({ ...profile, name: e.target.value })}
+                    placeholder="Enter your full name"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    value={profile.email || ""}
+                    onChange={(e) => setProfile({ ...profile, email: e.target.value })}
+                    placeholder="Enter your email"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
+                  />
+                </div>
+              </div>
+            </section>
 
-        <button
-          className="text-blue-600 underline text-sm w-fit"
-          onClick={() => setShowPasswordFields(!showPasswordFields)}
-        >
-          {showPasswordFields ? "Cancel Password Change" : "Change Password"}
-        </button>
+            {/* 3. Security / Password */}
+            <section className="pt-2">
+              <div className="flex items-center justify-between mb-5">
+                <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                  <Shield size={16} className="text-slate-400" /> Security
+                </h3>
+                <button
+                  onClick={() => {
+                    setShowPasswordFields(!showPasswordFields);
+                    setPasswords({ newPassword: "", confirmPassword: "" });
+                  }}
+                  className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+                >
+                  {showPasswordFields ? "Cancel Update" : "Change Password"}
+                </button>
+              </div>
 
-        {showPasswordFields && (
-          <div className="grid gap-4">
-            <input
-              type="password"
-              placeholder="New Password"
-              className="p-2 border rounded"
-              value={passwords.newPassword}
-              onChange={(e) =>
-                setPasswords({ ...passwords, newPassword: e.target.value })
-              }
-            />
-            <input
-              type="password"
-              placeholder="Confirm Password"
-              className="p-2 border rounded"
-              value={passwords.confirmPassword}
-              onChange={(e) =>
-                setPasswords({ ...passwords, confirmPassword: e.target.value })
-              }
-            />
+              {showPasswordFields ? (
+                <div className="bg-slate-50 border border-slate-100 rounded-xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                      New Password
+                    </label>
+                    <div className="relative">
+                      <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="password"
+                        placeholder="••••••••"
+                        value={passwords.newPassword}
+                        onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })}
+                        className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                      Confirm Password
+                    </label>
+                    <div className="relative">
+                      <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="password"
+                        placeholder="••••••••"
+                        value={passwords.confirmPassword}
+                        onChange={(e) => setPasswords({ ...passwords, confirmPassword: e.target.value })}
+                        className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-sm text-slate-500">
+                  Your password is securely encrypted. Click the button above to update it.
+                </p>
+              )}
+            </section>
+
           </div>
-        )}
-      </div>
 
-      <div className="flex items-center justify-between mt-6">
-        <button
-          onClick={handleSave}
-          className="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700"
-        >
-          Save Changes
-        </button>
-        <button
-          onClick={handleDeleteAccount}
-          className="text-red-600 hover:underline text-sm"
-        >
-          Delete Account
-        </button>
+          {/* --- Action Footer --- */}
+          <div className="bg-slate-50 border-t border-slate-200/80 px-6 sm:px-10 py-5 flex items-center justify-end">
+            <button
+              onClick={handleSave}
+              disabled={isSaving}
+              className={`inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl text-sm font-bold text-white transition-all shadow-sm
+                ${isSaving ? "bg-blue-400 cursor-wait" : "bg-blue-600 hover:bg-blue-700 hover:shadow hover:-translate-y-0.5"}
+              `}
+            >
+              {isSaving ? (
+                "Saving..."
+              ) : (
+                <><Save size={16} /> Save Changes</>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* --- Danger Zone --- */}
+        <div className="mt-12 mb-8">
+          <h3 className="text-base font-semibold text-slate-900 mb-4 flex items-center gap-2">
+            Danger Zone
+          </h3>
+          <div className="bg-white border border-red-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
+            <div>
+              <h4 className="text-sm font-bold text-slate-900 mb-1">Delete Account</h4>
+              <p className="text-sm text-slate-500 max-w-md">
+                Permanently delete your account and all of your content, including courses, progress, and settings. This action is not reversible.
+              </p>
+            </div>
+            <button
+              onClick={handleDeleteAccount}
+              className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-white border-2 border-red-100 text-red-600 text-sm font-bold rounded-xl hover:bg-red-50 hover:border-red-200 transition-colors"
+            >
+              <Trash2 size={16} /> Delete Account
+            </button>
+          </div>
+        </div>
+
       </div>
     </div>
   );
