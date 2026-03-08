@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '../hooks/useAuth';
 
 const Navbar = () => {
+  const { user } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -40,16 +43,42 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link to="/login" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
-              Login
-            </Link>
-            <button
-              onClick={() => navigate('/register')}
-              className="bg-slate-900 text-white px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-slate-800 transition-all shadow-lg shadow-slate-200"
-            >
-              Sign Up
-            </button>
+            {!user ? (
+              <>
+                <Link to="/login" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+                  Login
+                </Link>
+                <button
+                  onClick={() => navigate('/register')}
+                  className="bg-slate-900 text-white px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-slate-800 transition-all shadow-lg shadow-slate-200"
+                >
+                  Sign Up
+                </button>
+              </>
+            ) : (
+              <button
+                onClick={() => {
+                  if (user.role === 'college') {
+                    if (user.collegeSlug) {
+                      navigate(`/college-dashboard/${user.collegeSlug}`);
+                    } else {
+                      navigate('/college/onboarding');
+                    }
+                  } else if (user.role === 'hr') {
+                    navigate('/hr-dashboard');
+                  } else if (user.role === 'admin') {
+                    navigate('/admin-dashboard');
+                  } else {
+                    navigate('/student/dashboard');
+                  }
+                }}
+                className="text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors flex items-center gap-2"
+              >
+                Go to Dashboard <span className="text-lg">→</span>
+              </button>
+            )}
           </div>
+
 
           {/* Mobile Menu Button */}
           <div className="md:hidden">
@@ -74,23 +103,50 @@ const Navbar = () => {
             className="absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-xl md:hidden"
           >
             <div className="px-6 py-8 space-y-6">
-              <Link 
-                to="/login" 
-                className="block text-lg font-medium text-slate-600 hover:text-slate-900"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Login
-              </Link>
-              <button
-                onClick={() => {
-                  navigate('/register');
-                  setIsMenuOpen(false);
-                }}
-                className="w-full bg-slate-900 text-white px-6 py-4 rounded-xl font-semibold text-lg"
-              >
-                Get Started
-              </button>
+              {!user ? (
+                <>
+                  <Link 
+                    to="/login" 
+                    className="block text-lg font-medium text-slate-600 hover:text-slate-900"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Login
+                  </Link>
+                  <button
+                    onClick={() => {
+                      navigate('/register');
+                      setIsMenuOpen(false);
+                    }}
+                    className="w-full bg-slate-900 text-white px-6 py-4 rounded-xl font-semibold text-lg"
+                  >
+                    Get Started
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    if (user.role === 'college') {
+                      if (user.collegeSlug) {
+                        navigate(`/college-dashboard/${user.collegeSlug}`);
+                      } else {
+                        navigate('/college/onboarding');
+                      }
+                    } else if (user.role === 'hr') {
+                      navigate('/hr-dashboard');
+                    } else if (user.role === 'admin') {
+                      navigate('/admin-dashboard');
+                    } else {
+                      navigate('/student/dashboard');
+                    }
+                  }}
+                  className="w-full bg-blue-600 text-white px-6 py-4 rounded-xl font-semibold text-lg shadow-lg shadow-blue-200 flex items-center justify-center gap-2"
+                >
+                  Dashboard <span className="text-xl">→</span>
+                </button>
+              )}
             </div>
+
           </motion.div>
         )}
       </AnimatePresence>

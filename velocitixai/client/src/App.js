@@ -38,6 +38,8 @@ import LearningPath from "./pages/student/LearningPath";
 import AIInterview from "./pages/ai-interview/AIInterview";
 import AIInterviewInstructions from "./pages/ai-interview/AIInterviewInstructions";
 import InterviewAnalysis from "./pages/ai-interview/InterviewAnalysis";
+import CollegeSettings from "./pages/college/CollegeSettings";
+
 
 
 const AppContent = () => {
@@ -47,7 +49,9 @@ const AppContent = () => {
     "/admin-dashboard",
     "/hr",
     "/college-dashboard",
+    "/college-settings",
     "/student",
+
     "/course-player",
     "/ai-interview",
     "/login",
@@ -131,7 +135,16 @@ const AppContent = () => {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/college-settings"
+            element={
+              <ProtectedRoute requireCollege={true}>
+                <CollegeSettings />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/college/onboarding" element={<CollegeOnboarding />} />
+
 
           {/* Course Player */}
           <Route path="/course-player/:id" element={<CoursePlayer />} />

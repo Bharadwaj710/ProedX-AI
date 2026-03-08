@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const { cloudinary } = require("../utlis/cloudinary");
+const Course = require("../models/Course");
 
 // GET /api/users - fetch all users
 const getAllUsers = async (req, res) => {
@@ -72,15 +73,20 @@ const deleteUser = async (req, res) => {
 // GET /api/stats/overview
 const getOverviewStats = async (req, res) => {
   try {
-    const totalUsers = await User.countDocuments();
-    const activeStudents = await User.countDocuments({ role: "student" });
-    const partnerColleges = await User.countDocuments({ role: "college" });
-    const activeHRs = await User.countDocuments({ role: "hr" });
+    const [totalUsers, activeStudents, partnerColleges, activeHRs, totalCourses] = await Promise.all([
+      User.countDocuments(),
+      User.countDocuments({ role: "student" }),
+      User.countDocuments({ role: "college" }),
+      User.countDocuments({ role: "hr" }),
+      Course.countDocuments()
+    ]);
+
     res.json({
       totalUsers,
       activeStudents,
       partnerColleges,
       activeHRs,
+      totalCourses,
     });
   } catch (err) {
     console.error("Failed to fetch overview stats:", err);

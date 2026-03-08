@@ -37,7 +37,6 @@ const CollegeSchema = new Schema({
   },
   accreditation: {
     type: String,
-    enum: ['A++', 'A+', 'A', 'B++', 'B+', 'B', 'C', 'Not Accredited'],
     default: 'Not Accredited'
   },
   contact: {

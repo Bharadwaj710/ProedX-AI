@@ -148,8 +148,19 @@ exports.enrollCourse = async (req, res) => {
     let student = await Student.findOne({ user: userId });
 
     if (!student) {
-      // Create student if not exists
-      student = new Student({ user: userId, course: [courseId] });
+      // Look up the User to copy collegeSlug and name into the new Student record.
+      // This ensures the student appears in college-scoped queries immediately.
+      const User = require("../models/User");
+      const userDoc = await User.findById(userId).lean();
+
+      student = new Student({
+        user: userId,
+        course: [courseId],
+        // Copy collegeSlug so /api/college/students/:slug returns this student
+        collegeSlug: userDoc?.collegeSlug || null,
+        // Copy name for convenience
+        name: userDoc?.name || undefined,
+      });
     } else {
       // Avoid duplicates (convert ObjectId to string for comparison)
       const courseIdStr = courseId.toString();

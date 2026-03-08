@@ -1,8 +1,30 @@
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import apiClient from "../../api/apiClient";
 import toast, { Toaster } from "react-hot-toast";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Users, Trophy, Mail, ChevronDown, LogOut, Search, Filter, 
+  X, Building2, GraduationCap, FileText, ExternalLink, CheckCircle
+} from "lucide-react";
 
-// HR Navbar Component (No changes needed here)
+// --- Animation Helpers ---
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 15 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay },
+});
+
+const modalVariants = {
+  hidden: { opacity: 0, scale: 0.95, y: 10 },
+  visible: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", damping: 25, stiffness: 300 } },
+  exit: { opacity: 0, scale: 0.95, y: 10, transition: { duration: 0.2 } }
+};
+
+// --- Design System Classes ---
+const cardBaseClass = "bg-white border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300";
+const inputClass = "w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all";
+
+// --- HR Navbar Component ---
 const HRNavbar = ({ hrInfo }) => {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const profileRef = useRef(null);
@@ -22,64 +44,89 @@ const HRNavbar = ({ hrInfo }) => {
     window.location.href = "/";
   };
 
+  const initials = hrInfo?.company ? hrInfo.company.charAt(0).toUpperCase() : "H";
+
   return (
-    <nav className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 flex justify-between items-center h-16">
-        <h1 className="text-2xl font-bold text-blue-700">HR Dashboard</h1>
+    <header className="bg-white border-b border-slate-200/80 sticky top-0 z-40 h-16">
+      <div className="h-full max-w-7xl mx-auto px-4 sm:px-8 flex justify-between items-center">
+        
+        {/* Logo */}
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1.5L14.5 5.25V10.75L8 14.5L1.5 10.75V5.25L8 1.5Z" fill="white"/>
+            </svg>
+          </div>
+          <span className="text-[19px] font-bold text-slate-900 tracking-tight hidden sm:block">
+            Proedx<span className="text-blue-600">.</span> HR
+          </span>
+        </div>
+
+        {/* Profile Dropdown */}
         <div className="relative" ref={profileRef}>
           <button
-            className="flex items-center space-x-3 focus:outline-none"
+            className="flex items-center gap-3 p-1 pr-2 rounded-full hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200/60 outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             onClick={() => setShowProfileMenu((v) => !v)}
           >
-            <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-white font-bold text-lg">
-              {hrInfo?.company ? hrInfo.company.charAt(0).toUpperCase() : "H"}
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 border border-slate-300 flex items-center justify-center text-slate-700 font-bold text-sm shadow-sm">
+              {initials}
             </div>
             <div className="text-left hidden sm:block">
-              <div className="font-semibold text-gray-800 text-sm">
+              <div className="font-bold text-slate-900 text-sm leading-tight">
                 {hrInfo?.company || "Company"}
               </div>
-              <div className="text-xs text-gray-500">
-                {hrInfo?.designation || "HR"}
+              <div className="text-[11px] font-medium text-slate-500 leading-tight">
+                {hrInfo?.designation || "HR Partner"}
               </div>
             </div>
+            <ChevronDown size={14} className="text-slate-400 hidden sm:block" />
           </button>
-          {showProfileMenu && (
-            <div className="absolute right-0 mt-2 w-56 bg-white border rounded-lg shadow-lg py-2 z-50">
-              <div className="px-4 py-3 border-b border-gray-100">
-                <div className="font-bold text-blue-700 text-base mb-1">
-                  {hrInfo?.company || "Company"}
-                </div>
-                <div className="text-xs text-gray-600 mb-1">
-                  {hrInfo?.designation || "HR"}
-                </div>
-                <div className="flex items-center text-xs text-gray-500 mb-1">
-                  {hrInfo?.phoneNumber && <span className="mr-1">📞</span>}
-                  {hrInfo?.phoneNumber || "No phone"}
-                </div>
-                <div className="flex items-center text-xs text-gray-500">
-                  {hrInfo?.address && <span className="mr-1">📍</span>}
-                  {hrInfo?.address || "No address"}
-                </div>
-              </div>
-              <button
-                onClick={handleLogout}
-                className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 flex items-center"
+
+          <AnimatePresence>
+            {showProfileMenu && (
+              <motion.div
+                initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="absolute right-0 mt-2 w-64 bg-white border border-slate-200/80 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] overflow-hidden z-50 p-2"
               >
-                <span className="mr-2">🚪</span> Logout
-              </button>
-            </div>
-          )}
+                <div className="px-4 py-3 mb-2 bg-slate-50/50 rounded-xl border border-slate-100">
+                  <div className="font-bold text-slate-900 text-sm truncate">
+                    {hrInfo?.company || "Company"}
+                  </div>
+                  <div className="text-xs text-slate-500 mb-2 truncate">
+                    {hrInfo?.designation || "HR"}
+                  </div>
+                  <div className="flex flex-col gap-1 text-[11px] text-slate-500 font-medium">
+                    {hrInfo?.phoneNumber && <span>{hrInfo.phoneNumber}</span>}
+                    {hrInfo?.address && <span className="truncate">{hrInfo.address}</span>}
+                  </div>
+                </div>
+                <div className="border-t border-slate-100 mt-1 pt-1">
+                  <button
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-2.5 px-3 py-2.5 text-sm font-bold text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                  >
+                    <LogOut size={14} /> Sign out
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 
+// --- Main Dashboard Component ---
 const Dashboard = () => {
   const [students, setStudents] = useState([]);
   const [invitedStudents, setInvitedStudents] = useState([]);
   const [hrInfo, setHrInfo] = useState(null);
   const [loading, setLoading] = useState(true);
+  
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [leaderboardDomain, setLeaderboardDomain] = useState("");
   const [leaderboardSkills, setLeaderboardSkills] = useState("");
@@ -87,8 +134,11 @@ const Dashboard = () => {
   const [filteredStudents, setFilteredStudents] = useState([]);
   const [studentDetails, setStudentDetails] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  
   const [filterDomain, setFilterDomain] = useState("");
   const [filterSkills, setFilterSkills] = useState("");
+  
+  const [processingId, setProcessingId] = useState(null); // Track which invite is sending
 
   const user = JSON.parse(localStorage.getItem("user"));
   const [reports, setReports] = useState([]);
@@ -102,14 +152,9 @@ const Dashboard = () => {
     }
   };
 
-  // Helper function to calculate average progress based on courseProgressMap
   const calculateAverageProgress = (courseProgressMap, courses) => {
-    if (!courses || courses.length === 0) {
-      return 0;
-    }
-    let totalProgress = 0;
-    let coursesWithProgress = 0;
-
+    if (!courses || courses.length === 0) return 0;
+    let totalProgress = 0, coursesWithProgress = 0;
     courses.forEach((course) => {
       const progress = courseProgressMap[course._id];
       if (typeof progress === "number") {
@@ -117,63 +162,34 @@ const Dashboard = () => {
         coursesWithProgress++;
       }
     });
-
-    if (coursesWithProgress === 0) {
-      return 0;
-    }
-    return Math.round(totalProgress / coursesWithProgress);
+    return coursesWithProgress === 0 ? 0 : Math.round(totalProgress / coursesWithProgress);
   };
 
   const fetchStudents = async () => {
     try {
       const res = await apiClient.get("/api/hr/students");
-      const studentsData = Array.isArray(res.data?.students)
-        ? res.data.students
-        : [];
+      const studentsData = Array.isArray(res.data?.students) ? res.data.students : [];
 
-      // --- START OF WORKAROUND FOR N+1 PROBLEM ---
-      // Fetch detailed progress for each student
       const studentsWithDetailedProgress = await Promise.all(
         studentsData.map(async (student) => {
           try {
-            const detailRes = await apiClient.get(
-              `/api/hr/student-details/${student._id}`
-            );
-            const { student: detailedStudent, courseProgressMap } =
-              detailRes.data || {};
+            const detailRes = await apiClient.get(`/api/hr/student-details/${student._id}`);
+            const { student: detailedStudent, courseProgressMap } = detailRes.data || {};
+            const calculatedProgress = calculateAverageProgress(courseProgressMap, detailedStudent.course);
 
-            // Calculate average progress using the detailed data
-            const calculatedProgress = calculateAverageProgress(
-              courseProgressMap,
-              detailedStudent.course // Use the courses from detailed student data
-            );
-
-            return {
-              ...student, // Keep original student data
-              calculatedProgress, // Add the calculated average progress
-              courseProgressMap: courseProgressMap, // Also store the map for modal
-              detailedCourses: detailedStudent.course, // Store detailed courses for modal
-            };
-          } catch (detailErr) {
-            console.warn(
-              `Could not fetch details for student ${student._id}:`,
-              detailErr
-            );
-            // Return student with 0 progress if details fetch fails
             return {
               ...student,
-              calculatedProgress: 0,
-              courseProgressMap: {},
-              detailedCourses: [],
+              calculatedProgress,
+              courseProgressMap: courseProgressMap,
+              detailedCourses: detailedStudent.course,
             };
+          } catch (detailErr) {
+            return { ...student, calculatedProgress: 0, courseProgressMap: {}, detailedCourses: [] };
           }
         })
       );
-      // --- END OF WORKAROUND ---
-
       setStudents(studentsWithDetailedProgress);
     } catch (err) {
-      console.error("Error fetching students:", err);
       toast.error("Failed to fetch student data.");
     }
   };
@@ -181,11 +197,8 @@ const Dashboard = () => {
   const fetchInvitedStudents = async () => {
     try {
       const res = await apiClient.get("/api/hr/invited");
-      setInvitedStudents(
-        Array.isArray(res.data?.students) ? res.data.students : []
-      );
+      setInvitedStudents(Array.isArray(res.data?.students) ? res.data.students : []);
     } catch (err) {
-      console.error("Error fetching invited students:", err);
       toast.error("Failed to fetch invited students list.");
     }
   };
@@ -195,7 +208,6 @@ const Dashboard = () => {
       const res = await apiClient.get(`/api/hr/${user._id}/details`);
       setHrInfo(res.data?.hr || null);
     } catch (err) {
-      console.error("Error fetching HR details:", err);
       toast.error("Failed to fetch HR profile details.");
     }
   };
@@ -203,45 +215,30 @@ const Dashboard = () => {
   useEffect(() => {
     const initializeDashboard = async () => {
       setLoading(true);
-      const [studentsRes, invitedRes, hrRes, reportsRes] =
-        await Promise.allSettled([
-          fetchStudents(),
-          fetchInvitedStudents(),
-          fetchHRDetails(),
-          fetchReports(),
-        ]);
+      await Promise.allSettled([fetchStudents(), fetchInvitedStudents(), fetchHRDetails(), fetchReports()]);
       setLoading(false);
     };
     initializeDashboard();
   }, []);
 
-  // Filter students based on domain and skills
   useEffect(() => {
     let filtered = [...students];
-
     if (filterDomain.trim()) {
-      filtered = filtered.filter(
-        (s) => s.domain?.toLowerCase() === filterDomain.toLowerCase()
-      );
+      filtered = filtered.filter((s) => s.domain?.toLowerCase() === filterDomain.toLowerCase());
     }
-
     if (filterSkills.trim()) {
       filtered = filtered.filter((s) =>
-        s.skills?.some((skill) =>
-          skill.toLowerCase().includes(filterSkills.toLowerCase())
-        )
+        s.skills?.some((skill) => skill.toLowerCase().includes(filterSkills.toLowerCase()))
       );
     }
-
     setFilteredStudents(filtered);
   }, [filterDomain, filterSkills, students]);
 
   const handleConfirmHire = async (student) => {
     if (!hrInfo || !hrInfo._id || !hrInfo.company) {
-      toast.error("HR profile not found. Please re-login.");
-      return;
+      return toast.error("HR profile not found. Please re-login.");
     }
-
+    setProcessingId(student._id);
     try {
       const res = await apiClient.post("/api/hr/send-invite", {
         studentId: student._id,
@@ -251,17 +248,17 @@ const Dashboard = () => {
 
       if (res.data.success) {
         toast.success("Invitation sent successfully!");
-        fetchInvitedStudents(); // refresh list
+        fetchInvitedStudents();
       } else {
         toast.error(res.data.message || "Failed to send invitation.");
       }
     } catch (err) {
-      console.error("Error sending hire invitation:", err);
       toast.error("Error sending invite. Please try again later.");
+    } finally {
+      setProcessingId(null);
     }
   };
 
-  // Leaderboard logic (top 3 by calculated average progress)
   const leaderboard = useMemo(() => {
     return [...students]
       .filter((s) => s.calculatedProgress !== undefined)
@@ -269,486 +266,383 @@ const Dashboard = () => {
       .slice(0, 3);
   }, [students]);
 
-  if (loading)
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 text-lg font-semibold">
-        Loading...
-      </div>
-    );
-
-  // Stat cards data
-  const statCards = [
-    {
-      title: "Total Students",
-      value: students.length,
-      icon: (
-        <div className="p-2 bg-blue-100 rounded-lg">
-          <span role="img" aria-label="users">
-            👥
-          </span>
-        </div>
-      ),
-      color: "blue",
-    },
-    {
-      title: "Leaderboard",
-      value: (
-        <div className="flex flex-col gap-1">
-          {leaderboard.map((s, i) => (
-            <span
-              key={s._id}
-              className="text-xs font-semibold text-gray-900 whitespace-normal break-words max-w-xs"
-            >
-              {i + 1}. {s.user?.name || "N/A"} ({s.calculatedProgress || 0}%)
-            </span>
-          ))}
-        </div>
-      ),
-      icon: (
-        <div className="p-2 bg-yellow-100 rounded-lg">
-          <span role="img" aria-label="trophy">
-            🏆
-          </span>
-        </div>
-      ),
-      color: "yellow",
-      leaderboard: true,
-      onClick: () => setShowLeaderboard(true),
-    },
-    {
-      title: "Invited Students",
-      value: invitedStudents.length,
-      icon: (
-        <div className="p-2 bg-green-100 rounded-lg">
-          <span role="img" aria-label="invite">
-            ✉️
-          </span>
-        </div>
-      ),
-      color: "green",
-    },
-  ];
-
-  // Helper for student avatar
   const getAvatar = (name) => (name ? name.charAt(0).toUpperCase() : "S");
 
   const handleStudentClick = async (studentId) => {
     try {
-      // When clicking "View Details", we already have the detailed data if the N+1 workaround is active.
-      // Find the student from the `students` state to avoid another API call.
       const studentData = students.find((s) => s._id === studentId);
-
       if (studentData) {
-        // If we already fetched detailed data, use it
         setStudentDetails({
-          student: {
-            ...studentData,
-            course: studentData.detailedCourses, // Use the detailed courses
-          },
+          student: { ...studentData, course: studentData.detailedCourses },
           courseProgressMap: studentData.courseProgressMap,
         });
-        // Fetch reports for this student to determine which courses have reports
-        try {
-          const repRes = await apiClient.get("/api/aiInterview/all-reports");
-          const allReports = Array.isArray(repRes.data) ? repRes.data : [];
-          // Normalize to strings for easy comparison
-          setReports(
-            allReports.map((r) => ({
-              student: String(r.student),
-              course: String(r.course),
-            }))
-          );
-        } catch (e) {
-          console.warn("Failed to fetch reports for HR modal", e);
-          setReports([]);
-        }
-        setShowModal(true);
       } else {
-        // Fallback: if for some reason data isn't in state, fetch it
         const res = await apiClient.get(`/api/hr/student-details/${studentId}`);
         setStudentDetails(res.data);
-        // fetch reports for this student
-        try {
-          const repRes = await apiClient.get("/api/aiInterview/all-reports");
-          const allReports = Array.isArray(repRes.data) ? repRes.data : [];
-          setReports(
-            allReports.map((r) => ({
-              student: String(r.student),
-              course: String(r.course),
-            }))
-          );
-        } catch (e) {
-          console.warn("Failed to fetch reports for HR modal", e);
-          setReports([]);
-        }
-        setShowModal(true);
       }
+      
+      const repRes = await apiClient.get("/api/aiInterview/all-reports");
+      const allReports = Array.isArray(repRes.data) ? repRes.data : [];
+      setReports(allReports.map((r) => ({ student: String(r.student), course: String(r.course) })));
+      
+      setShowModal(true);
     } catch (err) {
-      console.error("Error fetching student details:", err);
       toast.error("Failed to fetch student details.");
     }
   };
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center">
+        <div className="w-10 h-10 border-2 border-slate-300 border-t-blue-600 rounded-full animate-spin mb-4" />
+        <p className="text-sm font-medium text-slate-500">Loading candidate data...</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Toaster />
+    <div className="min-h-screen bg-[#F8F9FA] font-sans text-slate-900 pb-20">
+      <Toaster position="top-center" />
       <HRNavbar hrInfo={hrInfo} />
-      <div className="max-w-6xl mx-auto py-10 px-4 sm:px-8">
-        {/* Stat Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          {statCards.map((card, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-lg shadow p-6 flex items-center cursor-pointer"
-              onClick={card.onClick}
-            >
-              {card.icon}
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">
-                  {card.title}
-                </p>
-                {card.value}
+      
+      <main className="max-w-7xl mx-auto py-10 px-6 sm:px-10">
+        
+        {/* --- Header & Stats Grid --- */}
+        <motion.div {...fadeUp(0)} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          
+          {/* Total Students */}
+          <div className={`${cardBaseClass} p-6 flex items-center gap-5`}>
+            <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0">
+              <Users size={24} />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Total Candidates</p>
+              <h3 className="text-3xl font-bold text-slate-900 leading-none">{students.length}</h3>
+            </div>
+          </div>
+
+          {/* Leaderboard Card */}
+          <div 
+            onClick={() => setShowLeaderboard(true)}
+            className={`${cardBaseClass} p-6 cursor-pointer group flex gap-5`}
+          >
+            <div className="w-14 h-14 rounded-2xl bg-yellow-50 flex items-center justify-center text-yellow-600 flex-shrink-0 group-hover:scale-105 transition-transform">
+              <Trophy size={24} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex justify-between items-start mb-2">
+                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Top Performers</p>
+              </div>
+              <div className="space-y-1.5">
+                {leaderboard.length === 0 ? (
+                  <p className="text-sm text-slate-500 italic">No data yet</p>
+                ) : (
+                  leaderboard.map((s, i) => (
+                    <div key={s._id} className="flex items-center justify-between text-sm">
+                      <span className="font-bold text-slate-700 truncate mr-2">
+                        <span className="text-slate-400 mr-1">{i + 1}.</span> {s.user?.name || "N/A"}
+                      </span>
+                      <span className="font-semibold text-blue-600">{s.calculatedProgress || 0}%</span>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Filters */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-6">
-          {/* Domain Dropdown */}
-          <select
-            value={filterDomain}
-            onChange={(e) => setFilterDomain(e.target.value)}
-            className="border p-2 rounded w-full sm:w-1/2 focus:ring-blue-500 focus:border-blue-500"
-          >
-            <option value="">All Domains</option>
-            <option value="Technology and Innovation">
-              Technology and Innovation
-            </option>
-            <option value="Healthcare and Wellness">
-              Healthcare and Wellness
-            </option>
-            <option value="Business and Finance">Business and Finance</option>
-            <option value="Arts and Creativity">Arts and Creativity</option>
-            <option value="Education and Social Services">
-              Education and Social Services
-            </option>
-          </select>
+          {/* Invited Students */}
+          <div className={`${cardBaseClass} p-6 flex items-center gap-5`}>
+            <div className="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 flex-shrink-0">
+              <Mail size={24} />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Invited Candidates</p>
+              <h3 className="text-3xl font-bold text-slate-900 leading-none">{invitedStudents.length}</h3>
+            </div>
+          </div>
 
-          {/* Skills Text Input */}
-          <input
-            type="text"
-            placeholder="Filter by skills (e.g., React, Python)"
-            value={filterSkills}
-            onChange={(e) => setFilterSkills(e.target.value)}
-            className="border p-2 rounded w-full sm:w-1/2 focus:ring-blue-500 focus:border-blue-500"
-          />
-        </div>
+        </motion.div>
 
-        {/* Leaderboard Modal */}
+        {/* --- Controls / Filters --- */}
+        <motion.div {...fadeUp(0.1)} className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row gap-4 mb-8">
+          <div className="relative flex-1">
+            <Filter size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <select
+              value={filterDomain}
+              onChange={(e) => setFilterDomain(e.target.value)}
+              className={`${inputClass} pl-10 appearance-none`}
+            >
+              <option value="">All Domains</option>
+              <option value="Technology and Innovation">Technology and Innovation</option>
+              <option value="Healthcare and Wellness">Healthcare and Wellness</option>
+              <option value="Business and Finance">Business and Finance</option>
+              <option value="Arts and Creativity">Arts and Creativity</option>
+              <option value="Education and Social Services">Education and Social Services</option>
+            </select>
+            <ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+          </div>
+          
+          <div className="relative flex-1">
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              placeholder="Filter by skills (e.g. React, Python)"
+              value={filterSkills}
+              onChange={(e) => setFilterSkills(e.target.value)}
+              className={`${inputClass} pl-10`}
+            />
+          </div>
+        </motion.div>
+
+        {/* --- Student Grid --- */}
+        <motion.div {...fadeUp(0.15)}>
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="text-lg font-bold text-slate-900">Candidate Directory</h2>
+            <span className="text-sm font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">{filteredStudents.length} Results</span>
+          </div>
+
+          {filteredStudents.length === 0 ? (
+            <div className="bg-white border border-slate-200/80 rounded-2xl p-16 text-center shadow-sm">
+              <Users size={40} className="text-slate-300 mx-auto mb-4" />
+              <h3 className="text-lg font-bold text-slate-900 mb-1">No candidates found</h3>
+              <p className="text-sm text-slate-500">Try adjusting your filters to broaden your search.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {filteredStudents.map((student) => {
+                const progress = student.calculatedProgress || 0;
+                
+                return (
+                  <div key={student._id} className={`${cardBaseClass} p-6 flex flex-col items-center text-center relative overflow-hidden group`}>
+                    
+                    {/* Top Accent Line */}
+                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-violet-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                    <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-800 rounded-full flex items-center justify-center text-white font-bold text-xl mb-4 shadow-sm border-2 border-white ring-2 ring-slate-100">
+                      {getAvatar(student.user?.name)}
+                    </div>
+                    
+                    <h3 className="font-bold text-lg text-slate-900 leading-tight mb-1 truncate w-full">
+                      {student.user?.name || "N/A"}
+                    </h3>
+                    <p className="text-xs font-medium text-slate-500 mb-4 truncate w-full">
+                      {student.user?.email || "N/A"}
+                    </p>
+
+                    <div className="w-full bg-slate-50 border border-slate-100 rounded-xl p-3 mb-5 space-y-2">
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="font-bold text-slate-400 uppercase tracking-wider">College</span>
+                        <span className="font-semibold text-slate-800 truncate max-w-[120px]" title={student.college}>{student.college || "N/A"}</span>
+                      </div>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="font-bold text-slate-400 uppercase tracking-wider">Roll No</span>
+                        <span className="font-semibold text-slate-800">{student.rollNumber || "N/A"}</span>
+                      </div>
+                      <div className="flex justify-between items-center text-xs border-t border-slate-200/60 pt-2 mt-2">
+                        <span className="font-bold text-slate-400 uppercase tracking-wider">Progress</span>
+                        <span className="font-bold text-blue-600">{progress}%</span>
+                      </div>
+                      {/* Progress Bar */}
+                      <div className="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                        <div className="h-full bg-blue-500 rounded-full transition-all duration-500" style={{ width: `${progress}%` }} />
+                      </div>
+                    </div>
+
+                    <div className="w-full space-y-2 mt-auto">
+                      <button
+                        className="w-full py-2.5 bg-white border-2 border-slate-100 text-slate-700 text-sm font-bold rounded-xl hover:border-blue-200 hover:text-blue-700 transition-colors shadow-sm"
+                        onClick={() => handleStudentClick(student._id)}
+                      >
+                        View Profile
+                      </button>
+                      <button
+                        className={`w-full py-2.5 text-white text-sm font-bold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2
+                          ${processingId === student._id ? "bg-blue-400 cursor-wait" : "bg-blue-600 hover:bg-blue-700 hover:shadow hover:-translate-y-0.5"}
+                        `}
+                        disabled={processingId === student._id}
+                        onClick={() => handleConfirmHire(student)}
+                      >
+                        {processingId === student._id ? (
+                          <><div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"/> Sending...</>
+                        ) : (
+                          <><Mail size={14}/> Send Invitation</>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </motion.div>
+      </main>
+
+      {/* --- Leaderboard Modal --- */}
+      <AnimatePresence>
         {showLeaderboard && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 p-4">
-            <div className="bg-white rounded-lg shadow-xl p-6 max-w-2xl w-full relative">
-              <button
-                className="absolute top-3 right-4 text-gray-400 hover:text-gray-800 text-xl"
-                onClick={() => setShowLeaderboard(false)}
-              >
-                &times;
-              </button>
-              <h2 className="text-2xl font-bold mb-4 flex items-center text-gray-800">
-                <span role="img" aria-label="trophy" className="mr-2">
-                  🏆
-                </span>
-                Leaderboard
-              </h2>
-
-              {/* Filters inside leaderboard */}
-              <div className="flex flex-col sm:flex-row gap-4 mb-4">
-                <select
-                  value={leaderboardDomain}
-                  onChange={(e) => setLeaderboardDomain(e.target.value)}
-                  className="border p-2 rounded w-full sm:w-1/2 focus:ring-blue-500 focus:border-blue-500"
-                >
-                  <option value="">All Domains</option>
-                  <option value="Technology and Innovation">
-                    Technology and Innovation
-                  </option>
-                  <option value="Healthcare and Wellness">
-                    Healthcare and Wellness
-                  </option>
-                  <option value="Business and Finance">
-                    Business and Finance
-                  </option>
-                  <option value="Arts and Creativity">
-                    Arts and Creativity
-                  </option>
-                  <option value="Education and Social Services">
-                    Education and Social Services
-                  </option>
-                </select>
-
-                <input
-                  type="text"
-                  placeholder="Filter by skills"
-                  value={leaderboardSkills}
-                  onChange={(e) => setLeaderboardSkills(e.target.value)}
-                  className="border p-2 rounded w-full sm:w-1/2 focus:ring-blue-500 focus:border-blue-500"
-                />
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowLeaderboard(false)} className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" />
+            <motion.div variants={modalVariants} initial="hidden" animate="visible" exit="exit" className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl relative z-10 overflow-hidden flex flex-col max-h-[85vh]">
+              
+              <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-yellow-100 text-yellow-600 rounded-lg"><Trophy size={20}/></div>
+                  <h2 className="text-xl font-bold text-slate-900">Leaderboard</h2>
+                </div>
+                <button onClick={() => setShowLeaderboard(false)} className="p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 rounded-lg transition-colors"><X size={20} /></button>
               </div>
 
-              <ol className="space-y-3 max-h-96 overflow-y-auto pr-2">
-                {[...students]
-                  .filter((s) => s.calculatedProgress !== undefined)
-                  .filter((s) =>
-                    leaderboardDomain
-                      ? s.domain?.toLowerCase() ===
-                        leaderboardDomain.toLowerCase()
-                      : true
-                  )
-                  .filter((s) =>
-                    leaderboardSkills
-                      ? s.skills?.some((skill) =>
-                          skill
-                            .toLowerCase()
-                            .includes(leaderboardSkills.toLowerCase())
-                        )
-                      : true
-                  )
-                  .sort(
-                    (a, b) =>
-                      (b.calculatedProgress || 0) - (a.calculatedProgress || 0)
-                  )
-                  .map((s, idx) => (
-                    <li
-                      key={s._id || idx}
-                      onClick={() => handleStudentClick(s._id)}
-                      className="flex items-center justify-between px-2 py-2 rounded hover:bg-gray-100 cursor-pointer transition duration-150 ease-in-out"
-                    >
-                      <div className="flex items-center space-x-3">
-                        <span
-                          className={`font-bold text-lg ${
-                            idx === 0
-                              ? "text-yellow-600"
-                              : idx === 1
-                              ? "text-gray-500"
-                              : idx === 2
-                              ? "text-orange-700"
-                              : "text-gray-700"
-                          }`}
-                        >
-                          #{idx + 1}
-                        </span>
-                        <div className="flex flex-col">
-                          <span className="font-semibold text-gray-900">
-                            {s.user?.name || "N/A"}
+              <div className="p-6 bg-white border-b border-slate-100 flex flex-col sm:flex-row gap-4">
+                <div className="relative flex-1">
+                  <select value={leaderboardDomain} onChange={(e) => setLeaderboardDomain(e.target.value)} className={`${inputClass} appearance-none`}>
+                    <option value="">All Domains</option>
+                    <option value="Technology and Innovation">Technology and Innovation</option>
+                    <option value="Healthcare and Wellness">Healthcare and Wellness</option>
+                    <option value="Business and Finance">Business and Finance</option>
+                    <option value="Arts and Creativity">Arts and Creativity</option>
+                    <option value="Education and Social Services">Education and Social Services</option>
+                  </select>
+                  <ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                </div>
+                <div className="relative flex-1">
+                  <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input type="text" placeholder="Filter by skills" value={leaderboardSkills} onChange={(e) => setLeaderboardSkills(e.target.value)} className={`${inputClass} pl-10`} />
+                </div>
+              </div>
+
+              <div className="p-6 overflow-y-auto scrollbar-thin flex-1">
+                <div className="space-y-3">
+                  {[...students]
+                    .filter((s) => s.calculatedProgress !== undefined)
+                    .filter((s) => leaderboardDomain ? s.domain?.toLowerCase() === leaderboardDomain.toLowerCase() : true)
+                    .filter((s) => leaderboardSkills ? s.skills?.some((skill) => skill.toLowerCase().includes(leaderboardSkills.toLowerCase())) : true)
+                    .sort((a, b) => (b.calculatedProgress || 0) - (a.calculatedProgress || 0))
+                    .map((s, idx) => (
+                      <div key={s._id || idx} onClick={() => handleStudentClick(s._id)} className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-300 hover:shadow-sm cursor-pointer transition-all group">
+                        <div className="flex items-center gap-4">
+                          <span className={`text-lg font-black w-8 text-center
+                            ${idx === 0 ? "text-yellow-500" : idx === 1 ? "text-slate-400" : idx === 2 ? "text-orange-400" : "text-slate-300"}
+                          `}>
+                            #{idx + 1}
                           </span>
-                          <span className="text-xs text-gray-500">
-                            {s.college || "N/A"}
-                          </span>
+                          <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 font-bold shadow-sm group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                            {getAvatar(s.user?.name)}
+                          </div>
+                          <div>
+                            <p className="font-bold text-slate-900 group-hover:text-blue-700 transition-colors">{s.user?.name || "N/A"}</p>
+                            <p className="text-[11px] font-medium text-slate-500">{s.college || "N/A"}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-sm font-black text-blue-600">{s.calculatedProgress || 0}%</p>
+                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Completion</p>
                         </div>
                       </div>
-                      <span className="text-sm font-medium text-gray-700">
-                        {s.calculatedProgress || 0}%
-                      </span>
-                    </li>
-                  ))}
-              </ol>
-            </div>
-          </div>
-        )}
-
-        {/* All Students Grid */}
-        <h2 className="text-xl font-semibold mb-4 text-gray-800">
-          All Students
-        </h2>
-        {filteredStudents.length === 0 ? (
-          <div className="bg-white rounded-xl shadow p-6 text-gray-500 text-center">
-            No students found matching your criteria.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredStudents.map((student) => (
-              <div
-                key={student._id}
-                className="bg-white rounded-lg p-6 shadow hover:shadow-lg transition flex flex-col items-center border border-gray-100"
-              >
-                <div className="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-2xl mb-3">
-                  {getAvatar(student.user?.name)}
-                </div>
-                <h3 className="font-semibold text-lg text-gray-900 text-center">
-                  {student.user?.name || "N/A"}
-                </h3>
-                <div className="text-gray-600 text-sm text-center mb-2">
-                  {student.user?.email || "N/A"}
-                </div>
-                {/* Display College, Roll No, College Course */}
-                <div className="text-xs text-gray-500 text-center mb-1">
-                  <strong>College:</strong> {student.college || "N/A"}
-                </div>
-                <div className="text-xs text-gray-500 text-center mb-1">
-                  <strong>Roll No:</strong> {student.rollNumber || "N/A"}
-                </div>
-                <div className="text-xs text-gray-500 text-center mb-2">
-                  <strong>College Course:</strong>{" "}
-                  {student.collegecourse || "N/A"}
-                </div>
-
-                {/* Progress Bar based on calculatedAverageProgress */}
-                <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
-                  <div
-                    className="h-2 rounded-full bg-gradient-to-r from-green-400 to-blue-500"
-                    style={{ width: `${student.calculatedProgress || 0}%` }}
-                  ></div>
-                </div>
-                <div className="text-xs text-gray-500 mb-2">
-                  Progress: {student.calculatedProgress || 0}%
-                </div>
-                <div className="flex flex-col gap-2 w-full">
-                  <button
-                    className="px-4 py-2 bg-gray-100 text-blue-600 rounded-lg font-semibold shadow hover:bg-gray-200 transition"
-                    onClick={() => handleStudentClick(student._id)}
-                  >
-                    View Details
-                  </button>
-                  <button
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold shadow hover:bg-blue-700 transition"
-                    onClick={() => handleConfirmHire(student)}
-                  >
-                    Send Hire Invitation
-                  </button>
+                    ))}
                 </div>
               </div>
-            ))}
+            </motion.div>
           </div>
         )}
+      </AnimatePresence>
 
-        {/* Modal with Full Student Details */}
+      {/* --- Student Details Modal --- */}
+      <AnimatePresence>
         {showModal && studentDetails && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center px-4">
-            <div className="bg-white rounded-xl p-6 shadow-xl w-full max-w-2xl max-h-[80vh] overflow-y-auto relative">
-              <button
-                onClick={() => setShowModal(false)}
-                className="absolute top-3 right-4 text-gray-400 hover:text-gray-800 text-xl"
-              >
-                &times;
-              </button>
-              <h2 className="text-2xl font-bold text-blue-700 mb-4">
-                {studentDetails.student.name}'s Details
-              </h2>
-              <div className="space-y-2 text-gray-700 text-sm">
-                <p>
-                  <strong>Email:</strong> {studentDetails.student.user?.email}
-                </p>
-                <p>
-                  <strong>College:</strong> {studentDetails.student.college}
-                </p>
-                <p>
-                  <strong>Branch:</strong> {studentDetails.student.branch}
-                </p>
-                <p>
-                  <strong>Roll No:</strong> {studentDetails.student.rollNumber}
-                </p>
-                <p>
-                  <strong>College Course:</strong>{" "}
-                  {studentDetails.student.collegecourse}
-                </p>
-                <p>
-                  <strong>Domain:</strong>{" "}
-                  {studentDetails.student.domain || "N/A"}
-                </p>
-                <p>
-                  <strong>Skills:</strong>{" "}
-                  {Array.isArray(studentDetails.student.skills) &&
-                  studentDetails.student.skills.length > 0
-                    ? studentDetails.student.skills.join(", ")
-                    : "N/A"}
-                </p>
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowModal(false)} className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" />
+            <motion.div variants={modalVariants} initial="hidden" animate="visible" exit="exit" className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl relative z-10 flex flex-col max-h-[90vh] overflow-hidden">
+              
+              {/* Modal Header */}
+              <div className="p-6 border-b border-slate-100 bg-slate-50 flex items-start justify-between flex-shrink-0">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white text-2xl font-bold shadow-sm border border-blue-200">
+                    {getAvatar(studentDetails.student.user?.name)}
+                  </div>
+                  <div>
+                    <h2 className="text-2xl font-bold text-slate-900 tracking-tight leading-none mb-1.5">{studentDetails.student.user?.name}</h2>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-widest bg-blue-100 text-blue-700">Candidate Profile</span>
+                  </div>
+                </div>
+                <button onClick={() => setShowModal(false)} className="p-2 text-slate-400 hover:bg-slate-200 hover:text-slate-700 rounded-lg transition-colors"><X size={20} /></button>
               </div>
 
-              <div className="mt-6">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                  Course Progress
-                </h3>
+              {/* Modal Body */}
+              <div className="p-6 overflow-y-auto scrollbar-thin">
+                
+                {/* Meta Info Grid */}
+                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Academic Information</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1.5"><Building2 size={12}/> Institution</p>
+                    <p className="text-sm font-semibold text-slate-900">{studentDetails.student.college}</p>
+                  </div>
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1.5"><GraduationCap size={12}/> Degree</p>
+                    <p className="text-sm font-semibold text-slate-900">{studentDetails.student.collegecourse} • {studentDetails.student.branch}</p>
+                  </div>
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 sm:col-span-2">
+                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 flex items-center gap-1.5"><FileText size={12}/> Skills</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {Array.isArray(studentDetails.student.skills) && studentDetails.student.skills.length > 0 
+                        ? studentDetails.student.skills.map((skill, i) => <span key={i} className="px-2.5 py-1 bg-white border border-slate-200 text-slate-600 text-xs font-bold rounded-lg">{skill}</span>)
+                        : <span className="text-sm text-slate-500 italic">No skills listed</span>}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Course Progress List */}
+                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Course Completion</h3>
                 <div className="space-y-4">
                   {studentDetails.student.course.length > 0 ? (
-                    studentDetails.student.course.map((course) => (
-                      <div
-                        key={course._id}
-                        className="bg-gray-50 p-4 rounded-lg border"
-                      >
-                        <div className="font-semibold text-blue-600 text-md mb-1">
-                          {course.title}
-                        </div>
-                        <div className="text-sm text-gray-600 mb-1">
-                          {course.description}
-                        </div>
+                    studentDetails.student.course.map((course) => {
+                      const progress = Math.min(Math.max(studentDetails.courseProgressMap[course._id] || 0, 0), 100);
+                      const studentUserId = String(studentDetails.student.user?._id || studentDetails.student.user);
+                      const hasReport = progress === 100 && reports.some((r) => r.student === studentUserId && r.course === String(course._id));
 
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                          <div
-                            className="bg-blue-500 h-2 rounded-full"
-                            style={{
-                              width: `${Math.min(
-                                Math.max(
-                                  studentDetails.courseProgressMap[
-                                    course._id
-                                  ] || 0,
-                                  0
-                                ),
-                                100
-                              )}%`,
-                            }}
-                          ></div>
-                        </div>
-                        <div className="text-xs text-right text-gray-500 mt-1">
-                          {Math.min(
-                            Math.max(
-                              studentDetails.courseProgressMap[course._id] || 0,
-                              0
-                            ),
-                            100
-                          )}
-                          % completed
-                        </div>
-
-                        {/* ✅ View Report Button only if progress is exactly 100% and a report exists */}
-                        {Math.round(
-                          studentDetails.courseProgressMap[course._id] || 0
-                        ) === 100 &&
-                          reports.some((r) => {
-                            const studentUserId = String(
-                              studentDetails.student.user?._id ||
-                                studentDetails.student.user
-                            );
-                            return (
-                              r.student === studentUserId &&
-                              r.course === String(course._id)
-                            );
-                          }) && (
-                            <div className="mt-3 flex justify-end">
-                              <button
-                                className="px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition"
-                                onClick={() =>
-                                  window.open(
-                                    `/ai-interview-analysis/${course._id}?view=hr`,
-                                    "_blank"
-                                  )
-                                }
-                              >
-                                View Report
-                              </button>
+                      return (
+                        <div key={course._id} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+                            <div>
+                              <h4 className="font-bold text-slate-900 text-base leading-snug mb-1">{course.title}</h4>
+                              <p className="text-xs font-medium text-slate-500 line-clamp-2">{course.description}</p>
                             </div>
-                          )}
-                      </div>
-                    ))
+                            {hasReport && (
+                              <button
+                                className="flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 bg-blue-50 text-blue-700 text-xs font-bold rounded-lg hover:bg-blue-100 transition-colors border border-blue-200/60"
+                                onClick={() => window.open(`/ai-interview-analysis/${course._id}?view=hr`, "_blank")}
+                              >
+                                View AI Report <ExternalLink size={12}/>
+                              </button>
+                            )}
+                          </div>
+
+                          <div>
+                            <div className="flex justify-between items-center text-xs font-bold mb-1.5">
+                              <span className="text-slate-500">Progress</span>
+                              <span className={progress === 100 ? "text-emerald-600 flex items-center gap-1" : "text-blue-600"}>
+                                {progress === 100 && <CheckCircle size={12}/>} {progress}%
+                              </span>
+                            </div>
+                            <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                              <div className={`h-full rounded-full transition-all duration-500 ${progress === 100 ? "bg-emerald-500" : "bg-blue-500"}`} style={{ width: `${progress}%` }} />
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })
                   ) : (
-                    <p className="text-gray-500">No courses enrolled.</p>
+                    <div className="bg-slate-50 border border-slate-100 rounded-xl p-6 text-center">
+                      <p className="text-sm font-medium text-slate-500">No courses enrolled yet.</p>
+                    </div>
                   )}
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         )}
-      </div>
+      </AnimatePresence>
+
     </div>
   );
 };

@@ -81,6 +81,7 @@ const StudentNavbar = () => {
     if (user && (user._id || user.id)) fetchNotifications();
   }, [user]);
 
+  // CRITICAL CHECK: This determines if the user has completed their profile details
   useEffect(() => {
     const checkStudentDetails = async () => {
       setCheckingDetails(true);
@@ -89,7 +90,8 @@ const StudentNavbar = () => {
       if (!userId) { setShowNavLinks(false); setCheckingDetails(false); return; }
       try {
         const res = await apiClient.get(`/api/students/details/${userId}`);
-        setShowNavLinks(!!(res.data || userId));
+        // If details exist and have required fields (e.g. college), show links
+        setShowNavLinks(!!(res.data && res.data.college));
       } catch { setShowNavLinks(false); }
       setCheckingDetails(false);
     };
@@ -116,16 +118,17 @@ const StudentNavbar = () => {
 
           {/* ── Logo ─────────────────────────────── */}
           <div className="flex items-center gap-3">
-            <button
-              className="mobile-toggle-btn md:hidden p-2 rounded-md hover:bg-slate-50 transition-colors text-slate-500"
-              onClick={() => setShowMobileMenu(!showMobileMenu)}
-            >
-              <Menu size={20}/>
-            </button>
+            {showNavLinks && !checkingDetails && (
+              <button
+                className="mobile-toggle-btn md:hidden p-2 rounded-md hover:bg-slate-50 transition-colors text-slate-500"
+                onClick={() => setShowMobileMenu(!showMobileMenu)}
+              >
+                <Menu size={20}/>
+              </button>
+            )}
 
             <Link to="/student/dashboard" className="flex items-center gap-2.5 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md">
               <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm">
-                {/* SVG from your logo */}
                 <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1.5L14.5 5.25V10.75L8 14.5L1.5 10.75V5.25L8 1.5Z" fill="white"/>
                 </svg>
@@ -258,16 +261,22 @@ const StudentNavbar = () => {
                       <p className="text-sm font-bold text-slate-900 truncate">{user.name}</p>
                       <p className="text-xs font-medium text-slate-500 truncate">{user.email}</p>
                     </div>
+                    
                     <div className="space-y-1">
-                      {[
-                        { label:"Account Settings", icon:<Settings size={14}/>, action:() => { setShowProfileMenu(false); navigate("/student/profilesettings"); } },
-                        { label:"Academic Profile", icon:<User size={14}/>,     action: handleStudentDetails },
-                      ].map((item, i) => (
-                        <button key={i} onClick={item.action} className="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-colors">
-                          <span className="text-slate-400">{item.icon}</span> {item.label}
-                        </button>
-                      ))}
-                      <div className="border-t border-slate-100 mt-2 pt-2">
+                      {/* ONLY SHOW SETTINGS IF PROFILE IS COMPLETE */}
+                      {showNavLinks && !checkingDetails && (
+                        <>
+                          <button onClick={() => { setShowProfileMenu(false); navigate("/student/profilesettings"); }} className="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-colors">
+                            <Settings size={14} className="text-slate-400"/> Account Settings
+                          </button>
+                          <button onClick={handleStudentDetails} className="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-colors">
+                            <User size={14} className="text-slate-400"/> Academic Profile
+                          </button>
+                        </>
+                      )}
+                      
+                      {/* LOGOUT IS ALWAYS AVAILABLE */}
+                      <div className={`pt-1 ${showNavLinks && !checkingDetails ? 'border-t border-slate-100 mt-2' : ''}`}>
                         <button onClick={handleLogout} className="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-bold text-red-600 hover:bg-red-50 rounded-xl transition-colors">
                           <LogOut size={14}/> Sign out
                         </button>
@@ -322,10 +331,12 @@ const StudentNavbar = () => {
               )}
 
               {/* Drawer footer */}
-              <div className="border-t border-slate-100 p-4 space-y-1">
-                <button onClick={() => { navigate("/student/profilesettings"); setShowMobileMenu(false); }} className="flex items-center gap-3 w-full px-4 py-3 text-sm font-bold text-slate-600 hover:bg-slate-50 rounded-xl transition-colors">
-                  <Settings size={16} className="text-slate-400"/> Account Settings
-                </button>
+              <div className="border-t border-slate-100 p-4 space-y-1 mt-auto">
+                {showNavLinks && !checkingDetails && (
+                  <button onClick={() => { navigate("/student/profilesettings"); setShowMobileMenu(false); }} className="flex items-center gap-3 w-full px-4 py-3 text-sm font-bold text-slate-600 hover:bg-slate-50 rounded-xl transition-colors">
+                    <Settings size={16} className="text-slate-400"/> Account Settings
+                  </button>
+                )}
                 <button onClick={handleLogout} className="flex items-center gap-3 w-full px-4 py-3 text-sm font-bold text-red-600 hover:bg-red-50 rounded-xl transition-colors">
                   <LogOut size={16}/> Sign out
                 </button>

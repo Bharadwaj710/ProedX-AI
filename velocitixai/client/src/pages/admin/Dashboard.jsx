@@ -103,6 +103,7 @@ const Dashboard = () => {
     activeStudents: 0,
     partnerColleges: 0,
     activeHRs: 0,
+    totalCourses: 0,
   });
   const [statsLoading, setStatsLoading] = useState(true);
   const [statsError, setStatsError] = useState(null);
@@ -158,6 +159,7 @@ const Dashboard = () => {
           activeStudents: res.data.activeStudents,
           partnerColleges: res.data.partnerColleges,
           activeHRs: res.data.activeHRs,
+          totalCourses: res.data.totalCourses,
         });
         setStatsError(null);
       })
@@ -190,6 +192,7 @@ const Dashboard = () => {
               activeStudents: res.data.activeStudents,
               partnerColleges: res.data.partnerColleges,
               activeHRs: res.data.activeHRs,
+              totalCourses: res.data.totalCourses,
             });
             setStatsError(null);
           })
@@ -249,7 +252,7 @@ const Dashboard = () => {
               ) : (
                 <>
                   {/* Stats Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
                     <StatCard
                       title="Total Users"
                       value={dashboardStats.totalUsers ?? 0}
@@ -286,6 +289,14 @@ const Dashboard = () => {
                       onClick={() => setActiveTab("hrs")}
                       delay={0.2}
                     />
+                    <StatCard
+                      title="Total Courses"
+                      value={dashboardStats.totalCourses ?? 0}
+                      icon={BookOpen}
+                      colorKey="blue"
+                      onClick={() => setActiveTab("courses")}
+                      delay={0.25}
+                    />
                   </div>
 
                   {/* Main Grid Layout for Actions & Activity */}
@@ -316,7 +327,7 @@ const Dashboard = () => {
                         <QuickAction
                           icon={BookOpen}
                           title="Course Content"
-                          description="Create, edit, and organize learning paths and video modules."
+                          description={`${dashboardStats.totalCourses} Total Courses. Create, edit, and organize learning paths.`}
                           onClick={() => setActiveTab("courses")}
                           colorKey="violet"
                           delay={0.35}

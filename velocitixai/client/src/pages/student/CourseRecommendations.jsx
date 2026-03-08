@@ -1,41 +1,81 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const CourseRecommendations = () => {
   const { studentId } = useParams();
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [profile, setProfile] = useState(null);
   const [courses, setCourses] = useState([]);
+  const [videoFeedback, setVideoFeedback] = useState("");
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const fetchRecommendations = async () => {
-      setLoading(true);
-      setError("");
-      try {
-        const res = await axios.get(`/api/recommendations/${studentId}`);
-        setProfile(res.data.profile_analysis || null);
-        setCourses(res.data.recommended_courses || []);
-      } catch (err) {
-        setError(
-          err.response?.data?.error || "Failed to fetch recommendations."
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchRecommendations();
+  const fetchRecommendations = useCallback(async (forceRefresh = false) => {
+    if (forceRefresh) setRefreshing(true);
+    else setLoading(true);
+    setError("");
+    try {
+      const url = forceRefresh
+        ? `/api/recommendations/${studentId}?refresh=true`
+        : `/api/recommendations/${studentId}`;
+      const res = await axios.get(url);
+      setProfile(res.data.profile_analysis || null);
+      setCourses(res.data.recommended_courses || []);
+      setVideoFeedback(res.data.video_feedback || "");
+    } catch (err) {
+      setError(err.response?.data?.error || "Failed to fetch recommendations.");
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
   }, [studentId]);
+
+  useEffect(() => {
+    fetchRecommendations(false);
+  }, [fetchRecommendations]);
+
+  const profileIncomplete = profile && (!profile.keywords?.length || !videoFeedback || videoFeedback.includes("pending") || videoFeedback.includes("not available"));
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-pink-50 py-10 px-4 sm:px-8">
       <div className="max-w-5xl mx-auto">
-        <h1 className="text-3xl md:text-4xl font-bold mb-6 text-center text-blue-700">
-          Course Recommendations
-        </h1>
+        <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+          <h1 className="text-3xl md:text-4xl font-bold text-blue-700">
+            Course Recommendations
+          </h1>
+          <button
+            onClick={() => fetchRecommendations(true)}
+            disabled={refreshing || loading}
+            className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-xl font-semibold shadow transition-all duration-200"
+          >
+            {refreshing ? (
+              <>
+                <span className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full inline-block" />
+                Re-analyzing…
+              </>
+            ) : (
+              <>🔄 Refresh Analysis</>
+            )}
+          </button>
+        </div>
+
+        {/* Incomplete profile banner */}
+        {profileIncomplete && !refreshing && (
+          <div className="mb-6 p-4 bg-yellow-50 border border-yellow-300 rounded-2xl text-yellow-800 flex items-start gap-3">
+            <span className="text-2xl">⚠️</span>
+            <div>
+              <p className="font-semibold">Video analysis is incomplete</p>
+              <p className="text-sm mt-1">
+                Keywords and video feedback are missing. Click <strong>Refresh Analysis</strong> above to re-process your video and get a complete profile.
+              </p>
+            </div>
+          </div>
+        )}
+
         {loading ? (
+
           <div className="flex justify-center items-center py-20">
             <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
           </div>

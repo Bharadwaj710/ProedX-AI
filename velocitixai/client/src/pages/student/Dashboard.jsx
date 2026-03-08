@@ -14,7 +14,6 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay },
 });
 
-// Premium subtle shadow class applied to most cards
 const cardBaseClass = "bg-white border border-slate-200/60 rounded-2xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] bg-opacity-80 backdrop-blur-sm";
 
 function ProgressBar({ pct, delay = 0.5 }) {
@@ -106,7 +105,6 @@ function Gauge({ pct }) {
 function AssessmentGate({ name, onStart }) {
   return (
     <div className="relative min-h-screen bg-[#F8F9FA] flex items-center justify-center px-6 overflow-hidden">
-      {/* Ambient Glows for Assessment Page */}
       <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-400/10 blur-[120px] -z-10 pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-400/10 blur-[120px] -z-10 pointer-events-none" />
 
@@ -158,7 +156,7 @@ const DEFAULT_GOALS = [
 ];
 
 const StudentDashboard = () => {
-  const user     = JSON.parse(localStorage.getItem("user")) || {};
+  const user = JSON.parse(localStorage.getItem("user")) || {};
   const navigate = useNavigate();
 
   const [loading,            setLoading]           = useState(true);
@@ -197,13 +195,50 @@ const StudentDashboard = () => {
     const fetchDashboardData = async () => {
       try {
         const userId = user.id || user._id;
-        const assessmentRes = await apiClient.get(`/api/assessments/${userId}`);
-        const assessmentExists = assessmentRes.data && Object.keys(assessmentRes.data).length > 0;
-        const detailsRes = await apiClient.get(`/api/students/details/${userId}`);
-        const details    = detailsRes.data;
 
+        // 1. Fetch Assessment Status
+        let assessmentExists = false;
         let correctedLevel = "Beginner";
-        if (assessmentRes.data?.corrected_level) correctedLevel = assessmentRes.data.corrected_level;
+        try {
+          const assessmentRes = await apiClient.get(`/api/assessments/${userId}`);
+          assessmentExists = assessmentRes.data && Object.keys(assessmentRes.data).length > 0;
+          if (assessmentRes.data?.corrected_level) {
+            correctedLevel = assessmentRes.data.corrected_level;
+          }
+        } catch (e) {
+          assessmentExists = false;
+        }
+
+        // 2. Fetch Student Details Status
+        let detailsExists = false;
+        let details = {};
+        try {
+          const detailsRes = await apiClient.get(`/api/students/details/${userId}`);
+          details = detailsRes.data;
+          // Verify that details actually contain data (e.g. rollNumber or college)
+          if (details && Object.keys(details).length > 0 && details.college) {
+            detailsExists = true;
+          }
+        } catch (e) {
+          detailsExists = false;
+        }
+
+        // --- CORE ROUTING LOGIC ---
+        if (!assessmentExists) {
+          // Rule 1: No assessment? Show Assessment Gate
+          setShowAssessmentBtn(true);
+          setLoading(false);
+          return;
+        }
+
+        if (assessmentExists && !detailsExists) {
+          // Rule 2: Took assessment, but details missing? Redirect to details form
+          navigate("/student/details", { replace: true });
+          return; // Do not clear loading so user doesn't see a flash of the dashboard
+        }
+
+        // Rule 3: Both complete. Load dashboard data.
+        setShowAssessmentBtn(false);
         setProficiencyLevel(correctedLevel);
 
         let courses = details.course || [];
@@ -229,31 +264,40 @@ const StudentDashboard = () => {
             if (!found) lastIdx = 0;
             const completed = Math.min(completedLessons.length, totalLessons);
             progress = totalLessons > 0 ? Math.min(100, Math.round((completed / totalLessons) * 100)) : 0;
-          } catch {}
+          } catch (e) {
+            console.error("Progress fetch error", e);
+          }
         }
         setProgressPercent(progress);
         setRecentCourse(recent);
         setLastFlatIdx(lastIdx);
-        if (assessmentExists) {
-          setShowAssessmentBtn(false); setReadinessPercent(0); setEnrolledCourses(courses);
-          setStreak(Math.min(courses.length * 2, 14));
-        } else {
-          setShowAssessmentBtn(true);
-        }
+        setEnrolledCourses(courses);
+        setStreak(Math.min(courses.length * 2, 14));
+        
+        setLoading(false);
+
       } catch (err) {
         if (err.response?.status === 401) {
           localStorage.removeItem("user"); localStorage.removeItem("token"); navigate("/login");
-        } else { setShowAssessmentBtn(true); }
-      } finally { setLoading(false); }
+        } else { 
+          setShowAssessmentBtn(true); 
+          setLoading(false);
+        }
+      }
     };
-    if (user && (user.id || user._id)) fetchDashboardData();
-  }, []);
+
+    if (user && (user.id || user._id)) {
+      fetchDashboardData();
+    } else {
+      navigate("/login");
+    }
+  }, [navigate, user]);
 
   if (loading) return (
     <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center">
       <div className="flex flex-col items-center gap-4">
         <div className="w-10 h-10 border-2 border-slate-200 border-t-blue-600 rounded-full animate-spin"/>
-        <p className="text-sm font-medium text-slate-400 tracking-wide">Preparing your workspace</p>
+        <p className="text-sm font-medium text-slate-400 tracking-wide">Preparing your workspace...</p>
       </div>
     </div>
   );
@@ -537,7 +581,7 @@ const StudentDashboard = () => {
               <h2 className="text-lg font-bold text-blue-950 mb-4">Quick Links</h2>
               <div className={`${cardBaseClass} divide-y divide-slate-100 overflow-hidden`}>
                 {[
-                  { label:"Take a Mock Interview", icon:<Target size={16}/>,     path:"/student/practice"    },
+                  { label:"Take a Mock Interview", icon:<Target size={16}/>,    path:"/student/practice"    },
                   { label:"View All Courses",       icon:<BookOpen size={16}/>,   path:"/student/courses"     },
                   { label:"Career Assessment",      icon:<TrendingUp size={16}/>, path:"/student/assessments" },
                   { label:"Browse Jobs",            icon:<Zap size={16}/>,        path:"/student/jobs"        },

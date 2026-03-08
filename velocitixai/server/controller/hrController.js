@@ -192,8 +192,8 @@ const sendInvite = async (req, res) => {
   }
 };
 
-// ✅ Get invited students from Invitation model (NEW fixed version)
-const getInvitedStudents = async (req, res) => {
+// ✅ Get ALL invited students across all HRs (used by Dashboard /api/hr/invited)
+const getAllInvitedStudents = async (req, res) => {
   try {
     const invitations = await Invitation.find()
       .populate({
@@ -205,12 +205,15 @@ const getInvitedStudents = async (req, res) => {
       })
       .populate({
         path: "hr",
+        select: "company designation",
         populate: {
           path: "user",
           select: "name email",
         },
-      });
+      })
+      .sort({ createdAt: -1 });
 
+    // Normalise to the shape the Dashboard expects: { success, students: [...] }
     const students = invitations.map((inv) => ({
       _id: inv._id,
       student: inv.student,
@@ -220,7 +223,7 @@ const getInvitedStudents = async (req, res) => {
 
     res.json({ success: true, students });
   } catch (error) {
-    console.error("Error fetching invited students:", error);
+    console.error("Error fetching all invited students:", error);
     res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
@@ -229,6 +232,7 @@ module.exports = {
   getAllStudents,
   getHRDetailsByUser,
   sendInvite,
-  getInvitedStudents,
   getStudentDetailsForHR,
+  getAllInvitedStudents,
 };
+

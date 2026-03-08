@@ -13,12 +13,21 @@ const careerAssessmentSchema = new mongoose.Schema({
   ],
   submittedAt: { type: Date, default: Date.now },
   profile_analysis: {
+    // Fields from video analysis
     confidence_score: Number,
     communication_clarity: Number,
     tone: String,
     keywords: [String],
     corrected_level: String,
+    eye_contact_percent: Number,
+    // Fields from text analysis (analyze_with_gemini)
+    domain: String,
+    level: String,
+    skills: [String],
+    desiredRole: String,
+    challenges: [String],
   },
+
   video_transcript: String,
   video_feedback: String,
   eye_contact_percent: Number,

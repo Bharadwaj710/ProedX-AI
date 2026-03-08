@@ -1,7 +1,8 @@
 const express = require("express");
 const router = express.Router();
 const Student = require("../models/Student");
-const { onboardCollege } = require("../controller/collegeController");
+const { onboardCollege, getCollegeByUserId, updateCollege } = require("../controller/collegeController");
+
 
 router.get("/students/:slug", async (req, res) => {
   try {
@@ -19,4 +20,11 @@ router.get("/students/:slug", async (req, res) => {
 // Onboard college
 router.post("/onboard", onboardCollege);
 
+// Get college by user id
+router.get("/user/:userId", getCollegeByUserId);
+
+// Update college by user id
+router.put("/update/:userId", updateCollege);
+
 module.exports = router;
+

@@ -568,7 +568,11 @@ const CourseManager = () => {
       {/* ─── PUBLISHED COURSES LIST ─── */}
       <motion.div {...fadeUp(0.1)}>
         <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-          <BookOpen size={20} className="text-slate-400"/> Published Courses
+          <BookOpen size={20} className="text-slate-400"/> 
+          Published Courses
+          <span className="ml-2 px-2.5 py-0.5 bg-slate-100 text-slate-500 text-xs font-bold rounded-full border border-slate-200">
+            {courses.length}
+          </span>
         </h2>
         
         {courses.length === 0 ? (

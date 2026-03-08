@@ -57,7 +57,52 @@ const onboardCollege = async (req, res) => {
 };
 
 
+const getCollegeByUserId = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const college = await College.findOne({ user: userId });
+    if (!college) {
+      return res.status(404).json({ success: false, message: "College not found" });
+    }
+    res.status(200).json({ success: true, college });
+  } catch (err) {
+    console.error("Error fetching college by user:", err);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+};
+
+const updateCollege = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const updateData = req.body;
+
+    // Remove immutable fields if they are sent
+    delete updateData._id;
+    delete updateData.user;
+    delete updateData.slug; // Keep slug consistent unless we want to regenerate it
+
+    const college = await College.findOneAndUpdate(
+      { user: userId },
+      { $set: updateData },
+      { new: true, runValidators: true }
+    );
+
+    if (!college) {
+      return res.status(404).json({ success: false, message: "College not found" });
+    }
+
+    res.status(200).json({ success: true, college });
+  } catch (err) {
+    console.error("Error updating college:", err);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+};
+
+
 module.exports = {
   getStudentsByCollege,
-  onboardCollege
+  onboardCollege,
+  getCollegeByUserId,
+  updateCollege
 };
+
