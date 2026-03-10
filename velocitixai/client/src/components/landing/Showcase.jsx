@@ -7,28 +7,28 @@ const roles = [
     label: "Students",
     heading: "Your Career Growth Center",
     description: "Track assessments, mock interview scores, skill gaps, and personalized learning paths in one place.",
-    image: "/assets/student-dashboard.png"
+    image: "/assets/Student-dash.png"
   },
   {
     id: "colleges",
     label: "Colleges",
     heading: "Institution-Wide Readiness Insights",
     description: "Monitor cohort performance, identify skill gaps, and track placement readiness across departments.",
-    image: "/assets/college-dashboard.png"
+    image: "/assets/College-dash.png"
   },
   {
     id: "recruiters",
     label: "Recruiters",
     heading: "Structured Hiring Signals",
     description: "Access candidate readiness scores, interview performance summaries, and AI-driven evaluation insights.",
-    image: "/assets/hr-dashboard.png"
+    image: "/assets/Hr-dash.png"
   },
   {
     id: "admin",
     label: "Admin",
     heading: "Platform Control & Analytics",
     description: "Manage users, courses, system data, and performance metrics from a unified control layer.",
-    image: "/assets/admin-dashboard.png"
+    image: "/assets/Admin-dash.png"
   }
 ];
 
@@ -47,94 +47,114 @@ const Showcase = () => {
   }, [activeIndex, isPaused]);
 
   return (
-    <section className="bg-white py-28 relative overflow-hidden">
+    <section className="bg-white py-24 md:py-32 relative overflow-hidden">
       {/* Subtle Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-6 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+        
+        {/* Top Content (Centered) */}
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-blue-600/80 mb-4">
+            Platform Experience
+          </span>
           
-          {/* Left Content */}
-          <div className="md:col-span-5 flex flex-col items-start text-left">
-            <span className="text-sm font-semibold uppercase tracking-widest text-blue-600 mb-6">
-              Platform Experience
-            </span>
-            
-            <h2 className="text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-6">
-              Built for every role in the hiring ecosystem.
-            </h2>
-            
-            <p className="text-lg text-slate-600 leading-relaxed mb-10">
-              From students preparing for interviews to recruiters evaluating readiness — Proedx delivers tailored dashboards for every stakeholder.
-            </p>
+          <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-slate-800 leading-tight mb-6">
+            Built for every role in the hiring ecosystem.
+          </h2>
+          
+          <p className="text-[17px] font-light text-slate-500 leading-relaxed mb-10 max-w-2xl mx-auto">
+            From students preparing for interviews to recruiters evaluating readiness — Proedx delivers tailored dashboards for every stakeholder.
+          </p>
 
-            {/* Role Tabs */}
-            <div className="flex border-b border-slate-200 w-full mb-10">
+          {/* Role Tabs */}
+          <div className="flex justify-center border-b border-slate-200 w-full mb-10">
+            <div className="flex flex-wrap justify-center gap-2 md:gap-8 px-2">
               {roles.map((role, index) => (
                 <button
                   key={role.id}
                   onClick={() => setActiveIndex(index)}
-                  className={`px-4 py-3 text-sm font-medium transition-all relative ${
+                  className={`px-4 py-3 text-[15px] font-medium transition-colors relative whitespace-nowrap ${
                     activeIndex === index ? "text-blue-600" : "text-slate-400 hover:text-slate-600"
                   }`}
                 >
                   {role.label}
                   {activeIndex === index && (
                     <motion.div
-                      layoutId="activeTab"
+                      layoutId="activeTabShowcase"
                       className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-blue-600"
                     />
                   )}
                 </button>
               ))}
             </div>
-
-            {/* Role Specific Content */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeRole.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4 }}
-                className="min-h-[140px]"
-              >
-                <h3 className="text-2xl font-semibold text-slate-900 mb-4">
-                  {activeRole.heading}
-                </h3>
-                <p className="text-slate-600 leading-relaxed">
-                  {activeRole.description}
-                </p>
-              </motion.div>
-            </AnimatePresence>
           </div>
 
-          {/* Right Dashboard Preview */}
-          <div 
-            className="md:col-span-7 relative group/image"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-          >
-            {/* Subtle Depth Layers */}
-            <div className="absolute -inset-4 bg-slate-50 border border-slate-100 rounded-[2.5rem] -z-10 translate-x-2 translate-y-2 transition-transform duration-500 group-hover/image:translate-x-3 group-hover/image:translate-y-3" />
+          {/* Role Specific Content (Animated) */}
+          <div className="min-h-[100px] flex flex-col items-center justify-center">
+             <AnimatePresence mode="wait">
+               <motion.div
+                 key={activeRole.id}
+                 initial={{ opacity: 0, y: 10 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 exit={{ opacity: 0, y: -10 }}
+                 transition={{ duration: 0.4 }}
+                 className="flex flex-col items-center"
+               >
+                 <h3 className="text-2xl font-medium tracking-tight text-slate-800 mb-3">
+                   {activeRole.heading}
+                 </h3>
+                 <p className="text-[15px] font-light text-slate-500 leading-relaxed max-w-xl">
+                   {activeRole.description}
+                 </p>
+               </motion.div>
+             </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Bottom Dashboard Preview (Full Width) */}
+        <div className="w-full relative group/image mx-auto">
+          {/* Subtle Depth Layers */}
+          <div className="absolute -inset-4 bg-slate-50/80 border border-slate-100 rounded-[2rem] -z-10 translate-y-3 transition-transform duration-700 md:group-hover/image:translate-y-4" />
+          
+          <div className="relative rounded-2xl md:rounded-[1.25rem] overflow-hidden border border-slate-200 shadow-2xl shadow-slate-900/10 bg-slate-50 flex flex-col aspect-[4/3] md:aspect-[16/10] lg:aspect-video">
+            {/* SaaS Browser Header */}
+            <div className="h-10 shrink-0 bg-white/80 backdrop-blur-md border-b border-slate-200 flex items-center px-4 gap-2 relative z-20">
+              <div className="w-3 h-3 rounded-full bg-rose-400 border border-rose-500/20" />
+              <div className="w-3 h-3 rounded-full bg-amber-400 border border-amber-500/20" />
+              <div className="w-3 h-3 rounded-full bg-emerald-400 border border-emerald-500/20" />
+              <div className="flex-1 flex justify-center">
+                 <div className="h-6 px-4 bg-slate-100/70 border border-slate-200/80 rounded-md flex items-center justify-center">
+                    <span className="text-[10px] font-bold tracking-[0.15em] text-slate-400 uppercase">
+                       {activeRole.id === "recruiters" ? "HR" : activeRole.label.replace(/s$/, '')} Dashboard
+                    </span>
+                 </div>
+              </div>
+            </div>
             
-            <div className="relative bg-white border border-slate-200 rounded-[2rem] shadow-2xl overflow-hidden aspect-[4/3] md:aspect-auto">
+            <div className="relative flex-grow overflow-hidden bg-slate-50">
               <AnimatePresence mode="wait">
-                <motion.img
+                <motion.div
                   key={activeRole.id}
-                  src={activeRole.image}
-                  alt={activeRole.heading}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4 }}
-                  className="w-full h-full object-cover"
-                />
+                  initial={{ opacity: 0, scale: 0.98, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, scale: 1.02, filter: "blur(4px)" }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 w-full h-full p-0 md:p-0"
+                >
+                   {/* object-contain ensures the entire image fits gracefully without cropping 
+                       bg-slate-50 matches the container so if it's narrower, there's no harsh cutoff */}
+                   <img 
+                      src={activeRole.image}
+                      alt={activeRole.heading}
+                      className="w-full h-full object-cover object-top md:object-contain md:object-top bg-white" 
+                   />
+                </motion.div>
               </AnimatePresence>
             </div>
           </div>
-
         </div>
+
       </div>
     </section>
   );

@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 
 // ─── Cards ───────────────────────────────────────────
 const CARDS = [
-  { src: "/assets/Studentdashboard.png", alt: "Student Dashboard"    },
-  { src: "/assets/Hrdashboard.png",      alt: "HR Dashboard"         },
-  { src: "/assets/Hrdashboard.png",      alt: "Analytics Dashboard"  },
+  { src: "/assets/Student-dash.png", alt: "Student Dashboard" },
+  { src: "/assets/College-dash.png", alt: "College Dashboard" },
+  { src: "/assets/Hr-dash.png", alt: "Recruiter Dashboard" },
 ];
 
 // ─── Stack slots: back cards are offset UP and rotated for depth ─

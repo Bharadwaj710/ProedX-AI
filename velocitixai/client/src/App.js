@@ -13,6 +13,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import ScrollToTop from "./components/landing/ScrollToTop";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import ResetPassword from "./pages/auth/ResetPassword";
 import AdminDashboard from "./pages/admin/Dashboard";
@@ -77,6 +78,7 @@ const AppContent = () => {
     <>
       {!shouldHideNavbar && <Navbar />}
       <main className={shouldRemovePadding ? "w-full" : "pt-16 w-full"}>
+        {location.pathname === "/" && <ScrollToTop />}
         <Routes>
           {/* Public routes */}
           <Route path="/" element={<Home />} />

@@ -115,12 +115,12 @@ const Hero = ({ handleNavigation }) => {
         </div>
       </div>
 
-      {/* Scroll Indicator (Hidden on small screens in split layout to avoid clutter) */}
+      {/* Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-10 left-12 hidden lg:flex flex-col items-center z-10"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center z-10"
       >
         <div className="relative w-[22px] h-[38px] border border-slate-300 rounded-full flex items-start justify-center p-1">
           <motion.div
