@@ -1,9 +1,9 @@
 {
-  "name": "VelotexAI App",
-  "short_name": "VelotexAI",
+  "name": "ProedXAI App",
+  "short_name": "ProedXAI",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#ffffff",
-  "description": "VelotexAI Student Portal",
+  "description": "ProedXAI Student Portal",
   "icons": []
 }

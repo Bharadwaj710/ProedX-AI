@@ -37,7 +37,7 @@ const CourseCatalogGraphic = () => {
   ];
 
   return (
-    <div className="relative w-full h-full bg-[#f8fafc] flex items-center justify-center p-5 overflow-hidden">
+    <div className="relative w-full h-full bg-[#f8fafc] flex items-center justify-center p-3 md:p-5 overflow-hidden">
       <div className="absolute top-0 right-0 w-48 h-48 rounded-full bg-blue-100/40 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-32 h-32 rounded-full bg-violet-100/30 blur-3xl pointer-events-none" />
 
@@ -159,7 +159,7 @@ const InterviewTranscriptGraphic = () => {
   ];
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center p-5 bg-[#f8fafc] overflow-hidden">
+    <div className="relative w-full h-full flex items-center justify-center p-3 md:p-5 bg-[#f8fafc] overflow-hidden">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className="w-64 h-48 rounded-full bg-indigo-500/6 blur-3xl" />
       </div>
@@ -279,7 +279,7 @@ const QuizResultGraphic = () => {
   };
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center bg-white p-5 overflow-hidden">
+    <div className="relative w-full h-full flex items-center justify-center bg-white p-3 md:p-5 overflow-hidden">
       <div className="absolute top-4 left-6 w-36 h-36 rounded-full bg-emerald-50/80 blur-3xl pointer-events-none" />
       <div className="absolute bottom-4 right-4 w-28 h-28 rounded-full bg-blue-50/60 blur-3xl pointer-events-none" />
 
@@ -538,7 +538,7 @@ const TextCell = ({ index, title, description, isDark = false, children, classNa
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.48 }}
-    className={`relative flex flex-col justify-center p-10 lg:p-14 overflow-hidden
+    className={`relative flex flex-col justify-center p-6 md:p-10 lg:p-14 overflow-hidden
       ${isDark
         ? "bg-gradient-to-br from-blue-600 via-blue-700 to-violet-700"
         : "bg-white border border-slate-200"
@@ -576,7 +576,7 @@ const GraphicCell = ({ children, className = "" }) => (
     whileInView={{ opacity: 1 }}
     viewport={{ once: true }}
     transition={{ duration: 0.6 }}
-    className={`relative border border-slate-200 overflow-hidden lg:h-[500px] ${className}`}
+    className={`relative border border-slate-200 overflow-hidden min-h-[350px] lg:min-h-0 lg:h-[500px] ${className}`}
   >
     {children}
   </motion.div>
@@ -633,45 +633,45 @@ const Features = () => (
           index="01"
           title="Personalized Course Path"
           description="Each learner receives a tailored course roadmap based on AI-detected skill gaps and career goals."
-          className="lg:h-[500px]"
+          className="min-h-[350px] lg:min-h-0 lg:h-[500px]"
         />
         <GraphicCell>
           <CourseCatalogGraphic />
         </GraphicCell>
         <TextCell
           index="02"
-          title="Adaptive Interview Engine"
-          description="Mock interviews dynamically adjust based on performance. Questions evolve in real-time to match proficiency and domain focus."
-          className="lg:h-[500px] border-l border-r border-slate-200"
-        />
-        <TextCell
-          index="03"
           title="AI Career Assessment"
           description="Students complete structured assessments and video interviews. Our AI analyzes technical depth, communication clarity, and behavioral signals."
           isDark
-          className="lg:h-[500px] border-r border-slate-200"
+          className="min-h-[350px] lg:min-h-0 lg:h-[500px] lg:border-l lg:border-r border-slate-200"
+        />
+        <TextCell
+          index="03"
+          title="Adaptive Interview Engine"
+          description="Mock interviews dynamically adjust based on performance. Questions evolve in real-time to match proficiency and domain focus."
+          className="min-h-[350px] lg:min-h-0 lg:h-[500px] lg:border-r border-slate-200"
         />
       </div>
 
       {/* ── ROW 2 ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
-        <GraphicCell className="border-r border-slate-200">
+        <GraphicCell className="lg:border-r border-slate-200">
           <InterviewTranscriptGraphic />
         </GraphicCell>
         <TextCell
           index="04"
           title="Transcript & Quiz Automation"
           description="Video lessons are automatically transcribed, summarized, and converted into AI-generated quizzes — with instant graded feedback."
-          className="lg:h-[500px] border-r border-slate-200"
+          className="min-h-[350px] lg:min-h-0 lg:h-[500px] lg:border-r border-slate-200"
         />
-        <GraphicCell className="border-r border-slate-200">
+        <GraphicCell className="lg:border-r border-slate-200">
           <QuizResultGraphic />
         </GraphicCell>
         <TextCell
           index="05"
           title="Strict Integrity & Guidelines"
           description="Real-time proctoring detects off-screen focus, tab-switching, and multiple faces. Every session is flagged and reviewed."
-          className="lg:h-[500px]"
+          className="min-h-[350px] lg:min-h-0 lg:h-[500px]"
         >
           <ProctoringAlertWidget />
         </TextCell>

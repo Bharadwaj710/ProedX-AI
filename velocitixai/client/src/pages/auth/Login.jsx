@@ -113,27 +113,6 @@ function LoginIllustration() {
           </motion.div>
         ))}
       </div>
-
-      {/* Testimonial */}
-      <motion.div
-        className="relative z-10 mx-8 mb-10 bg-white/10 border border-white/15 rounded-2xl p-5"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.9, duration: 0.5 }}
-      >
-        <p className="text-[12.5px] text-white/72 leading-relaxed">
-          "Proedx AI helped me land my dream role at a top tech company in just 3 months."
-        </p>
-        <div className="flex items-center gap-3 mt-3.5">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-300 to-violet-400 flex items-center justify-center text-[10px] font-semibold text-white flex-shrink-0">
-            AK
-          </div>
-          <div>
-            <p className="text-[12px] font-medium text-white/90 leading-none">Arjun Kumar</p>
-            <p className="text-[10px] text-white/45 mt-0.5">SDE @ Razorpay</p>
-          </div>
-        </div>
-      </motion.div>
     </div>
   );
 }

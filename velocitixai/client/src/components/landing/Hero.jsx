@@ -16,7 +16,7 @@ const Hero = ({ handleNavigation }) => {
   
   return (
     
-<section className="relative overflow-hidden bg-white min-h-[90vh] flex items-center pt-20 lg:pt-0">
+<section className="relative overflow-x-hidden overflow-y-clip bg-white min-h-[90vh] flex items-center pt-20 lg:pt-0">
       {/* Architectural Grid Background */}
       <div
         className="absolute inset-0 z-0 pointer-events-none"
@@ -41,7 +41,7 @@ const Hero = ({ handleNavigation }) => {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center">
           
           {/* Left Column: Content */}
           <motion.div
@@ -53,9 +53,9 @@ const Hero = ({ handleNavigation }) => {
             {/* Micro Label */}
             <motion.div
               variants={itemVariants}
-              className="inline-flex items-center px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200 mb-8"
+              className="inline-flex items-center px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200 mb-6 lg:mb-8"
             >
-              <span className="text-sm font-semibold tracking-widest uppercase text-blue-600">
+              <span className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-blue-600">
                 AI Career Platform
               </span>
             </motion.div>
@@ -63,7 +63,7 @@ const Hero = ({ handleNavigation }) => {
             {/* Headline */}
             <motion.h1
               variants={itemVariants}
-              className="text-6xl md:text-7xl font-semibold tracking-tight text-slate-900 leading-[1.05] mb-8"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 leading-[1.1] lg:leading-[1.05] mb-6 lg:mb-8"
             >
               Prepare smarter. <br className="hidden md:block" />
               <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
@@ -74,7 +74,7 @@ const Hero = ({ handleNavigation }) => {
             {/* Subheading */}
             <motion.p
               variants={itemVariants}
-              className="text-lg text-slate-600 leading-relaxed max-w-xl mb-12"
+              className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-10 lg:mb-12"
             >
               Proedx helps students assess their skills, practice real interview scenarios,
               and track job readiness — all in one structured AI-powered platform.

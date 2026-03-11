@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 // ─── Cards ───────────────────────────────────────────
 const CARDS = [
   { src: "/assets/Student-dash.png", alt: "Student Dashboard" },
-  { src: "/assets/College-dash.png", alt: "College Dashboard" },
+  { src: "/assets/image_8369b8.png", alt: "Ai-Interview-report" },
   { src: "/assets/Hr-dash.png", alt: "Recruiter Dashboard" },
 ];
 
@@ -87,12 +87,13 @@ export default function StackedDashboardPreview() {
   }, [phase]);
 
   return (
-    // perspective wrapper for 3D depth feel
-    <div
-      className="relative w-full flex items-center justify-center"
-      style={{ height: 520, perspective: "1200px" }}
-    >
-      {order.map((cardIdx, slotIdx) => {
+    // Responsive wrapper: scales down the fixed 3D perspective context for mobile & tablet
+    <div className="relative w-full flex items-center justify-center h-[300px] sm:h-[400px] md:h-[480px] lg:h-[520px]">
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full flex items-center justify-center scale-[0.55] sm:scale-[0.75] md:scale-90 lg:scale-100"
+        style={{ height: 520, perspective: "1200px" }}
+      >
+        {order.map((cardIdx, slotIdx) => {
         const slot      = SLOT[slotIdx];
         const card      = CARDS[cardIdx];
         const isFalling = exitKey === cardIdx && phase === "falling";
@@ -164,15 +165,37 @@ export default function StackedDashboardPreview() {
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 z-10" />
             )}
 
-            <img
-              src={card.src}
-              alt={card.alt}
-              className="w-full h-auto block"
-              draggable={false}
-            />
+            <div className="flex flex-col h-full bg-slate-50 w-full aspect-[4/3] sm:aspect-[16/10]">
+              {/* SaaS Browser Header (Mac Style) */}
+              <div className="h-8 sm:h-10 shrink-0 bg-white/80 backdrop-blur-md border-b border-slate-200 flex items-center px-4 gap-2 relative z-20">
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-400 border border-rose-500/20" />
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400 border border-amber-500/20" />
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-400 border border-emerald-500/20" />
+                
+                {/* Optional subtle URL bar placeholder */}
+                <div className="flex-1 flex justify-center ml-4 mr-12 opacity-0 sm:opacity-100 transition-opacity">
+                   <div className="h-5 sm:h-6 w-3/4 max-w-[200px] bg-slate-100/70 border border-slate-200/80 rounded flex items-center justify-center">
+                     <span className="text-[9px] font-bold tracking-[0.1em] text-slate-400 uppercase">
+                        {card.alt}
+                     </span>
+                   </div>
+                </div>
+              </div>
+              
+              {/* Image Container */}
+              <div className="relative flex-grow overflow-hidden w-full bg-white flex items-start justify-center">
+                <img
+                  src={card.src}
+                  alt={card.alt}
+                  className="w-full h-full object-cover object-top sm:object-contain sm:object-top"
+                  draggable={false}
+                />
+              </div>
+            </div>
           </motion.div>
         );
       })}
+      </div>
     </div>
   );
 }

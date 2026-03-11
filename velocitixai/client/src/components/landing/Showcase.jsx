@@ -68,13 +68,13 @@ const Showcase = () => {
           </p>
 
           {/* Role Tabs */}
-          <div className="flex justify-center border-b border-slate-200 w-full mb-10">
-            <div className="flex flex-wrap justify-center gap-2 md:gap-8 px-2">
+          <div className="w-full border-b border-slate-200 mb-10 overflow-x-auto hide-scrollbar">
+            <div className="flex justify-start md:justify-center gap-4 md:gap-8 px-4 sm:px-2 min-w-max md:min-w-0 pb-px">
               {roles.map((role, index) => (
                 <button
                   key={role.id}
                   onClick={() => setActiveIndex(index)}
-                  className={`px-4 py-3 text-[15px] font-medium transition-colors relative whitespace-nowrap ${
+                  className={`px-4 py-3 text-[15px] font-medium transition-colors relative whitespace-nowrap shrink-0 ${
                     activeIndex === index ? "text-blue-600" : "text-slate-400 hover:text-slate-600"
                   }`}
                 >
@@ -146,8 +146,9 @@ const Showcase = () => {
                        bg-slate-50 matches the container so if it's narrower, there's no harsh cutoff */}
                    <img 
                       src={activeRole.image}
-                      alt={activeRole.heading}
-                      className="w-full h-full object-cover object-top md:object-contain md:object-top bg-white" 
+                      alt={activeRole.label}
+                      className="w-full h-full object-contain object-top"
+                      draggable={false}
                    />
                 </motion.div>
               </AnimatePresence>

@@ -119,15 +119,6 @@ function RegisterIllustration() {
           })}
         </svg>
       </div>
-
-      {/* Bottom testimonial */}
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.2, duration: 0.6 }} className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
-        <p className="text-sm text-white/80 leading-relaxed italic">"Proedx AI helped me go from struggling with interviews to landing my dream role at a top tech company in just 3 months."</p>
-        <div className="flex items-center gap-3 mt-4">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-300 to-violet-400 flex items-center justify-center text-xs font-bold text-white">AK</div>
-          <div><p className="text-xs font-semibold text-white/90">Arjun Kumar</p><p className="text-[10px] text-white/50">SDE @ Razorpay</p></div>
-        </div>
-      </motion.div>
     </div>
   );
 }
