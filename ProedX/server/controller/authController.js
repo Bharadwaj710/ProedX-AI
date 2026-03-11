@@ -88,7 +88,8 @@ const forgotPassword = async (req, res) => {
     if (!user) return res.status(404).json({ message: "User not found", success: false });
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "15m" }); // match email text
-    const resetLink = `http://localhost:3000/reset-password/${token}`;
+    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:3000";
+    const resetLink = `${frontendUrl}/reset-password/${token}`;
 
     const transporter = nodemailer.createTransport({
       service: "gmail",

@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "flask": "^0.2.10",
-    "nodemailer": "^7.0.3"
-  }
-}

@@ -9,8 +9,9 @@ import google.generativeai as genai
 from dotenv import load_dotenv
 
 # Set FFMPEG path if on Windows
-os.environ["FFMPEG_BINARY"] = r"C:\ffmpeg\ffmpeg-build\bin\ffmpeg.exe"
-os.environ["PATH"] += os.pathsep + r"C:\ffmpeg\ffmpeg-build\bin"
+if os.name == 'nt':
+    os.environ["FFMPEG_BINARY"] = r"C:\ffmpeg\ffmpeg-build\bin\ffmpeg.exe"
+    os.environ["PATH"] += os.pathsep + r"C:\ffmpeg\ffmpeg-build\bin"
 
 # Load environment variables
 load_dotenv("../server/.env")

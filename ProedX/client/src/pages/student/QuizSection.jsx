@@ -128,8 +128,9 @@ const QuizSection = ({
         lessonId,
       };
 
+      const aiApiUrl = process.env.REACT_APP_AI_SERVICE_URL || "http://localhost:8000";
       const { data: scoreData } = await axios.post(
-        "http://localhost:8000/score-quiz",
+        `${aiApiUrl}/score-quiz`,
         payload
       );
 

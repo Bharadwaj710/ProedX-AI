@@ -23,7 +23,7 @@ const labelClass = "block text-[11px] font-bold text-slate-500 uppercase trackin
 
 const LEVEL_OPTIONS = ["Beginner", "Intermediate", "Proficient"];
 
-const SUGGEST_API_URL = "http://localhost:8000/suggest-course-metadata";
+const SUGGEST_API_URL = `${process.env.REACT_APP_AI_SERVICE_URL || "http://localhost:8000"}/suggest-course-metadata`;
 
 const initialFormState = {
   title: "", description: "", durationWeeks: 1, level: "Beginner",

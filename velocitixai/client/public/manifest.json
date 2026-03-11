@@ -1,9 +1,0 @@
-{
-  "name": "ProedXAI App",
-  "short_name": "ProedXAI",
-  "start_url": ".",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "description": "ProedXAI Student Portal",
-  "icons": []
-}

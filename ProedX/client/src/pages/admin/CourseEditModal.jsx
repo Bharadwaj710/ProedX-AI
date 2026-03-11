@@ -102,7 +102,8 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
         const current = progressMap[videoId];
         if (!current?.inProgress) return;
         try {
-          const res = await axios.get(`http://localhost:8000/progress/${videoId}`);
+          const aiApiUrl = process.env.REACT_APP_AI_SERVICE_URL || "http://localhost:8000";
+          const res = await axios.get(`${aiApiUrl}/progress/${videoId}`);
           const newBackendPercent = res.data.progress;
           setProgressMap((prev) => ({
             ...prev,
@@ -218,7 +219,8 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
     if (!lessonId || !videoUrl || !videoId) return toast.error("Lesson video info missing.");
     setProgressMap((prev) => ({ ...prev, [videoId]: { percent: 5, lastBackendPercent: 5, inProgress: true, type: "transcript" }}));
     try {
-      await axios.post("http://localhost:8000/generate-transcript", { videoUrl, videoId, lessonId, courseId });
+      const aiApiUrl = process.env.REACT_APP_AI_SERVICE_URL || "http://localhost:8000";
+      await axios.post(`${aiApiUrl}/generate-transcript`, { videoUrl, videoId, lessonId, courseId });
       setTranscriptMap((prev) => ({ ...prev, [videoId]: true }));
       toast.success("Transcript generation complete");
       setProgressMap((prev) => ({ ...prev, [videoId]: { ...prev[videoId], inProgress: false } }));
