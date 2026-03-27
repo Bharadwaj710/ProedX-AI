@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="/assets/proedx-banner.png" alt="Proedx Banner" width="100%" />
-
 # 🎯 Proedx
 
 ### **AI-Powered Career Readiness Platform**
@@ -18,8 +16,7 @@
 
 <br/>
 
-[🚀 Live Demo](#) &nbsp;·&nbsp; [📖 Docs](#) &nbsp;·&nbsp; [🐛 Report Bug](../../issues) &nbsp;·&nbsp; [✨ Request Feature](../../issues)
-
+[🚀 Live Demo](https://proed-x-ai.vercel.app) &nbsp;·&nbsp; [📖 Docs](#) &nbsp;·&nbsp; [🐛 Report Bug](https://github.com/Bharadwaj710/ProedX-AI/issues) &nbsp;·&nbsp; [✨ Request Feature](https://github.com/Bharadwaj710/ProedX-AI/issues)
 </div>
 
 ---
@@ -57,11 +54,11 @@ Traditional preparation methods are broken:
 
 | Student Dashboard | AI Interview Session |
 |:-:|:-:|
-| ![Student Dashboard](client/public/assets/Student-dash.png) | ![AI Interview](client/public/assets/image_8369b8.png) |
+| <img src="ProedX/client/public/assets/Student-dash.png" width="420"/> | <img src="ProedX/client/public/assets/image_8369b8.png" width="420"/> |
 
 | HR Portal | College Dashboard | Admin Panel |
 |:-:|:-:|:-:|
-| ![HR Dashboard](client/public/assets/Hr-dash.png) | ![College Dashboard](client/public/assets/College-dash.png) | ![Admin Dashboard](client/public/assets/Admin-dash.png) |
+| <img src="ProedX/client/public/assets/Hr-dash.png" width="280"/> | <img src="ProedX/client/public/assets/College-dash.png" width="280"/> | <img src="ProedX/client/public/assets/Admin-dash.png" width="280"/> |
 
 </div>
 
@@ -265,13 +262,19 @@ VITE_API_BASE_URL=http://localhost:5000/api
 
 <div align="center">
 
-**[Your Name]**
+<img src="https://github.com/Bharadwaj710.png" width="100" style="border-radius:50%"/>
 
-Full-Stack Engineer · AI Enthusiast · Open Source Contributor
+### Bharadwaj Donthikurthi
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/bharadwaj-donthikurthi-bb8696288/)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/Bharadwaj710)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-FF6B6B?style=for-the-badge)](https://bharadwajportfolio.vercel.app/)
+*Full-Stack Engineer · AI Enthusiast · Open Source Contributor*
+
+<br/>
+
+| Platform | Link |
+|----------|------|
+| 🔗 **GitHub** | [@Bharadwaj710](https://github.com/Bharadwaj710) |
+| 💼 **LinkedIn** | [Connect →](https://www.linkedin.com/in/bharadwaj-donthikurthi-bb8696288/) |
+| 🌐 **Portfolio** | [Visit My Portfolio](https://bharadwajportfolio.vercel.app/) |
 
 </div>
 
