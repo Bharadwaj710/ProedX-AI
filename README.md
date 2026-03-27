@@ -75,7 +75,7 @@ Students record video responses directly in-browser. Responses are stored secure
 ### 📝 Speech-to-Text Transcription
 Powered by **OpenAI Whisper**, every response is transcribed with high accuracy — enabling deep NLP-based evaluation of content quality, clarity, and relevance.
 
-### 👁️ Behavioral Analysis Engine
+### 👁️ Behavioral Analysis Engine (Cheat-Detection Included)
 Real-time computer vision powered by **OpenCV + MediaPipe** detects:
 - Eye contact consistency
 - Facial presence and attentiveness
