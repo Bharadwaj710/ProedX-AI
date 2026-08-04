@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Bell, LogOut, ChevronDown, Menu, Settings, User } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "../../hooks/useAuth";
 
 const AdminHeader = ({
   notifications = [],
@@ -12,6 +13,7 @@ const AdminHeader = ({
   const [showNotifications, setShowNotifications] = useState(false);
   const profileRef = useRef(null);
   const notificationRef = useRef(null);
+  const { logout } = useAuth();
 
   const user = JSON.parse(localStorage.getItem("admin")) || {};
   const profileImage = user.imageUrl || null;
@@ -35,8 +37,7 @@ const AdminHeader = ({
 
   const handleLogout = () => {
     localStorage.removeItem("admin");
-    localStorage.removeItem("token");
-    window.location.href = "/login";
+    logout();
   };
 
   const activityCount =

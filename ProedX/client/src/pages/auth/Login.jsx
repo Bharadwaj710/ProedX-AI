@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ToastContainer } from "react-toastify";
@@ -11,7 +11,7 @@ import { getProfile } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 
 const INPUT =
-  "w-full px-4 py-3 text-[14px] text-slate-800 placeholder:text-slate-400 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-all duration-150";
+  "w-full px-4 py-3 text-[14px] text-slate-800 placeholder:text-slate-400 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-all duration-150 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";
 
 const LABEL = "block text-[13px] font-medium text-slate-700 mb-1.5";
 
@@ -120,6 +120,9 @@ function LoginIllustration() {
 // ─── Main page ────────────────────────────────────────
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
+  const submitLockRef = useRef(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -130,12 +133,15 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitLockRef.current || isSubmitting || isGoogleSubmitting) return;
 
     if (!formData.email.trim() || !formData.password.trim()) {
       handleError("All fields are required");
       return;
     }
 
+    submitLockRef.current = true;
+    setIsSubmitting(true);
     try {
       const response = await apiClient.post(`/auth/login`, formData);
       const result = response.data;
@@ -166,11 +172,16 @@ const Login = () => {
       handleSuccess("Login successful!");
     } catch (err) {
       handleError(err.message || "Login failed");
+      submitLockRef.current = false;
+      setIsSubmitting(false);
     }
   };
 
   const handleGoogleLogin = async (credentialResponse) => {
+    if (submitLockRef.current || isSubmitting || isGoogleSubmitting) return;
     const token = credentialResponse.credential;
+    submitLockRef.current = true;
+    setIsGoogleSubmitting(true);
     try {
       const response = await apiClient.post(`/auth/google`, { token });
       const result = response.data;
@@ -192,9 +203,13 @@ const Login = () => {
         handleSuccess("Google login successful!");
       } else {
         handleError(result.message || "Google login failed");
+        submitLockRef.current = false;
+        setIsGoogleSubmitting(false);
       }
     } catch (err) {
       handleError("Something went wrong with Google login.");
+      submitLockRef.current = false;
+      setIsGoogleSubmitting(false);
     }
   };
 
@@ -242,6 +257,11 @@ const Login = () => {
                 text="signin_with"
                 size="large"
               />
+              {isGoogleSubmitting && (
+                <p className="mt-2 text-center text-[12px] font-medium text-slate-500">
+                  Signing in with Google...
+                </p>
+              )}
             </div>
 
             {/* Divider */}
@@ -260,6 +280,7 @@ const Login = () => {
                   placeholder="you@example.com"
                   value={formData.email}
                   onChange={handleChange}
+                  disabled={isSubmitting || isGoogleSubmitting}
                   className={INPUT}
                 />
               </div>
@@ -279,15 +300,28 @@ const Login = () => {
                   placeholder="Enter your password"
                   value={formData.password}
                   onChange={handleChange}
+                  disabled={isSubmitting || isGoogleSubmitting}
                   className={INPUT}
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 mt-1 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 text-white text-[14px] font-medium tracking-wide shadow-sm hover:brightness-105 hover:shadow-md hover:shadow-blue-500/20 transition-all duration-150"
+                disabled={isSubmitting || isGoogleSubmitting}
+                className={`w-full py-3 mt-1 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 text-white text-[14px] font-medium tracking-wide shadow-sm transition-all duration-150 flex items-center justify-center gap-2 ${
+                  isSubmitting || isGoogleSubmitting
+                    ? "opacity-75 cursor-not-allowed"
+                    : "hover:brightness-105 hover:shadow-md hover:shadow-blue-500/20"
+                }`}
               >
-                Sign in
+                {isSubmitting ? (
+                  <>
+                    <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                    Signing in...
+                  </>
+                ) : (
+                  "Sign in"
+                )}
               </button>
             </form>
 

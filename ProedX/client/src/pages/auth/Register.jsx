@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { handleError, handleSuccess } from "../../utils/api";
@@ -123,13 +123,16 @@ function RegisterIllustration() {
   );
 }
 
-const INPUT = "w-full px-4 py-3 text-[14px] text-slate-800 placeholder:text-slate-400 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-all duration-150";
+const INPUT = "w-full px-4 py-3 text-[14px] text-slate-800 placeholder:text-slate-400 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-all duration-150 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";
 const LABEL = "block text-[13px] font-medium text-slate-700 mb-1.5";
 
 const Register = () => {
   const [formData, setFormData] = useState({ name: "", email: "", password: "", confirmPassword: "", role: "student" });
   const [passwordError, setPasswordError] = useState("");
   const [confirmError,  setConfirmError]  = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
+  const submitLockRef = useRef(false);
   const navigate = useNavigate();
 
   const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{4,}$/;
@@ -146,11 +149,14 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitLockRef.current || isSubmitting || isGoogleSubmitting) return;
     const { name, email, password, confirmPassword } = formData;
     if (!name.trim() || !email.trim() || !password.trim() || !confirmPassword.trim()) { handleError("All fields are required"); return; }
     if (password !== confirmPassword) { setConfirmError("Passwords do not match"); return; }
     if (passwordError) { handleError("Fix the password error"); return; }
 
+    submitLockRef.current = true;
+    setIsSubmitting(true);
     try {
       const response = await apiClient.post(`/auth/signup`, { name, email, password, role: "student" });
       const result = response.data;
@@ -159,12 +165,23 @@ const Register = () => {
         else { localStorage.setItem("user", JSON.stringify(result.user)); }
         handleSuccess(result.message || "Registration successful!");
         setTimeout(() => navigate("/login"), 1500);
-      } else { handleError(result.message || "Registration failed"); }
-    } catch (err) { handleError(err.message || "Registration failed"); }
+      } else {
+        handleError(result.message || "Registration failed");
+        submitLockRef.current = false;
+        setIsSubmitting(false);
+      }
+    } catch (err) {
+      handleError(err.message || "Registration failed");
+      submitLockRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const handleGoogleSignup = async (credentialResponse) => {
+    if (submitLockRef.current || isSubmitting || isGoogleSubmitting) return;
     const token = credentialResponse.credential;
+    submitLockRef.current = true;
+    setIsGoogleSubmitting(true);
     try {
       const response = await apiClient.post(`/auth/google-signup`, { token });
       const data = response.data;
@@ -173,8 +190,16 @@ const Register = () => {
         localStorage.setItem("token", data.jwtToken);
         handleSuccess(data.message || "Signup successful!");
         setTimeout(() => navigate("/student/dashboard"), 1500);
-      } else { handleError(data.message || "Signup failed"); }
-    } catch (err) { handleError("Something went wrong during Google signup"); }
+      } else {
+        handleError(data.message || "Signup failed");
+        submitLockRef.current = false;
+        setIsGoogleSubmitting(false);
+      }
+    } catch (err) {
+      handleError("Something went wrong during Google signup");
+      submitLockRef.current = false;
+      setIsGoogleSubmitting(false);
+    }
   };
 
   return (
@@ -192,14 +217,24 @@ const Register = () => {
             </div>
             <div className="mb-4">
               <GoogleLogin onSuccess={handleGoogleSignup} onError={() => console.log("Google Signup Failed")} width="480" shape="rectangular" theme="outline" text="signup_with" size="large" />
+              {isGoogleSubmitting && <p className="mt-2 text-center text-[12px] font-medium text-slate-500">Creating account with Google...</p>}
             </div>
             <div className="flex items-center gap-3 mb-5"><div className="flex-1 h-px bg-slate-200" /><span className="text-[11.5px] text-slate-400 tracking-widest uppercase">or with email</span><div className="flex-1 h-px bg-slate-200" /></div>
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div><label htmlFor="name" className={LABEL}>Full name</label><input id="name" name="name" type="text" required placeholder="Arjun Kumar" value={formData.name} onChange={handleChange} className={INPUT} /></div>
-              <div><label htmlFor="email" className={LABEL}>Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com" value={formData.email} onChange={handleChange} className={INPUT} /></div>
-              <div><label htmlFor="password" className={LABEL}>Password</label><input id="password" name="password" type="password" required placeholder="Create a strong password" value={formData.password} onChange={handleChange} className={INPUT} />{passwordError && <p className="text-[11.5px] text-red-500 mt-1.5 leading-snug">{passwordError}</p>}</div>
-              <div><label htmlFor="confirmPassword" className={LABEL}>Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" required placeholder="Re-enter password" value={formData.confirmPassword} onChange={handleChange} className={INPUT} />{confirmError && <p className="text-[11.5px] text-red-500 mt-1.5">{confirmError}</p>}</div>
-              <button type="submit" className="w-full py-3 mt-1 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 text-white text-[14px] font-medium tracking-wide shadow-sm hover:brightness-105 hover:shadow-md hover:shadow-blue-500/20 transition-all duration-150">Create account</button>
+              <div><label htmlFor="name" className={LABEL}>Full name</label><input id="name" name="name" type="text" required placeholder="Arjun Kumar" value={formData.name} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} /></div>
+              <div><label htmlFor="email" className={LABEL}>Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com" value={formData.email} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} /></div>
+              <div><label htmlFor="password" className={LABEL}>Password</label><input id="password" name="password" type="password" required placeholder="Create a strong password" value={formData.password} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} />{passwordError && <p className="text-[11.5px] text-red-500 mt-1.5 leading-snug">{passwordError}</p>}</div>
+              <div><label htmlFor="confirmPassword" className={LABEL}>Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" required placeholder="Re-enter password" value={formData.confirmPassword} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} />{confirmError && <p className="text-[11.5px] text-red-500 mt-1.5">{confirmError}</p>}</div>
+              <button type="submit" disabled={isSubmitting || isGoogleSubmitting} className={`w-full py-3 mt-1 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 text-white text-[14px] font-medium tracking-wide shadow-sm transition-all duration-150 flex items-center justify-center gap-2 ${isSubmitting || isGoogleSubmitting ? "opacity-75 cursor-not-allowed" : "hover:brightness-105 hover:shadow-md hover:shadow-blue-500/20"}`}>
+                {isSubmitting ? (
+                  <>
+                    <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                    Creating account...
+                  </>
+                ) : (
+                  "Create account"
+                )}
+              </button>
             </form>
             <p className="mt-5 text-[11.5px] text-slate-400 leading-relaxed text-center">By creating an account, you agree to our <a href="/terms" className="underline underline-offset-2 hover:text-slate-600 transition-colors">Terms of Service</a> and <a href="/privacy" className="underline underline-offset-2 hover:text-slate-600 transition-colors">Privacy Policy</a>.</p>
           </motion.div>
