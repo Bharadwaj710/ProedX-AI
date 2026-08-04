@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ToastContainer } from "react-toastify";
 import { GoogleLogin } from "@react-oauth/google";
@@ -22,8 +22,19 @@ function LoginIllustration() {
   const features = [
     {
       icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.75">
-          <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="white"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.75"
+        >
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
         </svg>
       ),
       title: "AI Mock Interviews",
@@ -31,8 +42,19 @@ function LoginIllustration() {
     },
     {
       icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.75">
-          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="white"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.75"
+        >
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+          <polyline points="16 7 22 7 22 13" />
         </svg>
       ),
       title: "Skill Assessment",
@@ -40,8 +62,19 @@ function LoginIllustration() {
     },
     {
       icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.75">
-          <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="white"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.75"
+        >
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
         </svg>
       ),
       title: "Placement Tracking",
@@ -53,7 +86,8 @@ function LoginIllustration() {
     <div
       className="flex flex-col justify-between h-full relative overflow-hidden text-white"
       style={{
-        background: "linear-gradient(145deg, #1a3af7 0%, #3730d4 45%, #6d28d9 100%)",
+        background:
+          "linear-gradient(145deg, #1a3af7 0%, #3730d4 45%, #6d28d9 100%)",
         minHeight: "100vh",
       }}
     >
@@ -64,7 +98,14 @@ function LoginIllustration() {
       {/* Dot texture */}
       <svg className="absolute inset-0 w-full h-full opacity-[0.055] pointer-events-none">
         <defs>
-          <pattern id="dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+          <pattern
+            id="dots"
+            x="0"
+            y="0"
+            width="22"
+            height="22"
+            patternUnits="userSpaceOnUse"
+          >
             <circle cx="1.5" cy="1.5" r="1.5" fill="white" />
           </pattern>
         </defs>
@@ -81,17 +122,25 @@ function LoginIllustration() {
         <Link to="/" className="flex items-center gap-2 mb-2 group w-fit">
           <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center group-hover:bg-white/30 transition-colors">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 2L14 5.5V10.5L8 14L2 10.5V5.5L8 2Z" fill="white" opacity="0.9"/>
+              <path
+                d="M8 2L14 5.5V10.5L8 14L2 10.5V5.5L8 2Z"
+                fill="white"
+                opacity="0.9"
+              />
             </svg>
           </div>
-          <span className="text-lg font-semibold tracking-tight text-white/95 group-hover:text-white transition-colors">Proedx AI</span>
+          <span className="text-lg font-semibold tracking-tight text-white/95 group-hover:text-white transition-colors">
+            Proedx AI
+          </span>
         </Link>
         <h2 className="text-[2.75rem] font-semibold leading-[1.3] tracking-tight mt-8">
-          Welcome back.<br />
+          Welcome back.
+          <br />
           <span className="text-blue-200 font-normal">Keep growing.</span>
         </h2>
         <p className="mt-3 text-[13px] text-white/60 leading-relaxed max-w-[280px]">
-          Sign in to continue your AI-powered career journey and pick up right where you left off.
+          Sign in to continue your AI-powered career journey and pick up right
+          where you left off.
         </p>
       </motion.div>
 
@@ -105,10 +154,16 @@ function LoginIllustration() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + i * 0.15, duration: 0.5, ease: EASE }}
           >
-            <span className="flex-shrink-0 mt-0.5 w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">{f.icon}</span>
+            <span className="flex-shrink-0 mt-0.5 w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+              {f.icon}
+            </span>
             <div>
-              <p className="text-[13px] font-semibold text-white/90 leading-snug">{f.title}</p>
-              <p className="text-[11.5px] text-white/55 mt-0.5 leading-snug">{f.desc}</p>
+              <p className="text-[13px] font-semibold text-white/90 leading-snug">
+                {f.title}
+              </p>
+              <p className="text-[11.5px] text-white/55 mt-0.5 leading-snug">
+                {f.desc}
+              </p>
             </div>
           </motion.div>
         ))}
@@ -124,7 +179,6 @@ const Login = () => {
   const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
   const submitLockRef = useRef(false);
   const { login } = useAuth();
-  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -156,15 +210,25 @@ const Login = () => {
         try {
           const adminRes = await getProfile();
           const adminProfile = adminRes.data;
-          localStorage.setItem("admin", JSON.stringify({
-            name: adminProfile.name, email: adminProfile.email,
-            id: adminProfile._id, imageUrl: adminProfile.imageUrl || "",
-          }));
+          localStorage.setItem(
+            "admin",
+            JSON.stringify({
+              name: adminProfile.name,
+              email: adminProfile.email,
+              id: adminProfile._id,
+              imageUrl: adminProfile.imageUrl || "",
+            }),
+          );
         } catch {
-          localStorage.setItem("admin", JSON.stringify({
-            name: user.name, email: user.email,
-            id: user._id, imageUrl: user.imageUrl || "",
-          }));
+          localStorage.setItem(
+            "admin",
+            JSON.stringify({
+              name: user.name,
+              email: user.email,
+              id: user._id,
+              imageUrl: user.imageUrl || "",
+            }),
+          );
         }
       }
 
@@ -189,15 +253,27 @@ const Login = () => {
 
       if (success) {
         if (user.isAdmin) {
-          localStorage.setItem("admin", JSON.stringify({
-            name: user.name, email: user.email,
-            id: user._id, imageUrl: user.imageUrl || "",
-          }));
+          localStorage.setItem(
+            "admin",
+            JSON.stringify({
+              name: user.name,
+              email: user.email,
+              id: user._id,
+              imageUrl: user.imageUrl || "",
+            }),
+          );
         }
-        localStorage.setItem("user", JSON.stringify({
-          id: user._id, name: user.name, email: user.email,
-          isAdmin: user.isAdmin, role: user.role, imageUrl: user.imageUrl || "",
-        }));
+        localStorage.setItem(
+          "user",
+          JSON.stringify({
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            isAdmin: user.isAdmin,
+            role: user.role,
+            imageUrl: user.imageUrl || "",
+          }),
+        );
         localStorage.setItem("token", jwtToken || token);
         login(user);
         handleSuccess("Google login successful!");
@@ -218,13 +294,15 @@ const Login = () => {
       <ToastContainer position="top-right" autoClose={3000} theme="light" />
 
       {/* ── LEFT: illustration ── */}
-      <div className="hidden lg:block" style={{ width: "38%", minWidth: 380, flexShrink: 0 }}>
+      <div
+        className="hidden lg:block"
+        style={{ width: "38%", minWidth: 380, flexShrink: 0 }}
+      >
         <LoginIllustration />
       </div>
 
       {/* ── RIGHT: form panel ── */}
       <div className="flex-1 min-h-screen bg-white flex flex-col overflow-y-auto">
-
         {/* Form */}
         <div className="flex-1 flex items-center justify-center px-6 py-8">
           <motion.div
@@ -240,7 +318,10 @@ const Login = () => {
               </h1>
               <p className="mt-1.5 text-[13.5px] text-slate-500">
                 Don't have an account?{" "}
-                <Link to="/register" className="text-blue-600 hover:text-blue-700 font-medium transition-colors">
+                <Link
+                  to="/register"
+                  className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
+                >
                   Sign up free
                 </Link>
               </p>
@@ -267,16 +348,23 @@ const Login = () => {
             {/* Divider */}
             <div className="flex items-center gap-3 mb-5">
               <div className="flex-1 h-px bg-slate-200" />
-              <span className="text-[11.5px] text-slate-400 tracking-widest uppercase">or with email</span>
+              <span className="text-[11.5px] text-slate-400 tracking-widest uppercase">
+                or with email
+              </span>
               <div className="flex-1 h-px bg-slate-200" />
             </div>
 
             {/* Fields */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="email" className={LABEL}>Email address</label>
+                <label htmlFor="email" className={LABEL}>
+                  Email address
+                </label>
                 <input
-                  id="email" name="email" type="email" required
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
                   placeholder="you@example.com"
                   value={formData.email}
                   onChange={handleChange}
@@ -287,7 +375,13 @@ const Login = () => {
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="password" className={LABEL} style={{ marginBottom: 0 }}>Password</label>
+                  <label
+                    htmlFor="password"
+                    className={LABEL}
+                    style={{ marginBottom: 0 }}
+                  >
+                    Password
+                  </label>
                   <Link
                     to="/forgot-password"
                     className="text-[12px] text-blue-600 hover:text-blue-700 font-medium transition-colors"
@@ -296,7 +390,10 @@ const Login = () => {
                   </Link>
                 </div>
                 <input
-                  id="password" name="password" type="password" required
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
                   placeholder="Enter your password"
                   value={formData.password}
                   onChange={handleChange}
@@ -328,11 +425,21 @@ const Login = () => {
             {/* Legal */}
             <p className="mt-5 text-[11.5px] text-slate-400 leading-relaxed text-center">
               By signing in, you agree to our{" "}
-              <a href="/terms" className="underline underline-offset-2 hover:text-slate-600 transition-colors">Terms of Service</a>
-              {" "}and{" "}
-              <a href="/privacy" className="underline underline-offset-2 hover:text-slate-600 transition-colors">Privacy Policy</a>.
+              <a
+                href="/terms"
+                className="underline underline-offset-2 hover:text-slate-600 transition-colors"
+              >
+                Terms of Service
+              </a>{" "}
+              and{" "}
+              <a
+                href="/privacy"
+                className="underline underline-offset-2 hover:text-slate-600 transition-colors"
+              >
+                Privacy Policy
+              </a>
+              .
             </p>
-
           </motion.div>
         </div>
       </div>
