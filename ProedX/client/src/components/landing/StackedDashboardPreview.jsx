@@ -103,11 +103,10 @@ export default function StackedDashboardPreview() {
         return (
           <motion.div
             key={`card-${cardIdx}-v${versions[cardIdx]}`}
-            className="absolute rounded-2xl bg-white overflow-hidden"
+            className="absolute rounded-2xl bg-white dark:bg-navy-850 overflow-hidden border border-slate-300/80 dark:border-slate-700/60"
             style={{
               width: 620,
               zIndex: isFalling ? 50 : slot.z,
-              border: "1px solid rgba(203,213,225,0.8)",
             }}
 
             animate={

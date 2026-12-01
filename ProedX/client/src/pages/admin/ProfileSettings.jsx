@@ -4,6 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { User, Camera, Shield, Lock, Trash2, Save, Mail, AlertTriangle } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
 
 // --- Animation Helper ---
 const fadeUp = {
@@ -13,8 +14,8 @@ const fadeUp = {
 };
 
 // --- Compact Design System ---
-const inputClass = "w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
-const labelClass = "block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5";
+const inputClass = "w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-navy-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
+const labelClass = "block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5";
 
 const ProfileSettings = () => {
   const [profile, setProfile] = useState({});
@@ -124,28 +125,30 @@ const ProfileSettings = () => {
     }
   };
 
+  const { isDark } = useTheme();
+
   return (
     <motion.div {...fadeUp} className="max-w-4xl mx-auto pb-12">
-      <ToastContainer position="top-center" autoClose={3000} hideProgressBar={true} />
+      <ToastContainer position="top-center" autoClose={3000} hideProgressBar={true} theme={isDark ? "dark" : "light"} />
       
       {/* --- Page Header --- */}
       <div className="mb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-1">
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-1">
           Admin Settings
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Manage your administrative profile, security credentials, and platform access.
         </p>
       </div>
 
       {/* --- Main Settings Card --- */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm flex flex-col mb-8">
+      <div className="bg-white dark:bg-navy-850 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm flex flex-col mb-8 overflow-hidden">
         
         <div className="p-6 sm:p-8 space-y-8">
           
           {/* 1. Profile Picture Section */}
-          <section className="flex flex-col sm:flex-row sm:items-center gap-6 pb-6 border-b border-slate-100">
-            <div className="w-24 h-24 rounded-full overflow-hidden border border-slate-200 bg-slate-50 shadow-sm flex items-center justify-center flex-shrink-0">
+          <section className="flex flex-col sm:flex-row sm:items-center gap-6 pb-6 border-b border-slate-100 dark:border-slate-800">
+            <div className="w-24 h-24 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 shadow-sm flex items-center justify-center flex-shrink-0">
               {imagePreview ? (
                 <img src={imagePreview} alt="Profile" className="w-full h-full object-cover" />
               ) : (
@@ -153,12 +156,12 @@ const ProfileSettings = () => {
               )}
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900 mb-1">Profile Avatar</h3>
-              <p className="text-xs text-slate-500 mb-3 max-w-sm leading-relaxed">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">Profile Avatar</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-3 max-w-sm leading-relaxed">
                 Upload a professional headshot. Recommended size is 256x256px.
               </p>
               {/* Hidden file input wrapped in a custom sleek button */}
-              <label htmlFor="avatar-upload" className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors shadow-sm">
+              <label htmlFor="avatar-upload" className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-navy-750 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shadow-sm">
                 <Camera size={14} /> Upload New Picture
                 <input 
                   id="avatar-upload" 
@@ -172,9 +175,9 @@ const ProfileSettings = () => {
           </section>
 
           {/* 2. Personal Information */}
-          <section className="pb-6 border-b border-slate-100">
-            <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <User size={16} className="text-slate-400" /> Administrator Details
+          <section className="pb-6 border-b border-slate-100 dark:border-slate-800">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+              <User size={16} className="text-slate-400 dark:text-slate-500" /> Administrator Details
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
@@ -209,15 +212,15 @@ const ProfileSettings = () => {
           {/* 3. Security / Password */}
           <section>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Shield size={16} className="text-slate-400" /> Security Credentials
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <Shield size={16} className="text-slate-400 dark:text-slate-500" /> Security Credentials
               </h3>
               <button
                 onClick={() => {
                   setShowPasswordFields(!showPasswordFields);
                   setPasswords({ newPassword: "", confirmPassword: "" });
                 }}
-                className="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-md"
+                className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors bg-blue-50 dark:bg-blue-500/10 hover:bg-blue-100 dark:hover:bg-blue-500/20 px-3 py-1.5 rounded-md"
               >
                 {showPasswordFields ? "Cancel" : "Update Password"}
               </button>
@@ -231,7 +234,7 @@ const ProfileSettings = () => {
                   exit={{ opacity: 0, height: 0 }} 
                   className="overflow-hidden"
                 >
-                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-5 mt-2">
+                  <div className="bg-slate-50 dark:bg-navy-900/60 border border-slate-200 dark:border-slate-800 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-5 mt-2">
                     <div>
                       <label className={labelClass}>New Password</label>
                       <div className="relative">
@@ -241,7 +244,7 @@ const ProfileSettings = () => {
                           placeholder="••••••••"
                           value={passwords.newPassword}
                           onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })}
-                          className={`${inputClass} bg-white`}
+                          className={`${inputClass} bg-white dark:bg-navy-800`}
                         />
                       </div>
                     </div>
@@ -271,7 +274,7 @@ const ProfileSettings = () => {
         </div>
 
         {/* --- Action Footer --- */}
-        <div className="bg-slate-50 border-t border-slate-200/80 px-6 py-4 flex items-center justify-end">
+        <div className="bg-slate-50 dark:bg-navy-900/70 border-t border-slate-200/80 dark:border-slate-800 px-6 py-4 flex items-center justify-end">
           <button
             onClick={handleSave}
             disabled={isSaving}
@@ -290,19 +293,19 @@ const ProfileSettings = () => {
 
       {/* --- Danger Zone --- */}
       <div>
-        <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3 flex items-center gap-2">
           <AlertTriangle size={16} className="text-red-500" /> Danger Zone
         </h3>
-        <div className="bg-white border border-red-200 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-sm">
+        <div className="bg-white dark:bg-navy-850 border border-red-200 dark:border-red-500/30 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-sm">
           <div>
-            <h4 className="text-sm font-bold text-slate-900 mb-1">Delete Administrator Account</h4>
-            <p className="text-xs text-slate-500 max-w-md leading-relaxed">
+            <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">Delete Administrator Account</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
               Permanently remove this admin account from the system. This action cannot be undone and revokes all platform access immediately.
             </p>
           </div>
           <button
             onClick={handleDeleteAccount}
-            className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-red-200 text-red-600 text-xs font-bold rounded-lg hover:bg-red-50 hover:border-red-300 transition-colors"
+            className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-400 text-xs font-bold rounded-lg hover:bg-red-50 dark:hover:bg-red-500/20 hover:border-red-300 dark:hover:border-red-500/50 transition-colors"
           >
             <Trash2 size={14} /> Delete Account
           </button>

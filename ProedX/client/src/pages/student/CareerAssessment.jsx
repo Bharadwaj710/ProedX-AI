@@ -453,19 +453,19 @@ const CareerAssessment = () => {
   const qIdx = currentQuestionIndex;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-8 px-2">
-      <div className="w-full max-w-xl transition-all duration-300 p-6 bg-white shadow-lg rounded-2xl flex flex-col items-center">
-        <h2 className="text-2xl font-bold text-gray-800 mb-2 text-center">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-navy-950 dark:via-navy-900 dark:to-navy-950 py-8 px-2 transition-colors duration-200">
+      <div className="w-full max-w-xl transition-all duration-300 p-6 bg-white dark:bg-navy-850 border border-transparent dark:border-slate-800/80 shadow-lg dark:shadow-[0_24px_60px_-15px_rgba(2,6,23,0.85)] rounded-2xl flex flex-col items-center">
+        <h2 className="text-2xl font-bold text-gray-800 dark:text-slate-100 mb-2 text-center">
           Career Assessment
         </h2>
 
         {domain && (
           <div className="w-full mb-6">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-sm text-gray-600">
+              <span className="text-sm text-gray-600 dark:text-slate-400">
                 Question {qIdx + 1} of {questions.length}
               </span>
-              <span className="text-sm text-gray-600">
+              <span className="text-sm text-gray-600 dark:text-slate-400">
                 {
                   answers.filter(
                     (a) =>
@@ -479,7 +479,7 @@ const CareerAssessment = () => {
                 /{questions.length} answered
               </span>
             </div>
-            <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div className="w-full h-3 bg-gray-200 dark:bg-navy-900 rounded-full overflow-hidden">
               <div
                 className="h-3 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full transition-all duration-500"
                 style={{ width: `${progress}%` }}
@@ -494,8 +494,8 @@ const CareerAssessment = () => {
           noValidate
           autoComplete="off"
         >
-          <div className="transition-all duration-300 p-6 bg-gray-50 shadow rounded-xl w-full">
-            <label className="block text-lg font-semibold text-gray-700 mb-2">
+          <div className="transition-all duration-300 p-6 bg-gray-50 dark:bg-navy-900/80 border border-transparent dark:border-slate-800 shadow rounded-xl w-full">
+            <label className="block text-lg font-semibold text-gray-700 dark:text-slate-100 mb-2">
               {q.questionText}
             </label>
 
@@ -504,7 +504,7 @@ const CareerAssessment = () => {
                 {q.options.map((opt) => (
                   <label
                     key={opt}
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-blue-50 transition-colors cursor-pointer"
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-blue-50 dark:hover:bg-navy-800 transition-colors cursor-pointer"
                   >
                     <input
                       type="radio"
@@ -514,7 +514,7 @@ const CareerAssessment = () => {
                       onChange={(e) => handleInputChange(e, qIdx)}
                       className="form-radio text-blue-600 focus:ring-blue-500 transition-all duration-200"
                     />
-                    <span className="text-gray-700">{opt}</span>
+                    <span className="text-gray-700 dark:text-slate-200">{opt}</span>
                   </label>
                 ))}
               </div>
@@ -525,7 +525,7 @@ const CareerAssessment = () => {
                 {q.options.map((opt) => (
                   <label
                     key={opt}
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-purple-50 transition-colors cursor-pointer"
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-purple-50 dark:hover:bg-navy-800 transition-colors cursor-pointer"
                   >
                     <input
                       type="checkbox"
@@ -534,7 +534,7 @@ const CareerAssessment = () => {
                       onChange={(e) => handleInputChange(e, qIdx)}
                       className="form-checkbox text-purple-600 focus:ring-purple-500 transition-all duration-200"
                     />
-                    <span className="text-gray-700">{opt}</span>
+                    <span className="text-gray-700 dark:text-slate-200">{opt}</span>
                   </label>
                 ))}
               </div>
@@ -548,7 +548,7 @@ const CareerAssessment = () => {
                 onChange={(e) => handleInputChange(e, qIdx)}
                 onCopy={preventCopyPaste}
                 onPaste={preventCopyPaste}
-                className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all"
+                className="mt-2 w-full px-4 py-2 bg-white dark:bg-navy-800 border border-gray-300 dark:border-slate-700/70 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all"
                 placeholder="Type your answer..."
               />
             )}
@@ -560,7 +560,7 @@ const CareerAssessment = () => {
                 onChange={(e) => handleInputChange(e, qIdx)}
                 onCopy={preventCopyPaste}
                 onPaste={preventCopyPaste}
-                className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 transition-all min-h-[120px] resize-none"
+                className="mt-2 w-full px-4 py-2 bg-white dark:bg-navy-800 border border-gray-300 dark:border-slate-700/70 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 transition-all min-h-[120px] resize-none"
                 placeholder="Write your detailed answer..."
               />
             )}
@@ -572,10 +572,10 @@ const CareerAssessment = () => {
                   accept=".mp4,.mp3,.webm,.wav"
                   ref={fileInputRef}
                   onChange={handleFileChange}
-                  className="block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-gradient-to-r file:from-blue-500 file:to-pink-500 file:text-white hover:file:from-blue-600 hover:file:to-pink-600 transition-all duration-200"
+                  className="block w-full text-sm text-gray-700 dark:text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-gradient-to-r file:from-blue-500 file:to-pink-500 file:text-white hover:file:from-blue-600 hover:file:to-pink-600 transition-all duration-200"
                 />
                 {answers[qIdx]?.answer && (
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-gray-500 dark:text-slate-400">
                     Selected: {answers[qIdx].answer}
                   </span>
                 )}
@@ -583,19 +583,19 @@ const CareerAssessment = () => {
             )}
 
             {getInstructions(q) && (
-              <p className="text-sm italic text-gray-500 mt-1">
+              <p className="text-sm italic text-gray-500 dark:text-slate-400 mt-1">
                 {getInstructions(q)}
               </p>
             )}
           </div>
 
           {errorMsg && (
-            <div className="w-full text-red-600 text-sm text-center mb-2 animate-pulse">
+            <div className="w-full text-red-600 dark:text-red-400 text-sm text-center mb-2 animate-pulse">
               {errorMsg}
             </div>
           )}
           {successMsg && (
-            <div className="w-full text-green-600 text-sm text-center mb-2 animate-pulse">
+            <div className="w-full text-green-600 dark:text-emerald-400 text-sm text-center mb-2 animate-pulse">
               {successMsg}
             </div>
           )}
@@ -605,7 +605,7 @@ const CareerAssessment = () => {
               type="button"
               onClick={handlePrev}
               disabled={currentQuestionIndex === 0 || submitting}
-              className="px-6 py-2 rounded-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-50"
+              className="px-6 py-2 rounded-lg font-semibold bg-gray-200 dark:bg-navy-800 text-gray-700 dark:text-slate-200 hover:bg-gray-300 dark:hover:bg-navy-750 disabled:opacity-50"
             >
               Previous
             </button>

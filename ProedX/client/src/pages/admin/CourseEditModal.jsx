@@ -9,8 +9,8 @@ import {
 import { ensureAbsoluteUrl } from "../../utils/urlHelper";
 
 // --- Compact Design System ---
-const inputClass = "w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
-const labelClass = "block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5";
+const inputClass = "w-full px-3 py-2 bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-navy-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
+const labelClass = "block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5";
 
 const CourseEditModal = ({ course, onClose, onSave }) => {
   const [editedCourse, setEditedCourse] = useState({
@@ -315,14 +315,14 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
   };
 
   return (
-    <div className="flex flex-col h-full bg-slate-50">
+    <div className="flex flex-col h-full bg-slate-50 dark:bg-navy-900">
       
       {/* Header (Sticky) */}
-      <div className="sticky top-0 z-10 px-6 py-4 bg-white border-b border-slate-200 flex items-center justify-between shadow-sm">
-        <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <Edit3 size={18} className="text-blue-600"/> Edit Course: {editedCourse.title}
+      <div className="sticky top-0 z-10 px-6 py-4 bg-white dark:bg-navy-850 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-sm">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <Edit3 size={18} className="text-blue-600 dark:text-blue-400"/> Edit Course: {editedCourse.title}
         </h2>
-        <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+        <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 rounded-lg transition-colors">
           <XCircle size={22} />
         </button>
       </div>
@@ -331,7 +331,7 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
       <div className="flex-1 overflow-y-auto p-6 space-y-6">
         
         {/* Course Meta Info */}
-        <section className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <section className="bg-white dark:bg-navy-850 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
              <div className="md:col-span-4">
                 <label className={labelClass}>Course Title *</label>
@@ -351,16 +351,16 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
         {/* Weeks & Modules */}
         <section className="space-y-6">
           {editedCourse.weeks.map((week, weekIdx) => (
-            <div key={weekIdx} className="bg-slate-100/50 border border-slate-200 rounded-xl p-4">
-              <h4 className="text-sm font-bold text-blue-900 mb-4 flex items-center gap-2">
+            <div key={weekIdx} className="bg-slate-100/50 dark:bg-navy-850/60 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <h4 className="text-sm font-bold text-blue-900 dark:text-blue-400 mb-4 flex items-center gap-2">
                 <Video size={16}/> Week {week.weekNumber}
               </h4>
               
               <div className="space-y-4">
                 {week.modules.map((mod, modIdx) => (
-                  <div key={modIdx} className="bg-white border border-slate-200 rounded-lg p-4 relative group">
+                  <div key={modIdx} className="bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-800 rounded-lg p-4 relative group">
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={() => removeModule(weekIdx, modIdx)} className="p-1.5 text-slate-400 hover:text-red-500 rounded bg-white shadow-sm border border-slate-100">
+                      <button onClick={() => removeModule(weekIdx, modIdx)} className="p-1.5 text-slate-400 hover:text-red-500 rounded bg-white dark:bg-navy-800 shadow-sm border border-slate-100 dark:border-slate-700">
                         <Trash2 size={14}/>
                       </button>
                     </div>
@@ -377,16 +377,16 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
                     </div>
 
                     {/* Lessons */}
-                    <div className="pl-3 border-l-2 border-slate-100 space-y-2">
+                    <div className="pl-3 border-l-2 border-slate-100 dark:border-slate-800 space-y-2">
                       {mod.lessons.map((lesson, lessonIdx) => (
-                        <div key={lesson._id || lessonIdx} className="bg-slate-50 border border-slate-200 rounded-lg p-3 relative group/lesson">
+                        <div key={lesson._id || lessonIdx} className="bg-slate-50 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-700/80 rounded-lg p-3 relative group/lesson">
                           <button onClick={() => handleDeleteLesson(weekIdx, modIdx, lessonIdx, lesson)} className="absolute top-2 right-2 p-1 text-slate-400 hover:text-red-500">
                             <XCircle size={14}/>
                           </button>
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pr-8 mb-3">
-                            <input className="w-full text-xs font-medium border-b border-slate-200 py-1 focus:border-blue-500 outline-none transition-colors bg-transparent" placeholder="Lesson Title" value={lesson.title} onChange={(e) => handleLessonChange(weekIdx, modIdx, lessonIdx, "title", e.target.value)} />
-                            <input className="w-full text-xs font-mono border-b border-slate-200 py-1 focus:border-blue-500 outline-none transition-colors bg-transparent" placeholder="Video URL" value={lesson.videoUrl} onChange={(e) => handleLessonChange(weekIdx, modIdx, lessonIdx, "videoUrl", e.target.value)} />
+                            <input className="w-full text-xs font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border-b border-slate-200 dark:border-slate-700 py-1 focus:border-blue-500 outline-none transition-colors bg-transparent" placeholder="Lesson Title" value={lesson.title} onChange={(e) => handleLessonChange(weekIdx, modIdx, lessonIdx, "title", e.target.value)} />
+                            <input className="w-full text-xs font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border-b border-slate-200 dark:border-slate-700 py-1 focus:border-blue-500 outline-none transition-colors bg-transparent" placeholder="Video URL" value={lesson.videoUrl} onChange={(e) => handleLessonChange(weekIdx, modIdx, lessonIdx, "videoUrl", e.target.value)} />
                           </div>
 
                           {/* AI Action Buttons */}
@@ -399,7 +399,7 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
                                 <button
                                   disabled={isLoading || !canGenerate || hasTranscript}
                                   onClick={() => handleGenerateTranscriptForLesson(lesson)}
-                                  className={`px-3 py-1.5 text-[10px] font-bold rounded-md transition-colors ${hasTranscript ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100"} disabled:opacity-50`}
+                                  className={`px-3 py-1.5 text-[10px] font-bold rounded-md transition-colors ${hasTranscript ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30" : "bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 hover:bg-blue-100 dark:hover:bg-blue-500/25"} disabled:opacity-50`}
                                 >
                                   {isLoading ? "Generating..." : hasTranscript ? "Transcript Generated" : "Generate Transcript"}
                                 </button>
@@ -413,7 +413,7 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
                                 <button
                                   disabled={isLoading || !hasTranscript || hasQuiz}
                                   onClick={() => handleGenerateQuizForLesson(lesson)}
-                                  className={`px-3 py-1.5 text-[10px] font-bold rounded-md transition-colors ${hasQuiz ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100"} disabled:opacity-50`}
+                                  className={`px-3 py-1.5 text-[10px] font-bold rounded-md transition-colors ${hasQuiz ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30" : "bg-orange-50 dark:bg-orange-500/15 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30 hover:bg-orange-100 dark:hover:bg-orange-500/25"} disabled:opacity-50`}
                                 >
                                   {isLoading ? "Generating..." : hasQuiz ? "Quiz Generated" : "Generate Quiz"}
                                 </button>
@@ -424,47 +424,47 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
                           {/* Progress Bar */}
                           {progressMap[lesson.videoId]?.inProgress && (
                             <div className="w-full mb-3">
-                              <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 mb-1">
+                              <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">
                                 <span>{progressMap[lesson.videoId]?.type === "quiz" ? "Generating quiz..." : "Generating transcript..."}</span>
                                 <span>{progressMap[lesson.videoId].percent}%</span>
                               </div>
-                              <div className="w-full bg-slate-200 rounded-full h-1.5">
+                              <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
                                 <div className="bg-blue-500 h-1.5 rounded-full transition-all duration-500" style={{ width: `${progressMap[lesson.videoId].percent}%` }} />
                               </div>
                             </div>
                           )}
 
                           {/* PDF Resources */}
-                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/60">
-                            <label className="inline-flex items-center gap-1.5 px-2 py-1 bg-white border border-slate-200 text-slate-600 text-[10px] font-bold rounded cursor-pointer hover:bg-slate-50 transition-colors">
+                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+                            <label className="inline-flex items-center gap-1.5 px-2 py-1 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold rounded cursor-pointer hover:bg-slate-50 dark:hover:bg-navy-750 transition-colors">
                               <UploadCloud size={12}/> Attach PDF
                               <input type="file" accept="application/pdf" className="hidden" onChange={(e) => handlePdfSelect(weekIdx, modIdx, lessonIdx, e.target.files[0])} />
                             </label>
                             
                             {pendingPdfs[`${weekIdx}-${modIdx}-${lessonIdx}`] && (
-                              <span className="inline-flex items-center gap-1 px-2 py-1 bg-yellow-50 border border-yellow-200 text-yellow-700 text-[10px] font-semibold rounded">
+                              <span className="inline-flex items-center gap-1 px-2 py-1 bg-yellow-50 dark:bg-yellow-500/15 border border-yellow-200 dark:border-yellow-500/30 text-yellow-700 dark:text-yellow-300 text-[10px] font-semibold rounded">
                                 {pendingPdfs[`${weekIdx}-${modIdx}-${lessonIdx}`].name} (Pending)
                                 <button onClick={() => handleRemovePendingPdf(weekIdx, modIdx, lessonIdx)} className="text-red-500 ml-1"><XCircle size={10}/></button>
                               </span>
                             )}
 
                             {lesson.resources?.map((res, resIdx) => (
-                              <span key={resIdx} className="inline-flex items-center gap-1 px-2 py-1 bg-white border border-slate-200 text-slate-700 text-[10px] font-semibold rounded">
+                              <span key={resIdx} className="inline-flex items-center gap-1 px-2 py-1 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-semibold rounded">
                                 <FileText size={10} className="text-blue-500"/> {res.name || "Resource"}
-                                <a href={ensureAbsoluteUrl(res.url)} target="_blank" rel="noopener noreferrer" className="ml-1 text-blue-600 hover:underline">View</a>
+                                <a href={ensureAbsoluteUrl(res.url)} target="_blank" rel="noopener noreferrer" className="ml-1 text-blue-600 dark:text-blue-400 hover:underline">View</a>
                                 <button onClick={() => handleRemovePdf(weekIdx, modIdx, lessonIdx, resIdx)} className="text-red-500 ml-1"><XCircle size={10}/></button>
                               </span>
                             ))}
                           </div>
                         </div>
                       ))}
-                      <button onClick={() => addLesson(weekIdx, modIdx)} className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800 transition-colors pt-1">
+                      <button onClick={() => addLesson(weekIdx, modIdx)} className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors pt-1">
                         <Plus size={12}/> Add Lesson
                       </button>
                     </div>
                   </div>
                 ))}
-                <button onClick={() => addModule(weekIdx)} className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 bg-white border border-dashed border-slate-300 px-3 py-1.5 rounded-lg hover:border-blue-400 hover:text-blue-600 transition-colors">
+                <button onClick={() => addModule(weekIdx)} className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-navy-800 border border-dashed border-slate-300 dark:border-slate-700 px-3 py-1.5 rounded-lg hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   <Plus size={14}/> Add Module
                 </button>
               </div>
@@ -474,17 +474,17 @@ const CourseEditModal = ({ course, onClose, onSave }) => {
       </div>
 
       {/* Footer (Sticky) */}
-      <div className="sticky bottom-0 z-10 px-6 py-4 bg-white border-t border-slate-200 flex items-center justify-between shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+      <div className="sticky bottom-0 z-10 px-6 py-4 bg-white dark:bg-navy-850 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
         
         {/* Modern Toggle Switch */}
         <label className="flex items-center gap-3 cursor-pointer group">
           <div className="relative">
             <input type="checkbox" className="sr-only peer" checked={aiInterviewEnabled} onChange={(e) => setAiInterviewEnabled(e.target.checked)} />
-            <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:bg-blue-600 transition-colors duration-300"></div>
+            <div className="w-10 h-5 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:bg-blue-600 transition-colors duration-300"></div>
             <div className="absolute left-1 top-1 bg-white w-3 h-3 rounded-full transition-transform duration-300 transform peer-checked:translate-x-5 shadow-sm"></div>
           </div>
-          <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5 group-hover:text-slate-900 transition-colors">
-            <ShieldAlert size={14} className={aiInterviewEnabled ? "text-blue-600" : "text-slate-400"}/> 
+          <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 group-hover:text-slate-900 dark:group-hover:text-slate-100 transition-colors">
+            <ShieldAlert size={14} className={aiInterviewEnabled ? "text-blue-600 dark:text-blue-400" : "text-slate-400"}/> 
             Enable AI Interview
           </span>
         </label>

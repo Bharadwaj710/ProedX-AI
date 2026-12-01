@@ -16,7 +16,7 @@ const Hero = ({ handleNavigation }) => {
   
   return (
     
-<section className="relative overflow-x-hidden overflow-y-clip bg-white min-h-[90vh] flex items-center pt-20 lg:pt-0">
+<section className="relative overflow-x-hidden overflow-y-clip bg-white dark:bg-navy-950 min-h-[90vh] flex items-center pt-20 lg:pt-0 transition-colors duration-200">
       {/* Architectural Grid Background */}
       <div
         className="absolute inset-0 z-0 pointer-events-none"
@@ -53,9 +53,9 @@ const Hero = ({ handleNavigation }) => {
             {/* Micro Label */}
             <motion.div
               variants={itemVariants}
-              className="inline-flex items-center px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200 mb-6 lg:mb-8"
+              className="inline-flex items-center px-4 py-1.5 rounded-full bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-700/60 mb-6 lg:mb-8"
             >
-              <span className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-blue-600">
+              <span className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-blue-600 dark:text-blue-400">
                 AI Career Platform
               </span>
             </motion.div>
@@ -63,10 +63,10 @@ const Hero = ({ handleNavigation }) => {
             {/* Headline */}
             <motion.h1
               variants={itemVariants}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 leading-[1.1] lg:leading-[1.05] mb-6 lg:mb-8"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.1] lg:leading-[1.05] mb-6 lg:mb-8"
             >
               Prepare smarter. <br className="hidden md:block" />
-              <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-400 bg-clip-text text-transparent">
                 Get hired faster.
               </span>
             </motion.h1>
@@ -74,7 +74,7 @@ const Hero = ({ handleNavigation }) => {
             {/* Subheading */}
             <motion.p
               variants={itemVariants}
-              className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-10 lg:mb-12"
+              className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mb-10 lg:mb-12"
             >
               Proedx helps students assess their skills, practice real interview scenarios,
               and track job readiness — all in one structured AI-powered platform.
@@ -95,7 +95,7 @@ const Hero = ({ handleNavigation }) => {
 
               <button
                 onClick={() => handleNavigation("/login")}
-                className="w-full sm:w-auto px-10 py-4 bg-white text-slate-900 border border-slate-200 rounded-xl font-semibold hover:bg-slate-50 transition-all shadow-sm"
+                className="w-full sm:w-auto px-10 py-4 bg-white dark:bg-navy-850 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700/70 rounded-xl font-semibold hover:bg-slate-50 dark:hover:bg-navy-800 transition-all shadow-sm"
               >
                 Sign In
               </button>
@@ -122,7 +122,7 @@ const Hero = ({ handleNavigation }) => {
         transition={{ delay: 1.2, duration: 0.8 }}
         className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center z-10"
       >
-        <div className="relative w-[22px] h-[38px] border border-slate-300 rounded-full flex items-start justify-center p-1">
+        <div className="relative w-[22px] h-[38px] border border-slate-300 dark:border-slate-700 rounded-full flex items-start justify-center p-1">
           <motion.div
             animate={{ y: [0, 12, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}

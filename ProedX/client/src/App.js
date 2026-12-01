@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { NotificationProvider } from "./context/NotificationContext";
+import { ThemeProvider, useTheme } from "./context/ThemeContext";
 import { Toaster } from "react-hot-toast";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -184,19 +185,45 @@ const AppContent = () => {
   );
 };
 
-function App() {
+function ThemedAppShell() {
+  const { isDark } = useTheme();
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-surface-canvas text-content-primary transition-colors duration-200">
       <Router>
         <AuthProvider>
           <NotificationProvider>
             <AppContent />
-            <Toaster position="top-right" />
-            <ToastContainer position="top-right" autoClose={3000} />
+            <Toaster
+              position="top-right"
+              toastOptions={{
+                style: isDark
+                  ? {
+                      background: "#0F1629",
+                      color: "#F1F5F9",
+                      border: "1px solid rgba(148, 163, 184, 0.2)",
+                      boxShadow: "0 12px 32px -8px rgba(2, 6, 23, 0.7)",
+                    }
+                  : undefined,
+              }}
+            />
+            <ToastContainer
+              position="top-right"
+              autoClose={3000}
+              theme={isDark ? "dark" : "light"}
+            />
           </NotificationProvider>
         </AuthProvider>
       </Router>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <ThemedAppShell />
+    </ThemeProvider>
   );
 }
 

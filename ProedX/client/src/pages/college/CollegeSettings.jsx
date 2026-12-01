@@ -8,6 +8,7 @@ import {
   Calendar, ShieldCheck, Save, ArrowLeft 
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
+import { useTheme } from "../../context/ThemeContext";
 
 // --- Animation Helper ---
 const fadeUp = {
@@ -17,12 +18,13 @@ const fadeUp = {
 };
 
 // --- Design System Classes ---
-const inputClass = "w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
-const labelClass = "block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2";
+const inputClass = "w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 rounded-xl text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-navy-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
+const labelClass = "block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2";
 
 const CollegeSettings = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { isDark } = useTheme();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -129,16 +131,23 @@ const CollegeSettings = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center">
-        <div className="w-8 h-8 border-2 border-slate-300 border-t-blue-600 rounded-full animate-spin mb-4" />
-        <p className="text-sm font-medium text-slate-500">Loading your profile...</p>
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 flex flex-col items-center justify-center transition-colors duration-200">
+        <div className="w-8 h-8 border-2 border-slate-300 dark:border-slate-800 border-t-blue-600 rounded-full animate-spin mb-4" />
+        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Loading your profile...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] font-sans text-slate-900 py-10 px-6 sm:px-10 relative overflow-hidden">
-      <Toaster position="top-center" />
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 font-sans text-slate-900 dark:text-slate-100 py-10 px-6 sm:px-10 relative overflow-hidden transition-colors duration-200">
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: isDark
+            ? { background: "#0F1629", color: "#F1F5F9", border: "1px solid rgba(148,163,184,0.2)" }
+            : undefined,
+        }}
+      />
       
       {/* Ambient Background Glows */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/10 blur-[120px] -z-10 pointer-events-none" />
@@ -148,16 +157,16 @@ const CollegeSettings = () => {
         {/* --- Header --- */}
         <motion.div {...fadeUp} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-1">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mb-1">
               Institution Settings
             </h1>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Manage your public profile, contact info, and accreditation details.
             </p>
           </div>
           <button 
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors shadow-sm w-fit"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-700/70 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-navy-800 transition-colors shadow-sm w-fit"
           >
             <ArrowLeft size={16} /> Back to Dashboard
           </button>
@@ -168,14 +177,14 @@ const CollegeSettings = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden flex flex-col"
+          className="bg-white dark:bg-navy-850 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-sm dark:shadow-[0_18px_40px_-20px_rgba(2,6,23,0.75)] overflow-hidden flex flex-col"
           onSubmit={handleSubmit}
         >
           <div className="p-6 sm:p-8 space-y-10">
             
             {/* Section 1: Core Details */}
             <section>
-              <h3 className="text-sm font-bold text-slate-900 mb-5 flex items-center gap-2 border-b border-slate-100 pb-2">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
                 <Building2 size={16} className="text-slate-400" /> Core Information
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -205,7 +214,7 @@ const CollegeSettings = () => {
 
             {/* Section 2: Contact */}
             <section>
-              <h3 className="text-sm font-bold text-slate-900 mb-5 flex items-center gap-2 border-b border-slate-100 pb-2">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
                 <Mail size={16} className="text-slate-400" /> Official Contact
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -235,7 +244,7 @@ const CollegeSettings = () => {
 
             {/* Section 3: Location */}
             <section>
-              <h3 className="text-sm font-bold text-slate-900 mb-5 flex items-center gap-2 border-b border-slate-100 pb-2">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
                 <MapPin size={16} className="text-slate-400" /> Location Details
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -268,7 +277,7 @@ const CollegeSettings = () => {
           </div>
 
           {/* --- Action Footer --- */}
-          <div className="bg-slate-50 border-t border-slate-200/80 px-6 sm:px-8 py-5 flex items-center justify-end">
+          <div className="bg-slate-50 dark:bg-navy-900/80 border-t border-slate-200/80 dark:border-slate-800 px-6 sm:px-8 py-5 flex items-center justify-end">
             <button
               type="submit"
               disabled={saving}

@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 const CTA = ({ handleNavigation }) => {
   return (
-    <section className="relative bg-white py-36 overflow-hidden border-t border-slate-200">
+    <section className="relative bg-white dark:bg-navy-950 py-36 overflow-hidden border-t border-slate-200 dark:border-slate-800/80 transition-colors duration-200">
       
       {/* Visible Grid Background */}
       <div
@@ -31,7 +31,7 @@ const CTA = ({ handleNavigation }) => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl md:text-6xl font-semibold tracking-tight text-slate-900 leading-[1.4] mb-8">
+          <h2 className="text-5xl md:text-6xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.4] mb-8">
             Start building real interview <br className="hidden md:block" />
             <span className="relative inline-block mt-4 pb-2">
               confidence.
@@ -63,7 +63,7 @@ const CTA = ({ handleNavigation }) => {
             </span>
           </h2>
 
-          <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-14">
+          <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed mb-14">
             Practice smarter. Improve faster. Track measurable progress —
             all inside one structured AI-powered platform.
           </p>

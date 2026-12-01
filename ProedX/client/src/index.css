@@ -3,11 +3,85 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --bg-canvas: 249 250 251;       /* #F9FAFB */
+    --bg-subtle: 241 245 249;       /* #F1F5F9 */
+    --bg-surface: 255 255 255;      /* #FFFFFF */
+    --bg-elevated: 248 250 252;     /* #F8FAFC */
+
+    --text-primary: 15 23 42;       /* #0F172A */
+    --text-secondary: 71 85 105;    /* #475569 */
+    --text-muted: 148 163 184;      /* #94A3B8 */
+
+    --border-default: 226 232 240;  /* #E2E8F0 */
+    --border-subtle: 241 245 249;   /* #F1F5F9 */
+
+    --accent-primary: 37 99 235;    /* #2563EB */
+    --accent-hover: 29 78 216;      /* #1D4ED8 */
+
+    --status-success: 16 185 129;   /* #10B981 */
+    --status-warning: 245 158 11;   /* #F59E0B */
+    --status-danger: 239 68 68;     /* #EF4444 */
+    --status-info: 59 130 246;      /* #3B82F6 */
+  }
+
+  .dark {
+    --bg-canvas: 7 11 20;           /* #070B14 - Midnight Navy */
+    --bg-subtle: 11 17 32;          /* #0B1120 - Recessed Navy */
+    --bg-surface: 15 22 41;         /* #0F1629 - Card / Header Navy */
+    --bg-elevated: 22 32 56;        /* #162038 - Elevated / Hover Navy */
+
+    --text-primary: 241 245 249;    /* #F1F5F9 - Crisp Cool White */
+    --text-secondary: 148 163 184;  /* #94A3B8 - Slate 400 */
+    --text-muted: 100 116 139;      /* #64748B - Slate 500 */
+
+    --border-default: 30 41 59;     /* #1E293B - Navy Slate Border */
+    --border-subtle: 22 32 56;      /* #162038 - Subtle Divider */
+
+    --accent-primary: 59 130 246;   /* #3B82F6 - Luminous Blue */
+    --accent-hover: 96 165 250;     /* #60A5FA */
+
+    --status-success: 52 211 153;   /* #34D399 */
+    --status-warning: 251 191 36;   /* #FBBF24 */
+    --status-danger: 248 113 113;   /* #F87171 */
+    --status-info: 96 165 250;      /* #60A5FA */
+  }
+
   html {
     font-family: Inter, system-ui, sans-serif;
+    color-scheme: light;
   }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-gray-50;
+    @apply bg-surface-canvas text-content-primary antialiased transition-colors duration-200;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body,
+    .theme-transition {
+      transition: none !important;
+    }
+  }
+
+  /* Custom Navy Scrollbars in Dark Mode */
+  html.dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  html.dark ::-webkit-scrollbar-track {
+    background: #0b1120;
+  }
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+    border: 2px solid #0b1120;
+  }
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
   }
 }
 
@@ -16,23 +90,21 @@
     @apply px-4 py-2 rounded-md font-medium transition-colors duration-200;
   }
   .btn-primary {
-    @apply bg-blue-600 hover:bg-blue-700 text-white;
+    @apply bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white;
   }
   .btn-secondary {
-    @apply bg-gray-200 hover:bg-gray-300 text-gray-800;
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 dark:bg-navy-800 dark:hover:bg-navy-750 dark:text-slate-100 dark:border dark:border-slate-700/60;
   }
   .input {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+    @apply w-full px-3 py-2 bg-surface-card text-content-primary border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-content-muted;
   }
   .card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+    @apply bg-surface-card text-content-primary rounded-lg shadow-sm border border-line p-6 dark:shadow-[0_14px_34px_-20px_rgba(2,6,23,0.75)];
   }
   .nav-link {
-    @apply text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200;
+    @apply text-content-secondary hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200;
   }
   .nav-link-active {
-    @apply text-blue-600;
+    @apply text-blue-600 dark:text-blue-400;
   }
 }
-
-

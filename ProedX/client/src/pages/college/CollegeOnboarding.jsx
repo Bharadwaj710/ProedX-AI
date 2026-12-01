@@ -7,6 +7,7 @@ import {
   Building2, MapPin, Mail, Phone, Link as LinkIcon, 
   Calendar, ShieldCheck, ArrowRight, Sparkles 
 } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
 
 // --- Animation Helper ---
 const fadeUp = {
@@ -16,10 +17,11 @@ const fadeUp = {
 };
 
 // --- Design System Classes ---
-const inputClass = "w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
-const labelClass = "block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2";
+const inputClass = "w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 rounded-xl text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-navy-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
+const labelClass = "block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2";
 
 const CollegeOnboarding = () => {
+  const { isDark } = useTheme();
   const [form, setForm] = useState({
     name: "",
     address: { street: "", city: "", state: "", country: "", pinCode: "" },
@@ -96,8 +98,15 @@ const CollegeOnboarding = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] font-sans text-slate-900 py-12 px-6 sm:px-10 relative overflow-hidden">
-      <Toaster position="top-center" />
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 font-sans text-slate-900 dark:text-slate-100 py-12 px-6 sm:px-10 relative overflow-hidden transition-colors duration-200">
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: isDark
+            ? { background: "#0F1629", color: "#F1F5F9", border: "1px solid rgba(148,163,184,0.2)" }
+            : undefined,
+        }}
+      />
       
       {/* Ambient Background Glows */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/10 blur-[120px] -z-10 pointer-events-none" />
@@ -107,13 +116,13 @@ const CollegeOnboarding = () => {
         
         {/* --- Header --- */}
         <motion.div {...fadeUp} className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-[11px] font-bold text-blue-700 uppercase tracking-widest mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-500/15 border border-blue-100 dark:border-blue-500/25 text-[11px] font-bold text-blue-700 dark:text-blue-300 uppercase tracking-widest mb-4">
             <Sparkles size={14} className="fill-current" /> Partner Network
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mb-3">
             Institution Setup
           </h1>
-          <p className="text-sm text-slate-500 max-w-lg mx-auto">
+          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto">
             Complete your college profile to join the Proedx network, manage students, and track hiring progress.
           </p>
         </motion.div>
@@ -123,14 +132,14 @@ const CollegeOnboarding = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="bg-white border border-slate-200/80 rounded-2xl shadow-xl shadow-slate-200/40 overflow-hidden flex flex-col"
+          className="bg-white dark:bg-navy-850 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-xl shadow-slate-200/40 dark:shadow-[0_24px_60px_-15px_rgba(2,6,23,0.85)] overflow-hidden flex flex-col"
           onSubmit={handleSubmit}
         >
           <div className="p-6 sm:p-10 space-y-10">
             
             {/* Section 1: Core Details */}
             <section>
-              <h3 className="text-base font-bold text-slate-900 mb-5 flex items-center gap-2 border-b border-slate-100 pb-2">
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
                 <Building2 size={16} className="text-slate-400" /> Institution Details
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -180,7 +189,7 @@ const CollegeOnboarding = () => {
 
             {/* Section 2: Location */}
             <section>
-              <h3 className="text-base font-bold text-slate-900 mb-5 flex items-center gap-2 border-b border-slate-100 pb-2">
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
                 <MapPin size={16} className="text-slate-400" /> Location
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -242,7 +251,7 @@ const CollegeOnboarding = () => {
 
             {/* Section 3: Contact */}
             <section>
-              <h3 className="text-base font-bold text-slate-900 mb-5 flex items-center gap-2 border-b border-slate-100 pb-2">
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
                 <Mail size={16} className="text-slate-400" /> Official Contact
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -292,7 +301,7 @@ const CollegeOnboarding = () => {
           </div>
 
           {/* --- Action Footer --- */}
-          <div className="bg-slate-50 border-t border-slate-200/80 px-6 sm:px-10 py-5 flex items-center justify-end">
+          <div className="bg-slate-50 dark:bg-navy-900/80 border-t border-slate-200/80 dark:border-slate-800 px-6 sm:px-10 py-5 flex items-center justify-end">
             <button
               type="submit"
               disabled={loading}

@@ -18,8 +18,8 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay },
 });
 
-const inputClass = "w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
-const labelClass = "block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2";
+const inputClass = "w-full px-4 py-2.5 bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-navy-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
+const labelClass = "block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2";
 
 const LEVEL_OPTIONS = ["Beginner", "Intermediate", "Proficient"];
 
@@ -334,18 +334,18 @@ const CourseManager = () => {
     <div key={formKey} className="space-y-8 pb-10">
       
       {/* ─── CREATE COURSE BUILDER ─── */}
-      <motion.div {...fadeUp(0)} className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
-        <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center gap-3">
+      <motion.div {...fadeUp(0)} className="bg-white dark:bg-navy-850 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-navy-900/70 flex items-center gap-3">
           <div className="p-2 bg-blue-600 text-white rounded-lg"><BookOpen size={18}/></div>
-          <h2 className="text-xl font-bold text-slate-900">Course Builder</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Course Builder</h2>
         </div>
 
         <div className="p-6 sm:p-8 space-y-10">
           
           {/* SECTION 1: Basic Info */}
           <section>
-            <h3 className="text-base font-bold text-slate-900 mb-5 flex items-center gap-2 border-b border-slate-100 pb-2">
-              <BookOpen size={16} className="text-slate-400"/> Basic Details
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+              <BookOpen size={16} className="text-slate-400 dark:text-slate-500"/> Basic Details
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="md:col-span-2">
@@ -371,13 +371,13 @@ const CourseManager = () => {
 
           {/* SECTION 2: AI Metadata */}
           <section>
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2 mb-5">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Target size={16} className="text-slate-400"/> AI Targeting & Metadata
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2 mb-5">
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <Target size={16} className="text-slate-400 dark:text-slate-500"/> AI Targeting & Metadata
               </h3>
               <button 
                 type="button" onClick={handleSuggestMetadata} disabled={suggesting || suggestionsLoaded}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-lg hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 dark:bg-blue-600 text-white text-xs font-bold rounded-lg hover:bg-slate-800 dark:hover:bg-blue-700 transition-colors shadow-sm disabled:opacity-50"
               >
                 <Sparkles size={14} className={suggesting ? "animate-pulse text-yellow-300" : "text-yellow-400"}/> 
                 {suggesting ? "Generating..." : suggestionsLoaded ? "Metadata Generated" : "Auto-Suggest Tags"}
@@ -390,10 +390,10 @@ const CourseManager = () => {
                 <label className={labelClass}>Primary Domain *</label>
                 <div className="flex gap-3">
                   <input className={inputClass} placeholder="e.g. Technology and Innovation" value={form.domain} onChange={(e) => setForm({ ...form, domain: e.target.value })} />
-                  <button type="button" onClick={() => autofillField("domain")} disabled={!suggested.domain} className="px-5 bg-slate-100 text-slate-700 font-bold text-sm rounded-xl hover:bg-slate-200 disabled:opacity-50 transition-colors whitespace-nowrap">Auto-fill</button>
+                  <button type="button" onClick={() => autofillField("domain")} disabled={!suggested.domain} className="px-5 bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 font-bold text-sm rounded-xl hover:bg-slate-200 dark:hover:bg-navy-750 disabled:opacity-50 transition-colors whitespace-nowrap">Auto-fill</button>
                 </div>
                 {suggested.domain && (
-                  <div className="mt-2"><span onClick={() => setForm({ ...form, domain: suggested.domain })} className="inline-flex px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-md cursor-pointer hover:bg-blue-100 border border-blue-100 transition-colors">Suggested: {suggested.domain}</span></div>
+                  <div className="mt-2"><span onClick={() => setForm({ ...form, domain: suggested.domain })} className="inline-flex px-3 py-1 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 text-xs font-bold rounded-md cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-500/25 border border-blue-100 dark:border-blue-500/30 transition-colors">Suggested: {suggested.domain}</span></div>
                 )}
               </div>
 
@@ -403,8 +403,8 @@ const CourseManager = () => {
                 { id: "skillsCovered", label: "Core Skills", icon: Target, stateKey: "skill" },
                 { id: "challengesAddressed", label: "Challenges Addressed", icon: FileText, stateKey: "challenge" }
               ].map((field) => (
-                <div key={field.id} className="bg-slate-50/50 p-5 rounded-xl border border-slate-100">
-                  <label className="flex items-center gap-2 text-sm font-bold text-slate-800 mb-3"><field.icon size={14} className="text-slate-400"/> {field.label} *</label>
+                <div key={field.id} className="bg-slate-50/50 dark:bg-navy-900/50 p-5 rounded-xl border border-slate-100 dark:border-slate-800">
+                  <label className="flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-200 mb-3"><field.icon size={14} className="text-slate-400 dark:text-slate-500"/> {field.label} *</label>
                   
                   <div className="flex gap-3 mb-3">
                     <input 
@@ -414,12 +414,12 @@ const CourseManager = () => {
                       onChange={(e) => setInputFields((f) => ({ ...f, [field.stateKey]: e.target.value }))}
                       onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addAllFromInput(field.id); } }}
                     />
-                    <button type="button" onClick={() => autofillField(field.id)} disabled={!suggested[field.id]?.length} className="px-5 bg-slate-100 text-slate-700 font-bold text-sm rounded-xl hover:bg-slate-200 disabled:opacity-50 transition-colors whitespace-nowrap">Add All AI</button>
+                    <button type="button" onClick={() => autofillField(field.id)} disabled={!suggested[field.id]?.length} className="px-5 bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 font-bold text-sm rounded-xl hover:bg-slate-200 dark:hover:bg-navy-750 disabled:opacity-50 transition-colors whitespace-nowrap">Add All AI</button>
                   </div>
 
                   {/* Active Inputs (Pending Enter) */}
                   {inputFields[field.stateKey] && inputFields[field.stateKey].split(",").filter(Boolean).map((val, idx) => (
-                    <span key={`input-${idx}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-blue-200 text-blue-700 text-xs font-bold rounded-lg mr-2 mb-2 shadow-sm">
+                    <span key={`input-${idx}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-navy-800 border border-blue-200 dark:border-blue-500/40 text-blue-700 dark:text-blue-300 text-xs font-bold rounded-lg mr-2 mb-2 shadow-sm">
                       {val.trim()}
                       <button type="button" onClick={() => removeSuggestionFromInput(field.id, val.trim())} className="text-blue-400 hover:text-red-500 transition-colors"><X size={14}/></button>
                     </span>
@@ -435,13 +435,13 @@ const CourseManager = () => {
 
                   {/* AI Suggestions (Ghost) */}
                   {suggested[field.id]?.length > 0 && (
-                    <div className="mt-3 pt-3 border-t border-slate-200/60">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase mb-2">AI Suggestions</p>
+                    <div className="mt-3 pt-3 border-t border-slate-200/60 dark:border-slate-800">
+                      <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">AI Suggestions</p>
                       <div className="flex flex-wrap gap-2">
                         {[...new Set(suggested[field.id])].filter(v => !(form[field.id]||[]).includes(v) && !(inputFields[field.stateKey]||"").split(",").map(x=>x.trim()).includes(v)).map((val, idx) => (
-                          <span key={`sugg-${idx}`} onClick={() => addSuggestionToInput(field.id, val)} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-dashed border-slate-300 text-slate-600 text-xs font-semibold rounded-lg cursor-pointer hover:border-blue-400 hover:text-blue-600 transition-colors group">
+                          <span key={`sugg-${idx}`} onClick={() => addSuggestionToInput(field.id, val)} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-navy-800 border border-dashed border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded-lg cursor-pointer hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group">
                             <Plus size={12} className="text-slate-400 group-hover:text-blue-500"/> {val}
-                            <button type="button" onClick={(e) => { e.stopPropagation(); removeSuggested(field.id, val); }} className="ml-1 text-slate-300 hover:text-red-500 transition-colors"><X size={12}/></button>
+                            <button type="button" onClick={(e) => { e.stopPropagation(); removeSuggested(field.id, val); }} className="ml-1 text-slate-300 dark:text-slate-500 hover:text-red-500 transition-colors"><X size={12}/></button>
                           </span>
                         ))}
                       </div>
@@ -452,7 +452,7 @@ const CourseManager = () => {
                   {removedSuggestions[field.id]?.length > 0 && (
                     <div className="mt-2 pt-2 flex flex-wrap gap-2 opacity-60 hover:opacity-100 transition-opacity">
                       {removedSuggestions[field.id].map((val, idx) => (
-                        <span key={`rem-${idx}`} onClick={() => restoreSuggestion(field.id, val)} className="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 text-slate-500 text-[10px] font-medium rounded cursor-pointer hover:bg-slate-200">
+                        <span key={`rem-${idx}`} onClick={() => restoreSuggestion(field.id, val)} className="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 dark:bg-navy-800 text-slate-500 dark:text-slate-400 text-[10px] font-medium rounded cursor-pointer hover:bg-slate-200 dark:hover:bg-navy-750">
                           {val} <ChevronUp size={10}/>
                         </span>
                       ))}
@@ -466,24 +466,24 @@ const CourseManager = () => {
 
           {/* SECTION 3: Curriculum Builder */}
           <section>
-            <h3 className="text-base font-bold text-slate-900 mb-5 flex items-center gap-2 border-b border-slate-100 pb-2">
-              <GraduationCap size={16} className="text-slate-400"/> Syllabus Builder
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+              <GraduationCap size={16} className="text-slate-400 dark:text-slate-500"/> Syllabus Builder
             </h3>
             
             <div className="space-y-6">
               {form.modules.map((mod, modIdx) => (
-                <div key={modIdx} className="bg-slate-50 border border-slate-200 rounded-xl p-5 relative group">
+                <div key={modIdx} className="bg-slate-50 dark:bg-navy-900/60 border border-slate-200 dark:border-slate-800 rounded-xl p-5 relative group">
                   
                   {/* Module Controls */}
-                  <div className="absolute top-4 right-4 flex items-center gap-1 bg-white border border-slate-200 rounded-lg shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button disabled={modIdx===0} onClick={() => moveModule(modIdx, modIdx - 1)} className="p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-30"><ChevronUp size={14}/></button>
-                    <button disabled={modIdx===form.modules.length-1} onClick={() => moveModule(modIdx, modIdx + 1)} className="p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-30"><ChevronDown size={14}/></button>
+                  <div className="absolute top-4 right-4 flex items-center gap-1 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button disabled={modIdx===0} onClick={() => moveModule(modIdx, modIdx - 1)} className="p-1.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30"><ChevronUp size={14}/></button>
+                    <button disabled={modIdx===form.modules.length-1} onClick={() => moveModule(modIdx, modIdx + 1)} className="p-1.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30"><ChevronDown size={14}/></button>
                     {form.modules.length > 1 && (
-                      <button onClick={() => removeModule(modIdx)} className="p-1.5 text-slate-400 hover:text-red-500 border-l border-slate-100"><Trash2 size={14}/></button>
+                      <button onClick={() => removeModule(modIdx)} className="p-1.5 text-slate-400 hover:text-red-500 border-l border-slate-100 dark:border-slate-700"><Trash2 size={14}/></button>
                     )}
                   </div>
 
-                  <h4 className="text-sm font-bold text-blue-900 mb-4">Week {modIdx + 1} Module</h4>
+                  <h4 className="text-sm font-bold text-blue-900 dark:text-blue-400 mb-4">Week {modIdx + 1} Module</h4>
                   
                   <div className="grid grid-cols-1 gap-4 mb-5">
                     <input className={inputClass} placeholder="Module Title (e.g. Introduction to CSS)" value={mod.title} onChange={(e) => handleModuleChange(modIdx, "title", e.target.value)} />
@@ -491,40 +491,40 @@ const CourseManager = () => {
                   </div>
 
                   {/* Lessons inside Module */}
-                  <div className="pl-4 border-l-2 border-slate-200/60 space-y-3">
-                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Lessons</h5>
+                  <div className="pl-4 border-l-2 border-slate-200/60 dark:border-slate-700/80 space-y-3">
+                    <h5 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Lessons</h5>
                     {mod.lessons?.length > 0 ? (
                       mod.lessons.map((lesson, lessonIdx) => (
-                        <div key={lessonIdx} className="bg-white border border-slate-200 rounded-xl p-4 relative group/lesson shadow-sm">
+                        <div key={lessonIdx} className="bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 relative group/lesson shadow-sm">
                           
                           {/* Lesson Controls */}
                           <div className="absolute top-3 right-3 flex items-center gap-1">
-                            <button disabled={lessonIdx===0} onClick={() => moveLesson(modIdx, lessonIdx, lessonIdx - 1)} className="p-1 text-slate-300 hover:text-blue-600 disabled:opacity-30"><ChevronUp size={14}/></button>
-                            <button disabled={lessonIdx===mod.lessons.length-1} onClick={() => moveLesson(modIdx, lessonIdx, lessonIdx + 1)} className="p-1 text-slate-300 hover:text-blue-600 disabled:opacity-30"><ChevronDown size={14}/></button>
-                            <button onClick={() => removeLesson(modIdx, lessonIdx)} className="p-1 text-slate-300 hover:text-red-500 ml-1"><Trash2 size={14}/></button>
+                            <button disabled={lessonIdx===0} onClick={() => moveLesson(modIdx, lessonIdx, lessonIdx - 1)} className="p-1 text-slate-300 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30"><ChevronUp size={14}/></button>
+                            <button disabled={lessonIdx===mod.lessons.length-1} onClick={() => moveLesson(modIdx, lessonIdx, lessonIdx + 1)} className="p-1 text-slate-300 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30"><ChevronDown size={14}/></button>
+                            <button onClick={() => removeLesson(modIdx, lessonIdx)} className="p-1 text-slate-300 dark:text-slate-500 hover:text-red-500 ml-1"><Trash2 size={14}/></button>
                           </div>
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-20">
                             <div>
-                              <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Title *</label>
-                              <input className="w-full text-sm border-b border-slate-200 py-1.5 focus:border-blue-500 outline-none transition-colors" placeholder="Lesson name" value={lesson.title} onChange={(e) => handleLessonChange(modIdx, lessonIdx, "title", e.target.value)} />
+                              <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase mb-1">Title *</label>
+                              <input className="w-full text-sm bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border-b border-slate-200 dark:border-slate-700 py-1.5 focus:border-blue-500 outline-none transition-colors" placeholder="Lesson name" value={lesson.title} onChange={(e) => handleLessonChange(modIdx, lessonIdx, "title", e.target.value)} />
                             </div>
                             <div>
-                              <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Video URL *</label>
-                              <input className="w-full text-sm border-b border-slate-200 py-1.5 focus:border-blue-500 outline-none transition-colors font-mono" placeholder="https://youtube.com/..." value={lesson.videoUrl} onChange={(e) => handleLessonChange(modIdx, lessonIdx, "videoUrl", e.target.value)} />
+                              <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase mb-1">Video URL *</label>
+                              <input className="w-full text-sm bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border-b border-slate-200 dark:border-slate-700 py-1.5 focus:border-blue-500 outline-none transition-colors font-mono" placeholder="https://youtube.com/..." value={lesson.videoUrl} onChange={(e) => handleLessonChange(modIdx, lessonIdx, "videoUrl", e.target.value)} />
                             </div>
                           </div>
 
                           {/* PDF Resources */}
-                          <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
-                            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 text-slate-600 text-xs font-bold rounded-lg cursor-pointer hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-colors">
+                          <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3">
+                            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-lg cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-500/15 hover:text-blue-700 dark:hover:text-blue-300 hover:border-blue-200 dark:hover:border-blue-500/30 transition-colors">
                               <UploadCloud size={14}/> Upload Resource PDF
                               <input type="file" accept="application/pdf" className="hidden" onChange={(e) => handlePdfSelect(modIdx, lessonIdx, e.target.files[0])} />
                             </label>
                             
                             {/* Pending PDF */}
                             {pendingPdfs[`${modIdx}-${lessonIdx}`] && (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-semibold rounded-lg">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-yellow-50 dark:bg-yellow-500/15 border border-yellow-200 dark:border-yellow-500/30 text-yellow-700 dark:text-yellow-300 text-xs font-semibold rounded-lg">
                                 <FileText size={12}/> {pendingPdfs[`${modIdx}-${lessonIdx}`].name} (Pending)
                                 <button onClick={() => handleRemovePendingPdf(modIdx, lessonIdx)} className="text-red-500 hover:text-red-700 ml-1"><X size={12}/></button>
                               </span>
@@ -532,7 +532,7 @@ const CourseManager = () => {
 
                             {/* Existing PDFs */}
                             {lesson.resources?.map((res, resIdx) => (
-                              <span key={resIdx} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg shadow-sm">
+                              <span key={resIdx} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg shadow-sm">
                                 <FileText size={12} className="text-blue-500"/> {res.name || "Resource"}
                               </span>
                             ))}
@@ -540,9 +540,9 @@ const CourseManager = () => {
                         </div>
                       ))
                     ) : (
-                      <p className="text-sm text-slate-400 italic py-2">No lessons added to this module yet.</p>
+                      <p className="text-sm text-slate-400 dark:text-slate-500 italic py-2">No lessons added to this module yet.</p>
                     )}
-                    <button onClick={() => addLesson(modIdx)} className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors mt-2">
+                    <button onClick={() => addLesson(modIdx)} className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors mt-2">
                       <Plus size={14}/> Add Lesson
                     </button>
                   </div>
@@ -550,7 +550,7 @@ const CourseManager = () => {
               ))}
             </div>
             
-            <button onClick={addModule} className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-white border-2 border-dashed border-slate-300 text-slate-600 text-sm font-bold rounded-xl hover:border-blue-400 hover:text-blue-600 transition-colors w-full justify-center">
+            <button onClick={addModule} className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-navy-850 border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-sm font-bold rounded-xl hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors w-full justify-center">
               <Plus size={16}/> Add New Module
             </button>
           </section>
@@ -558,7 +558,7 @@ const CourseManager = () => {
         </div>
         
         {/* Form Footer */}
-        <div className="bg-slate-50 border-t border-slate-200/80 p-6 flex justify-end">
+        <div className="bg-slate-50 dark:bg-navy-900/70 border-t border-slate-200/80 dark:border-slate-800 p-6 flex justify-end">
           <button onClick={handleCreate} className="inline-flex items-center gap-2 px-8 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-md hover:bg-blue-700 hover:shadow-lg transition-all hover:-translate-y-0.5">
             <CheckCircle size={18}/> Publish Course
           </button>
@@ -567,45 +567,45 @@ const CourseManager = () => {
 
       {/* ─── PUBLISHED COURSES LIST ─── */}
       <motion.div {...fadeUp(0.1)}>
-        <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-          <BookOpen size={20} className="text-slate-400"/> 
+        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-6 flex items-center gap-2">
+          <BookOpen size={20} className="text-slate-400 dark:text-slate-500"/> 
           Published Courses
-          <span className="ml-2 px-2.5 py-0.5 bg-slate-100 text-slate-500 text-xs font-bold rounded-full border border-slate-200">
+          <span className="ml-2 px-2.5 py-0.5 bg-slate-100 dark:bg-navy-800 text-slate-500 dark:text-slate-300 text-xs font-bold rounded-full border border-slate-200 dark:border-slate-700">
             {courses.length}
           </span>
         </h2>
         
         {courses.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center text-slate-500">
+          <div className="bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center text-slate-500 dark:text-slate-400">
             No courses published yet. Build one above!
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {courses.map((c) => (
-              <div key={c._id} className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+              <div key={c._id} className="bg-white dark:bg-navy-850 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col">
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2.5 py-1 bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-widest rounded-md border border-blue-100">{c.level || "Beginner"}</span>
-                    <span className="px-2.5 py-1 bg-slate-50 text-slate-600 text-[10px] font-bold uppercase tracking-widest rounded-md border border-slate-200 flex items-center gap-1"><Clock size={10}/> {c.durationWeeks} Weeks</span>
+                    <span className="px-2.5 py-1 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold uppercase tracking-widest rounded-md border border-blue-100 dark:border-blue-500/30">{c.level || "Beginner"}</span>
+                    <span className="px-2.5 py-1 bg-slate-50 dark:bg-navy-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold uppercase tracking-widest rounded-md border border-slate-200 dark:border-slate-700 flex items-center gap-1"><Clock size={10}/> {c.durationWeeks} Weeks</span>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
-                    <button onClick={() => setEditCourse(c)} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"><Edit3 size={16}/></button>
-                    <button onClick={() => handleDelete(c._id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"><Trash2 size={16}/></button>
+                    <button onClick={() => setEditCourse(c)} className="p-2 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/15 rounded-lg transition-colors"><Edit3 size={16}/></button>
+                    <button onClick={() => handleDelete(c._id)} className="p-2 text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 rounded-lg transition-colors"><Trash2 size={16}/></button>
                   </div>
                 </div>
                 
-                <h3 className="text-lg font-bold text-slate-900 mb-2 leading-snug">{c.title}</h3>
-                <p className="text-sm text-slate-500 line-clamp-2 mb-6 flex-1">{c.description}</p>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2 leading-snug">{c.title}</h3>
+                <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-6 flex-1">{c.description}</p>
                 
-                <div className="pt-4 border-t border-slate-100">
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Syllabus Overview</p>
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+                  <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Syllabus Overview</p>
                   <div className="space-y-1">
                     {c.weeks?.slice(0,2).map((week, idx) => (
-                      <p key={idx} className="text-sm text-slate-700 truncate">
-                        <span className="font-semibold text-slate-900">W{week.weekNumber}:</span> {week.modules?.[0]?.title || "Module Details"}
+                      <p key={idx} className="text-sm text-slate-700 dark:text-slate-300 truncate">
+                        <span className="font-semibold text-slate-900 dark:text-slate-100">W{week.weekNumber}:</span> {week.modules?.[0]?.title || "Module Details"}
                       </p>
                     ))}
-                    {c.weeks?.length > 2 && <p className="text-xs font-bold text-blue-600 mt-1">+ {c.weeks.length - 2} more weeks</p>}
+                    {c.weeks?.length > 2 && <p className="text-xs font-bold text-blue-600 dark:text-blue-400 mt-1">+ {c.weeks.length - 2} more weeks</p>}
                   </div>
                 </div>
               </div>
@@ -617,8 +617,8 @@ const CourseManager = () => {
       {/* Edit Modal Wrapper */}
       <AnimatePresence>
         {editCourse && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 dark:bg-navy-950/80 backdrop-blur-sm">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white dark:bg-navy-850 border border-transparent dark:border-slate-800 rounded-2xl shadow-2xl">
               <CourseEditModal
                 course={editCourse}
                 onClose={() => setEditCourse(null)}

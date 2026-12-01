@@ -5,6 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
 import { GraduationCap, User, Building2, MapPin, Phone, Mail, Save, FileBadge } from "lucide-react";
 import { motion } from "framer-motion";
+import { useTheme } from "../../context/ThemeContext";
 
 const courseOptions = [
   "Bachelor of Technology (B.Tech)",
@@ -41,6 +42,7 @@ const StudentDetails = () => {
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const { isDark } = useTheme();
 
   useEffect(() => {
     const fetchDetails = async () => {
@@ -107,40 +109,40 @@ const StudentDetails = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center">
-        <div className="w-8 h-8 border-2 border-slate-300 border-t-blue-600 rounded-full animate-spin mb-4" />
-        <p className="text-sm font-medium text-slate-500">Loading your profile...</p>
+      <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 flex flex-col items-center justify-center transition-colors duration-200">
+        <div className="w-8 h-8 border-2 border-slate-300 dark:border-slate-800 border-t-blue-600 rounded-full animate-spin mb-4" />
+        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Loading your profile...</p>
       </div>
     );
   }
 
   // Common input class for reusability
-  const inputClass = "w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
-  const labelClass = "block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2";
+  const inputClass = "w-full px-4 py-2.5 bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-navy-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none";
+  const labelClass = "block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2";
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] font-sans py-12 px-6 sm:px-10">
-      <ToastContainer position="top-center" autoClose={3000} hideProgressBar={true} />
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 font-sans py-12 px-6 sm:px-10 transition-colors duration-200">
+      <ToastContainer position="top-center" autoClose={3000} hideProgressBar={true} theme={isDark ? "dark" : "light"} />
       
       <div className="max-w-3xl mx-auto">
         {/* --- Page Header --- */}
         <motion.div {...fadeUp(0)} className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-2">
             Academic Profile
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Complete your educational details to unlock personalized recommendations and accurately track your learning journey.
           </p>
         </motion.div>
 
         {/* --- Main Form Card --- */}
-        <motion.form {...fadeUp(0.1)} onSubmit={handleSubmit} className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+        <motion.form {...fadeUp(0.1)} onSubmit={handleSubmit} className="bg-white dark:bg-navy-850 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-sm dark:shadow-[0_18px_40px_-20px_rgba(2,6,23,0.75)] overflow-hidden flex flex-col">
           
           <div className="p-6 sm:p-10 space-y-10">
             
             {/* 1. Identity Section (Read-Only) */}
             <section>
-              <h3 className="text-base font-semibold text-slate-900 mb-5 flex items-center gap-2 pb-2 border-b border-slate-100">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <User size={16} className="text-slate-400" /> Identity Information
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -152,7 +154,7 @@ const StudentDetails = () => {
                       type="text"
                       value={student.name || ""}
                       readOnly
-                      className="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-500 cursor-not-allowed select-none"
+                      className="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-500 dark:text-slate-400 cursor-not-allowed select-none"
                     />
                   </div>
                 </div>
@@ -164,7 +166,7 @@ const StudentDetails = () => {
                       type="email"
                       value={student.email || ""}
                       readOnly
-                      className="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-500 cursor-not-allowed select-none"
+                      className="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-500 dark:text-slate-400 cursor-not-allowed select-none"
                     />
                   </div>
                 </div>
@@ -173,7 +175,7 @@ const StudentDetails = () => {
 
             {/* 2. Academic Section */}
             <section>
-              <h3 className="text-base font-semibold text-slate-900 mb-5 flex items-center gap-2 pb-2 border-b border-slate-100">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <GraduationCap size={16} className="text-slate-400" /> Education Details
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -259,7 +261,7 @@ const StudentDetails = () => {
 
             {/* 3. Contact & Location Section */}
             <section>
-              <h3 className="text-base font-semibold text-slate-900 mb-5 flex items-center gap-2 pb-2 border-b border-slate-100">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <MapPin size={16} className="text-slate-400" /> Contact Information
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -295,7 +297,7 @@ const StudentDetails = () => {
           </div>
 
           {/* --- Action Footer --- */}
-          <div className="bg-slate-50 border-t border-slate-200/80 px-6 sm:px-10 py-5 flex items-center justify-end">
+          <div className="bg-slate-50 dark:bg-navy-900/80 border-t border-slate-200/80 dark:border-slate-800 px-6 sm:px-10 py-5 flex items-center justify-end">
             <button
               type="submit"
               disabled={submitting}

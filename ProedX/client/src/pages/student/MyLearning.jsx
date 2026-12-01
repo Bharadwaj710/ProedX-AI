@@ -15,14 +15,14 @@ const fadeUp = (delay = 0) => ({
 });
 
 // Premium subtle shadow class applied to most cards
-const cardBaseClass = "bg-white/90 backdrop-blur-md border border-slate-200/60 rounded-2xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]";
+const cardBaseClass = "bg-white/90 dark:bg-navy-850/95 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/80 rounded-2xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_18px_40px_-20px_rgba(2,6,23,0.75)]";
 
 // ─── Progress bar — Navy gradient ─────────────────────────
 function ProgressBar({ pct, h = "h-[4px]", delay = 0.15 }) {
   return (
-    <div className={`w-full ${h} bg-slate-100 rounded-full overflow-hidden`}>
+    <div className={`w-full ${h} bg-slate-100 dark:bg-navy-900 rounded-full overflow-hidden`}>
       <motion.div
-        className="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-900"
+        className="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-900 dark:to-blue-400"
         initial={{ width: 0 }}
         animate={{ width: `${pct}%` }}
         transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1], delay }}
@@ -34,7 +34,7 @@ function ProgressBar({ pct, h = "h-[4px]", delay = 0.15 }) {
 // ─── Level badge — Tinted ─────────────────────────────────
 function LevelBadge({ level }) {
   return (
-    <span className="inline-flex items-center text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border border-blue-200/60 bg-blue-50/50 text-blue-700">
+    <span className="inline-flex items-center text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border border-blue-200/60 dark:border-blue-500/30 bg-blue-50/50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300">
       {level || "Beginner"}
     </span>
   );
@@ -44,18 +44,18 @@ function LevelBadge({ level }) {
 function StatusChip({ status }) {
   if (status === "completed")
     return (
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50/80 border border-emerald-200/60 rounded-full px-2.5 py-0.5">
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-500/15 border border-emerald-200/60 dark:border-emerald-500/30 rounded-full px-2.5 py-0.5">
         <CheckCircle2 size={12}/> Completed
       </span>
     );
   if (status === "in-progress")
     return (
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 bg-blue-50/80 border border-blue-200/60 rounded-full px-2.5 py-0.5">
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-500/15 border border-blue-200/60 dark:border-blue-500/30 rounded-full px-2.5 py-0.5">
         <Clock size={12}/> In Progress
       </span>
     );
   return (
-    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 bg-slate-50 border border-slate-200/60 rounded-full px-2.5 py-0.5">
+    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-navy-900 border border-slate-200/60 dark:border-slate-700/60 rounded-full px-2.5 py-0.5">
       Not started
     </span>
   );
@@ -64,12 +64,12 @@ function StatusChip({ status }) {
 // ─── Continue Learning card — Hero styling ────────────────
 function ContinueLearningCard({ course, onAction }) {
   if (!course) return (
-    <div className={`${cardBaseClass} p-8 flex flex-col items-center justify-center h-full min-h-[260px] text-center bg-gradient-to-br from-white to-slate-50/50`}>
-      <div className="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center mb-4">
-        <BookOpen size={20} className="text-slate-300"/>
+    <div className={`${cardBaseClass} p-8 flex flex-col items-center justify-center h-full min-h-[260px] text-center bg-gradient-to-br from-white to-slate-50/50 dark:from-navy-850 dark:to-navy-900`}>
+      <div className="w-12 h-12 rounded-2xl bg-white dark:bg-navy-800 shadow-sm border border-slate-100 dark:border-slate-700/60 flex items-center justify-center mb-4">
+        <BookOpen size={20} className="text-slate-300 dark:text-slate-600"/>
       </div>
-      <p className="text-base font-bold text-blue-950 mb-1.5">No active course</p>
-      <p className="text-sm text-slate-500 max-w-[200px]">Enrol in a course to start tracking your progress here.</p>
+      <p className="text-base font-bold text-blue-950 dark:text-slate-100 mb-1.5">No active course</p>
+      <p className="text-sm text-slate-500 dark:text-slate-400 max-w-[200px]">Enrol in a course to start tracking your progress here.</p>
     </div>
   );
 
@@ -77,16 +77,16 @@ function ContinueLearningCard({ course, onAction }) {
   const status = pct === 100 ? "completed" : pct > 0 ? "in-progress" : "not-started";
 
   return (
-    <div className={`${cardBaseClass} p-6 sm:p-8 flex flex-col h-full bg-gradient-to-br from-white to-blue-50/20 relative overflow-hidden group`}>
+    <div className={`${cardBaseClass} p-6 sm:p-8 flex flex-col h-full bg-gradient-to-br from-white to-blue-50/20 dark:from-navy-850 dark:to-navy-900 relative overflow-hidden group`}>
       {/* Decorative background flair */}
       <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-400/5 rounded-full blur-3xl group-hover:bg-blue-400/10 transition-colors duration-500" />
 
       {/* Section label */}
       <div className="flex items-center gap-2 mb-6 relative">
-        <div className="w-8 h-8 rounded-xl bg-blue-950 flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-900/20">
+        <div className="w-8 h-8 rounded-xl bg-blue-950 dark:bg-blue-600 flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-900/20">
           <Play size={14} className="text-white ml-0.5"/>
         </div>
-        <span className="text-[12px] font-bold text-slate-500 uppercase tracking-widest">Jump Back In</span>
+        <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Jump Back In</span>
       </div>
 
       {/* Badges */}
@@ -98,21 +98,21 @@ function ContinueLearningCard({ course, onAction }) {
       {/* Course info */}
       <div className="relative">
         <h3
-          className="text-2xl font-bold text-blue-950 leading-tight mb-2 cursor-pointer hover:text-blue-700 transition-colors"
+          className="text-2xl font-bold text-blue-950 dark:text-slate-100 leading-tight mb-2 cursor-pointer hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
           onClick={() => onAction(course, "path")}
         >
           {course.title}
         </h3>
-        <p className="text-sm text-slate-500 leading-relaxed line-clamp-2 mb-8 max-w-lg">
+        <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 mb-8 max-w-lg">
           {course.description}
         </p>
       </div>
 
       {/* Progress & Action */}
-      <div className="mt-auto relative bg-white/60 p-5 rounded-2xl border border-slate-100/50">
+      <div className="mt-auto relative bg-white/60 dark:bg-navy-900/80 p-5 rounded-2xl border border-slate-100/50 dark:border-slate-800">
         <div className="flex items-center justify-between mb-2.5">
-          <span className="text-[13px] font-semibold text-slate-500">Course Progress</span>
-          <span className="text-[14px] font-bold text-blue-950">{pct}%</span>
+          <span className="text-[13px] font-semibold text-slate-500 dark:text-slate-400">Course Progress</span>
+          <span className="text-[14px] font-bold text-blue-950 dark:text-slate-100">{pct}%</span>
         </div>
         <ProgressBar pct={pct} h="h-[6px]" delay={0.3}/>
 
@@ -120,7 +120,7 @@ function ContinueLearningCard({ course, onAction }) {
           whileHover={{ y: -1, boxShadow: "0 4px 12px -2px rgba(30,58,138,0.2)" }} 
           whileTap={{ scale: 0.98 }}
           onClick={() => onAction(course, "player")}
-          className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-blue-950 text-white text-sm font-semibold transition-all duration-200 hover:bg-blue-900 shadow-md"
+          className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-blue-950 dark:bg-blue-600 text-white text-sm font-semibold transition-all duration-200 hover:bg-blue-900 dark:hover:bg-blue-500 shadow-md"
         >
           {pct === 100
             ? <><RotateCcw size={15}/> Review Material</>
@@ -149,30 +149,30 @@ function AtAGlanceCard({ enrolledCourses, completed, inProgress }) {
     <div className={`${cardBaseClass} p-6 sm:p-8 flex flex-col h-full`}>
       {/* Section label */}
       <div className="flex items-center gap-2 mb-6">
-        <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
-          <Award size={15} className="text-slate-600"/>
+        <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-navy-800 flex items-center justify-center flex-shrink-0">
+          <Award size={15} className="text-slate-600 dark:text-slate-300"/>
         </div>
-        <span className="text-[12px] font-bold text-slate-500 uppercase tracking-widest">At a Glance</span>
+        <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">At a Glance</span>
       </div>
 
       {/* Stats */}
       <div className="space-y-5 mb-8">
         {rows.map((r, i) => (
-          <div key={i} className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50/50 transition-colors -mx-3">
+          <div key={i} className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50/50 dark:hover:bg-navy-800/60 transition-colors -mx-3">
             <div>
-              <p className="text-[14px] font-bold text-blue-950">{r.label}</p>
+              <p className="text-[14px] font-bold text-blue-950 dark:text-slate-100">{r.label}</p>
               <p className="text-[12px] font-medium text-slate-400">{r.hint}</p>
             </div>
-            <span className="text-2xl font-bold text-blue-950 leading-none">{r.value}</span>
+            <span className="text-2xl font-bold text-blue-950 dark:text-slate-100 leading-none">{r.value}</span>
           </div>
         ))}
       </div>
 
       {/* Overall progress */}
-      <div className="mt-auto pt-6 border-t border-slate-100/80">
+      <div className="mt-auto pt-6 border-t border-slate-100/80 dark:border-slate-800">
         <div className="flex items-center justify-between mb-3">
-          <span className="text-[13px] font-bold text-slate-500">Overall Completion</span>
-          <span className="text-[14px] font-bold text-blue-600">{avgProgress}%</span>
+          <span className="text-[13px] font-bold text-slate-500 dark:text-slate-400">Overall Completion</span>
+          <span className="text-[14px] font-bold text-blue-600 dark:text-blue-400">{avgProgress}%</span>
         </div>
         <ProgressBar pct={avgProgress} h="h-[6px]" delay={0.45}/>
         <p className="text-[12px] font-medium text-slate-400 mt-4 leading-relaxed">
@@ -201,7 +201,7 @@ function CourseCard({ course, idx, onAction, onInterview, onAnalysis }) {
     >
       {/* Top: icon + badges */}
       <div className="flex items-start justify-between gap-3 mb-5">
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${status === 'completed' ? 'bg-emerald-50 text-emerald-600' : 'bg-blue-50 text-blue-600 group-hover:bg-blue-100'}`}>
+        <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${status === 'completed' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-500/25'}`}>
           {status === "completed"
             ? <CheckCircle2 size={18} />
             : <BookOpen size={18} />}
@@ -214,12 +214,12 @@ function CourseCard({ course, idx, onAction, onInterview, onAnalysis }) {
 
       {/* Title & description */}
       <h3
-        className="text-[17px] font-bold text-blue-950 leading-snug mb-2 cursor-pointer hover:text-blue-600 transition-colors"
+        className="text-[17px] font-bold text-blue-950 dark:text-slate-100 leading-snug mb-2 cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
         onClick={() => onAction(course, "path")}
       >
         {course.title}
       </h3>
-      <p className="text-[13px] text-slate-500 leading-relaxed line-clamp-2 mb-6">
+      <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 mb-6">
         {course.description}
       </p>
 
@@ -227,7 +227,7 @@ function CourseCard({ course, idx, onAction, onInterview, onAnalysis }) {
       <div className="mb-6 mt-auto">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[12px] font-semibold text-slate-400">Course Progress</span>
-          <span className="text-[13px] font-bold text-blue-950">{pct}%</span>
+          <span className="text-[13px] font-bold text-blue-950 dark:text-slate-100">{pct}%</span>
         </div>
         <ProgressBar pct={pct}/>
       </div>
@@ -239,8 +239,8 @@ function CourseCard({ course, idx, onAction, onInterview, onAnalysis }) {
           onClick={() => onAction(course, "player")}
           className={`w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl text-[13px] font-bold transition-all duration-200 ${
             pct === 100
-              ? "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              : "bg-blue-950 text-white hover:bg-blue-900 shadow-sm"
+              ? "bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-navy-750"
+              : "bg-blue-950 dark:bg-blue-600 text-white hover:bg-blue-900 dark:hover:bg-blue-500 shadow-sm"
           }`}
         >
           {pct === 100
@@ -254,7 +254,7 @@ function CourseCard({ course, idx, onAction, onInterview, onAnalysis }) {
           <motion.button
             whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }}
             onClick={() => interviewDone ? onAnalysis(course) : onInterview(course)}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl text-[13px] font-bold border border-blue-200 text-blue-700 bg-blue-50/50 hover:bg-blue-50 transition-all duration-200"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl text-[13px] font-bold border border-blue-200 dark:border-blue-500/30 text-blue-700 dark:text-blue-300 bg-blue-50/50 dark:bg-blue-500/15 hover:bg-blue-50 dark:hover:bg-blue-500/25 transition-all duration-200"
           >
             <Brain size={14}/>
             {interviewDone ? "View AI Analysis" : "Start AI Interview"}
@@ -272,21 +272,21 @@ function EmptyState({ tab, onBrowse }) {
       initial={{ opacity: 0 }} animate={{ opacity: 1 }}
       className="col-span-full flex flex-col items-center py-20 text-center"
     >
-      <div className="w-16 h-16 rounded-3xl bg-white shadow-sm border border-slate-100 flex items-center justify-center mb-5">
+      <div className="w-16 h-16 rounded-3xl bg-white dark:bg-navy-850 shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-center mb-5">
         {tab === "completed"
-          ? <Award size={24} className="text-slate-300"/>
-          : <BookOpen size={24} className="text-slate-300"/>}
+          ? <Award size={24} className="text-slate-300 dark:text-slate-600"/>
+          : <BookOpen size={24} className="text-slate-300 dark:text-slate-600"/>}
       </div>
-      <p className="text-lg font-bold text-blue-950 mb-2">
+      <p className="text-lg font-bold text-blue-950 dark:text-slate-100 mb-2">
         {tab === "completed" ? "No completed courses yet" : "No courses in progress"}
       </p>
-      <p className="text-sm text-slate-500 mb-8 max-w-sm leading-relaxed">
+      <p className="text-sm text-slate-500 dark:text-slate-400 mb-8 max-w-sm leading-relaxed">
         {tab === "completed"
           ? "When you finish a course, it will appear here for you to review at any time."
           : "Enrol in a new course to start building your professional skills."}
       </p>
       <button onClick={onBrowse}
-        className="inline-flex items-center gap-2 px-6 py-3 bg-blue-950 text-white text-sm font-semibold rounded-xl hover:bg-blue-900 shadow-md transition-all hover:-translate-y-0.5">
+        className="inline-flex items-center gap-2 px-6 py-3 bg-blue-950 dark:bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-900 dark:hover:bg-blue-500 shadow-md transition-all hover:-translate-y-0.5">
         Browse Library <ChevronRight size={15}/>
       </button>
     </motion.div>
@@ -384,31 +384,31 @@ const MyLearning = () => {
 
   // ── Loading ───────────────────────────────────────────
   if (loading) return (
-    <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center">
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 flex items-center justify-center transition-colors duration-200">
       <div className="flex flex-col items-center gap-4">
-        <div className="w-10 h-10 border-2 border-blue-200 border-t-blue-800 rounded-full animate-spin"/>
-        <p className="text-sm font-semibold text-slate-500">Loading your library...</p>
+        <div className="w-10 h-10 border-2 border-blue-200 dark:border-slate-800 border-t-blue-800 dark:border-t-blue-500 rounded-full animate-spin"/>
+        <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">Loading your library...</p>
       </div>
     </div>
   );
 
   // ── No courses ────────────────────────────────────────
   if (enrolledCourses.length === 0) return (
-    <div className="relative min-h-screen bg-[#F8F9FA] flex items-center justify-center px-6 overflow-hidden">
+    <div className="relative min-h-screen bg-[#F8F9FA] dark:bg-navy-950 flex items-center justify-center px-6 overflow-hidden transition-colors duration-200">
        {/* Ambient Glows */}
       <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-400/10 blur-[120px] -z-10 pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-400/10 blur-[120px] -z-10 pointer-events-none" />
 
-      <motion.div {...fadeUp(0)} className="flex flex-col items-center text-center max-w-md bg-white/80 backdrop-blur-md p-10 rounded-3xl shadow-xl border border-slate-100">
-        <div className="w-16 h-16 rounded-3xl bg-blue-50 border border-blue-100 flex items-center justify-center mb-6">
-          <Sparkles size={24} className="text-blue-600"/>
+      <motion.div {...fadeUp(0)} className="flex flex-col items-center text-center max-w-md bg-white/80 dark:bg-navy-850/95 backdrop-blur-md p-10 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700/60">
+        <div className="w-16 h-16 rounded-3xl bg-blue-50 dark:bg-blue-500/15 border border-blue-100 dark:border-blue-500/25 flex items-center justify-center mb-6">
+          <Sparkles size={24} className="text-blue-600 dark:text-blue-400"/>
         </div>
-        <h2 className="text-2xl font-bold text-blue-950 mb-3">Your learning journey awaits</h2>
-        <p className="text-sm text-slate-500 mb-8 leading-relaxed">
+        <h2 className="text-2xl font-bold text-blue-950 dark:text-slate-100 mb-3">Your learning journey awaits</h2>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">
           Enrol in courses to start building your professional skills. Your active courses and progress will appear right here.
         </p>
         <button onClick={() => navigate("/student/courses")}
-          className="inline-flex items-center gap-2 px-8 py-3.5 bg-blue-950 text-white text-sm font-bold rounded-xl hover:bg-blue-900 shadow-lg shadow-blue-900/20 transition-all hover:-translate-y-0.5">
+          className="inline-flex items-center gap-2 px-8 py-3.5 bg-blue-950 dark:bg-blue-600 text-white text-sm font-bold rounded-xl hover:bg-blue-900 dark:hover:bg-blue-500 shadow-lg shadow-blue-900/20 transition-all hover:-translate-y-0.5">
           Browse Course Library <ArrowRight size={16}/>
         </button>
       </motion.div>
@@ -416,10 +416,10 @@ const MyLearning = () => {
   );
 
   return (
-    <div className="relative min-h-screen bg-[#F8F9FA] font-sans text-slate-800 pb-20 overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#F8F9FA] dark:bg-navy-950 font-sans text-slate-800 dark:text-slate-100 pb-20 overflow-x-hidden transition-colors duration-200">
       
       {/* Ambient Background Glows */}
-      <div className="absolute top-0 inset-x-0 h-[500px] bg-gradient-to-b from-blue-50/80 to-transparent -z-10 pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-[500px] bg-gradient-to-b from-blue-50/80 dark:from-blue-950/30 to-transparent -z-10 pointer-events-none" />
       <div className="absolute top-[-5%] left-[10%] w-[40%] h-[40%] rounded-full bg-blue-400/10 blur-[120px] -z-10 pointer-events-none" />
       <div className="absolute top-[20%] right-[-5%] w-[30%] h-[30%] rounded-full bg-indigo-400/10 blur-[120px] -z-10 pointer-events-none" />
 
@@ -428,10 +428,10 @@ const MyLearning = () => {
         {/* ── HEADER ──────────────────────────────────── */}
         <motion.div {...fadeUp(0)} className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
-            <p className="text-sm font-bold text-slate-500 mb-2 uppercase tracking-widest">{greeting}{firstName ? `, ${firstName}` : ""}</p>
-            <h1 className="text-4xl font-bold text-blue-950 tracking-tight leading-tight">My Learning</h1>
-            <p className="text-sm font-medium text-slate-500 mt-2">
-              <span className="text-blue-950">{enrolledCourses.length}</span> enrolled &nbsp;·&nbsp; <span className="text-emerald-600">{completed.length}</span> completed &nbsp;·&nbsp; <span className="text-blue-600">{inProgress.length}</span> in progress
+            <p className="text-sm font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-widest">{greeting}{firstName ? `, ${firstName}` : ""}</p>
+            <h1 className="text-4xl font-bold text-blue-950 dark:text-slate-100 tracking-tight leading-tight">My Learning</h1>
+            <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-2">
+              <span className="text-blue-950 dark:text-slate-100">{enrolledCourses.length}</span> enrolled &nbsp;·&nbsp; <span className="text-emerald-600 dark:text-emerald-400">{completed.length}</span> completed &nbsp;·&nbsp; <span className="text-blue-600 dark:text-blue-400">{inProgress.length}</span> in progress
             </p>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
@@ -440,14 +440,14 @@ const MyLearning = () => {
                 whileHover={{ y: -1, boxShadow: "0 4px 12px -2px rgba(30,58,138,0.2)" }} 
                 whileTap={{ scale: 0.97 }}
                 onClick={() => handleAction(activeCourse, "player")}
-                className="inline-flex items-center gap-2 px-5 py-3 bg-blue-950 text-white text-sm font-bold rounded-xl hover:bg-blue-900 transition-all shadow-md"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-blue-950 dark:bg-blue-600 text-white text-sm font-bold rounded-xl hover:bg-blue-900 dark:hover:bg-blue-500 transition-all shadow-md"
               >
                 <Play size={14}/> Continue Last
               </motion.button>
             )}
             <button
               onClick={() => navigate("/student/courses")}
-              className="inline-flex items-center gap-2 px-5 py-3 border-2 border-slate-200/80 text-blue-950 text-sm font-bold rounded-xl hover:bg-white hover:border-slate-300 transition-colors bg-white/50 backdrop-blur-sm"
+              className="inline-flex items-center gap-2 px-5 py-3 border-2 border-slate-200/80 dark:border-slate-700/70 text-blue-950 dark:text-slate-200 text-sm font-bold rounded-xl hover:bg-white dark:hover:bg-navy-800 hover:border-slate-300 dark:hover:border-slate-600 transition-colors bg-white/50 dark:bg-navy-850/80 backdrop-blur-sm"
             >
               Browse Library <ChevronRight size={14}/>
             </button>
@@ -472,8 +472,8 @@ const MyLearning = () => {
         <motion.div {...fadeUp(0.16)}>
           {/* Section header + tabs */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-8">
-            <h2 className="text-xl font-bold text-blue-950">Library Details</h2>
-            <div className="flex items-center p-1.5 bg-slate-200/50 backdrop-blur-sm rounded-xl w-fit border border-slate-200/50">
+            <h2 className="text-xl font-bold text-blue-950 dark:text-slate-100">Library Details</h2>
+            <div className="flex items-center p-1.5 bg-slate-200/50 dark:bg-navy-900 backdrop-blur-sm rounded-xl w-fit border border-slate-200/50 dark:border-slate-800">
               {[
                 { key: "in-progress", label: "In Progress", count: inProgress.length },
                 { key: "completed",   label: "Completed",   count: completed.length  },
@@ -483,14 +483,14 @@ const MyLearning = () => {
                   onClick={() => setTab(t.key)}
                   className={`relative px-5 py-2.5 rounded-lg text-sm font-bold transition-all duration-200 flex items-center gap-2 ${
                     tab === t.key
-                      ? "bg-white text-blue-950 shadow-sm"
-                      : "text-slate-500 hover:text-slate-700 hover:bg-slate-200/30"
+                      ? "bg-white dark:bg-navy-800 text-blue-950 dark:text-slate-100 shadow-sm"
+                      : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/30 dark:hover:bg-navy-800/50"
                   }`}
                 >
                   {t.label}
                   {t.count > 0 && (
                     <span className={`inline-flex items-center justify-center px-1.5 min-w-[20px] h-[20px] rounded-full text-[11px] font-bold ${
-                      tab === t.key ? "bg-blue-950 text-white" : "bg-slate-300 text-slate-600"
+                      tab === t.key ? "bg-blue-950 dark:bg-blue-600 text-white" : "bg-slate-300 dark:bg-navy-750 text-slate-600 dark:text-slate-300"
                     }`}>
                       {t.count}
                     </span>

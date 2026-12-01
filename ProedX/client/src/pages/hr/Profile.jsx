@@ -33,52 +33,52 @@ const HRProfile = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto mt-12 bg-white p-8 rounded-lg shadow">
-      <h2 className="text-2xl font-bold mb-6 text-blue-700">
+    <div className="max-w-xl mx-auto mt-12 bg-white dark:bg-navy-850 border border-transparent dark:border-slate-800/80 p-8 rounded-2xl shadow dark:shadow-[0_18px_40px_-20px_rgba(2,6,23,0.75)] transition-colors duration-200">
+      <h2 className="text-2xl font-bold mb-6 text-blue-700 dark:text-blue-400">
         Edit Company Profile
       </h2>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label className="block text-gray-700 font-medium mb-1">
+          <label className="block text-gray-700 dark:text-slate-300 font-medium mb-1">
             Company Name
           </label>
           <input
             type="text"
-            className="w-full border border-gray-300 rounded px-3 py-2"
+            className="w-full bg-white dark:bg-navy-800 border border-gray-300 dark:border-slate-700/70 text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             required
           />
         </div>
         <div>
-          <label className="block text-gray-700 font-medium mb-1">
+          <label className="block text-gray-700 dark:text-slate-300 font-medium mb-1">
             Designation
           </label>
           <input
             type="text"
-            className="w-full border border-gray-300 rounded px-3 py-2"
+            className="w-full bg-white dark:bg-navy-800 border border-gray-300 dark:border-slate-700/70 text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             value={designation}
             onChange={(e) => setDesignation(e.target.value)}
           />
         </div>
         <div>
-          <label className="block text-gray-700 font-medium mb-1">
+          <label className="block text-gray-700 dark:text-slate-300 font-medium mb-1">
             Phone Number
           </label>
           <input
             type="tel"
-            className="w-full border border-gray-300 rounded px-3 py-2"
+            className="w-full bg-white dark:bg-navy-800 border border-gray-300 dark:border-slate-700/70 text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             value={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
             required
           />
         </div>
         <div>
-          <label className="block text-gray-700 font-medium mb-1">
+          <label className="block text-gray-700 dark:text-slate-300 font-medium mb-1">
             Address
           </label>
           <textarea
-            className="w-full border border-gray-300 rounded px-3 py-2"
+            className="w-full bg-white dark:bg-navy-800 border border-gray-300 dark:border-slate-700/70 text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             required
@@ -86,12 +86,12 @@ const HRProfile = () => {
         </div>
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition"
+          className="w-full bg-blue-600 text-white py-2.5 rounded-xl font-semibold hover:bg-blue-700 transition"
         >
           Save Changes
         </button>
         {success && (
-          <div className="text-green-600 font-medium mt-2">
+          <div className="text-green-600 dark:text-emerald-400 font-medium mt-2">
             Profile updated!
           </div>
         )}

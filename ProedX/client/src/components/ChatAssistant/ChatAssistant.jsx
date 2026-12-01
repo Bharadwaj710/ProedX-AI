@@ -86,13 +86,13 @@ const ChatAssistant = ({ courseId }) => {
       {/* Chat Window */}
       {isOpen && (
         <div
-          className="fixed bottom-24 right-6 z-50 w-full max-w-xs sm:max-w-sm md:max-w-md bg-white rounded-xl shadow-2xl flex flex-col overflow-hidden animate-fade-in border border-gray-200"
+          className="fixed bottom-24 right-6 z-50 w-full max-w-xs sm:max-w-sm md:max-w-md bg-white dark:bg-navy-850 rounded-xl shadow-2xl dark:shadow-[0_20px_50px_rgba(2,6,23,0.85)] flex flex-col overflow-hidden animate-fade-in border border-gray-200 dark:border-slate-700/70"
           style={{ maxHeight: "75vh" }}
         >
           {/* Header */}
-          <div className="flex items-center justify-between bg-blue-600 text-white px-4 py-2">
+          <div className="flex items-center justify-between bg-blue-600 dark:bg-navy-900 dark:border-b dark:border-slate-800 text-white px-4 py-2.5">
             <span className="font-semibold">AI Chat Assistant</span>
-            <button onClick={toggleChat} className="text-white text-lg">
+            <button onClick={toggleChat} aria-label="Close AI Chatbot" className="text-white/90 hover:text-white text-lg">
               ×
             </button>
           </div>
@@ -100,11 +100,11 @@ const ChatAssistant = ({ courseId }) => {
           {/* Body */}
           <div
             ref={chatWindowRef}
-            className="flex-1 px-3 py-2 overflow-y-auto scroll-smooth bg-gray-50"
+            className="flex-1 px-3 py-2 overflow-y-auto scroll-smooth bg-gray-50 dark:bg-navy-950"
             style={{ maxHeight: "calc(75vh - 48px - 48px)" }}
           >
             {messages.length === 0 ? (
-              <div className="px-4 py-6 text-center text-sm text-gray-500">
+              <div className="px-4 py-6 text-center text-sm text-gray-500 dark:text-slate-400">
                 <div className="mb-3">
                   Here are some course-related questions you can ask:
                 </div>
@@ -127,7 +127,7 @@ const ChatAssistant = ({ courseId }) => {
                         >
                           <button
                             onClick={() => sendMessageWithCourse(question)}
-                            className="bg-gray-100 text-gray-900 px-4 py-2 rounded-3xl text-sm text-left w-full hover:bg-gray-200 transition whitespace-normal"
+                            className="bg-gray-100 dark:bg-navy-800 text-gray-900 dark:text-slate-200 px-4 py-2 rounded-3xl text-sm text-left w-full hover:bg-gray-200 dark:hover:bg-navy-750 border border-transparent dark:border-slate-700/50 transition whitespace-normal"
                           >
                             • {question}
                           </button>
@@ -135,7 +135,7 @@ const ChatAssistant = ({ courseId }) => {
                       );
                     })
                   ) : (
-                    <span className="text-gray-400 italic">
+                    <span className="text-gray-400 dark:text-slate-500 italic">
                       Loading suggestions...
                     </span>
                   )}

@@ -9,11 +9,13 @@ import { handleError, handleSuccess } from "../../utils/api";
 import apiClient from "../../api/apiClient";
 import { getProfile } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
+import ThemeToggle from "../../components/ThemeToggle";
 
 const INPUT =
-  "w-full px-4 py-3 text-[14px] text-slate-800 placeholder:text-slate-400 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-all duration-150 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";
+  "w-full px-4 py-3 text-[14px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 dark:focus:border-blue-500 transition-all duration-150 disabled:cursor-not-allowed disabled:bg-slate-50 dark:disabled:bg-navy-900 disabled:text-slate-500";
 
-const LABEL = "block text-[13px] font-medium text-slate-700 mb-1.5";
+const LABEL = "block text-[13px] font-medium text-slate-700 dark:text-slate-300 mb-1.5";
 
 // ─── Left panel — minimal, clean, matches Register ───
 function LoginIllustration() {
@@ -179,6 +181,7 @@ const Login = () => {
   const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
   const submitLockRef = useRef(false);
   const { login } = useAuth();
+  const { isDark } = useTheme();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -291,7 +294,7 @@ const Login = () => {
 
   return (
     <div className="min-h-screen w-full flex overflow-hidden">
-      <ToastContainer position="top-right" autoClose={3000} theme="light" />
+      <ToastContainer position="top-right" autoClose={3000} theme={isDark ? "dark" : "light"} />
 
       {/* ── LEFT: illustration ── */}
       <div
@@ -302,7 +305,15 @@ const Login = () => {
       </div>
 
       {/* ── RIGHT: form panel ── */}
-      <div className="flex-1 min-h-screen bg-white flex flex-col overflow-y-auto">
+      <div className="flex-1 min-h-screen bg-white dark:bg-navy-950 flex flex-col overflow-y-auto relative transition-colors duration-200">
+        {/* Top-right Theme Toggle */}
+        <div className="flex items-center justify-between lg:justify-end px-6 pt-5">
+          <Link to="/" className="lg:hidden text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            Proedx<span className="text-blue-600 dark:text-blue-500">.</span>
+          </Link>
+          <ThemeToggle />
+        </div>
+
         {/* Form */}
         <div className="flex-1 flex items-center justify-center px-6 py-8">
           <motion.div
@@ -313,14 +324,14 @@ const Login = () => {
           >
             {/* Header */}
             <div className="mb-7">
-              <h1 className="text-[26px] font-semibold text-slate-900 tracking-tight leading-snug">
+              <h1 className="text-[26px] font-semibold text-slate-900 dark:text-slate-100 tracking-tight leading-snug">
                 Sign in to your account
               </h1>
-              <p className="mt-1.5 text-[13.5px] text-slate-500">
+              <p className="mt-1.5 text-[13.5px] text-slate-500 dark:text-slate-400">
                 Don't have an account?{" "}
                 <Link
                   to="/register"
-                  className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
+                  className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium transition-colors"
                 >
                   Sign up free
                 </Link>
@@ -334,12 +345,12 @@ const Login = () => {
                 onError={() => handleError("Google login failed")}
                 width="480"
                 shape="rectangular"
-                theme="outline"
+                theme={isDark ? "filled_black" : "outline"}
                 text="signin_with"
                 size="large"
               />
               {isGoogleSubmitting && (
-                <p className="mt-2 text-center text-[12px] font-medium text-slate-500">
+                <p className="mt-2 text-center text-[12px] font-medium text-slate-500 dark:text-slate-400">
                   Signing in with Google...
                 </p>
               )}
@@ -347,11 +358,11 @@ const Login = () => {
 
             {/* Divider */}
             <div className="flex items-center gap-3 mb-5">
-              <div className="flex-1 h-px bg-slate-200" />
-              <span className="text-[11.5px] text-slate-400 tracking-widest uppercase">
+              <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+              <span className="text-[11.5px] text-slate-400 dark:text-slate-500 tracking-widest uppercase">
                 or with email
               </span>
-              <div className="flex-1 h-px bg-slate-200" />
+              <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
             </div>
 
             {/* Fields */}
@@ -384,7 +395,7 @@ const Login = () => {
                   </label>
                   <Link
                     to="/forgot-password"
-                    className="text-[12px] text-blue-600 hover:text-blue-700 font-medium transition-colors"
+                    className="text-[12px] text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium transition-colors"
                   >
                     Forgot password?
                   </Link>
@@ -423,18 +434,18 @@ const Login = () => {
             </form>
 
             {/* Legal */}
-            <p className="mt-5 text-[11.5px] text-slate-400 leading-relaxed text-center">
+            <p className="mt-5 text-[11.5px] text-slate-400 dark:text-slate-500 leading-relaxed text-center">
               By signing in, you agree to our{" "}
               <a
                 href="/terms"
-                className="underline underline-offset-2 hover:text-slate-600 transition-colors"
+                className="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
               >
                 Terms of Service
               </a>{" "}
               and{" "}
               <a
                 href="/privacy"
-                className="underline underline-offset-2 hover:text-slate-600 transition-colors"
+                className="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
               >
                 Privacy Policy
               </a>

@@ -53,20 +53,20 @@ const EditUser = ({ user, onClose, onSave }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto relative">
+    <div className="fixed inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
+      <div className="bg-white dark:bg-navy-850 border border-transparent dark:border-slate-700/60 text-slate-900 dark:text-slate-100 rounded-xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto relative shadow-2xl">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1 hover:bg-gray-100 rounded-full transition-colors"
+          className="absolute top-4 right-4 p-1 hover:bg-gray-100 dark:hover:bg-navy-800 rounded-full transition-colors"
         >
-          <X className="h-5 w-5 text-gray-500" />
+          <X className="h-5 w-5 text-gray-500 dark:text-slate-400" />
         </button>
 
         <h3 className="text-lg font-semibold mb-4 pr-8">Edit User Details</h3>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
               Name
               {errors.name && <span className="text-red-500 ml-1">*</span>}
             </label>
@@ -75,8 +75,8 @@ const EditUser = ({ user, onClose, onSave }) => {
               name="name"
               value={editedUser.name || ""}
               onChange={handleChange}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                errors.name ? "border-red-500" : "border-gray-300"
+              className={`w-full px-3 py-2 bg-white dark:bg-navy-800 text-slate-900 dark:text-slate-100 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                errors.name ? "border-red-500" : "border-gray-300 dark:border-slate-700/70"
               }`}
               placeholder="Enter user's name"
             />
@@ -86,7 +86,7 @@ const EditUser = ({ user, onClose, onSave }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
               Email
               {errors.email && <span className="text-red-500 ml-1">*</span>}
             </label>
@@ -95,8 +95,8 @@ const EditUser = ({ user, onClose, onSave }) => {
               name="email"
               value={editedUser.email || ""}
               onChange={handleChange}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                errors.email ? "border-red-500" : "border-gray-300"
+              className={`w-full px-3 py-2 bg-white dark:bg-navy-800 text-slate-900 dark:text-slate-100 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                errors.email ? "border-red-500" : "border-gray-300 dark:border-slate-700/70"
               }`}
               placeholder="Enter user's email"
             />
@@ -106,7 +106,7 @@ const EditUser = ({ user, onClose, onSave }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
               Role
               {errors.role && <span className="text-red-500 ml-1">*</span>}
             </label>
@@ -114,8 +114,8 @@ const EditUser = ({ user, onClose, onSave }) => {
               name="role"
               value={editedUser.role || "student"}
               onChange={handleChange}
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                errors.role ? "border-red-500" : "border-gray-300"
+              className={`w-full px-3 py-2 bg-white dark:bg-navy-800 text-slate-900 dark:text-slate-100 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                errors.role ? "border-red-500" : "border-gray-300 dark:border-slate-700/70"
               }`}
             >
               {" "}
@@ -129,7 +129,7 @@ const EditUser = ({ user, onClose, onSave }) => {
             )}
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
               isAdmin
             </label>
             <select
@@ -141,18 +141,18 @@ const EditUser = ({ user, onClose, onSave }) => {
                   isAdmin: e.target.value === "true",
                 }))
               }
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 bg-white dark:bg-navy-800 text-slate-900 dark:text-slate-100 border border-gray-300 dark:border-slate-700/70 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="false">No</option>
               <option value="true">Yes</option>
             </select>
           </div>
 
-          <div className="flex justify-end space-x-3 pt-4 border-t">
+          <div className="flex justify-end space-x-3 pt-4 border-t border-slate-200 dark:border-slate-800">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-gray-700 hover:text-gray-900 transition-colors"
+              className="px-4 py-2 text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               Cancel
             </button>

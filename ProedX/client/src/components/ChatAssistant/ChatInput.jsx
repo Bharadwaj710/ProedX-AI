@@ -14,11 +14,11 @@ const ChatInput = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex items-center border-t px-2 py-2 bg-white"
+      className="flex items-center border-t border-gray-200 dark:border-slate-800 px-2 py-2 bg-white dark:bg-navy-850"
     >
       <input
         type="text"
-        className="flex-1 px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring focus:ring-blue-200 text-sm"
+        className="flex-1 px-3 py-2 rounded-lg border border-gray-200 dark:border-slate-700/70 bg-white dark:bg-navy-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring focus:ring-blue-200 dark:focus:ring-blue-500/30 text-sm"
         placeholder="Type your question..."
         value={input}
         onChange={(e) => setInput(e.target.value)}

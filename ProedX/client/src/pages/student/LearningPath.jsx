@@ -200,19 +200,19 @@ const LearningPath = () => {
   const overallProgress = flatItems.length ? Math.round((completedLessons.length / flatItems.length) * 100) : 0;
 
   if (loading) return (
-    <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center">
-      <div className="w-10 h-10 border-2 border-blue-200 border-t-blue-800 rounded-full animate-spin"/>
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 flex items-center justify-center transition-colors duration-200">
+      <div className="w-10 h-10 border-2 border-blue-200 dark:border-slate-800 border-t-blue-800 dark:border-t-blue-500 rounded-full animate-spin"/>
     </div>
   );
 
   if (!course) return (
-    <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center text-slate-500">Course not found.</div>
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 flex items-center justify-center text-slate-500 dark:text-slate-400">Course not found.</div>
   );
 
   const activeWeek = weeks[activeWeekIdx] || {};
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] font-sans text-slate-800 pb-20">
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 font-sans text-slate-800 dark:text-slate-100 pb-20 transition-colors duration-200">
       
       {/* ─── HERO SECTION ───────────────────────── */}
       <div className="bg-blue-950 text-white pt-12 pb-24 px-6 sm:px-10 relative overflow-hidden">
@@ -290,15 +290,15 @@ const LearningPath = () => {
       <div className="max-w-6xl mx-auto px-6 sm:px-10 -mt-8 relative z-20">
         
         {/* Navigation Tabs */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200/60 p-2 flex overflow-x-auto hide-scrollbar mb-8">
+        <div className="bg-white dark:bg-navy-850 rounded-2xl shadow-sm dark:shadow-[0_18px_40px_-20px_rgba(2,6,23,0.75)] border border-slate-200/60 dark:border-slate-800/80 p-2 flex overflow-x-auto hide-scrollbar mb-8">
           {TABS.map((tab) => (
             <button
               key={tab.key}
               onClick={() => setActiveSection(tab.key)}
               className={`flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${
                 activeSection === tab.key 
-                  ? "bg-blue-50 text-blue-700 shadow-sm" 
-                  : "text-slate-500 hover:text-slate-800 hover:bg-slate-50"
+                  ? "bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 shadow-sm" 
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-navy-800"
               }`}
             >
               {tab.icon} {tab.label}
@@ -326,11 +326,11 @@ const LearningPath = () => {
                         onClick={() => setActiveWeekIdx(idx)}
                         className={`flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition-all ${
                           isActive 
-                            ? "bg-blue-950 text-white border-blue-950 shadow-md" 
-                            : "bg-white text-slate-600 border-slate-200 hover:border-blue-300"
+                            ? "bg-blue-950 dark:bg-blue-600 text-white border-blue-950 dark:border-blue-500 shadow-md" 
+                            : "bg-white dark:bg-navy-850 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/70 hover:border-blue-300 dark:hover:border-blue-500/50"
                         }`}
                       >
-                        {progress === 1 ? <CheckCircle size={14} className={isActive ? "text-blue-300" : "text-emerald-500"}/> : null}
+                        {progress === 1 ? <CheckCircle size={14} className={isActive ? "text-blue-300 dark:text-blue-200" : "text-emerald-500"}/> : null}
                         Week {week.weekNumber}
                       </button>
                     );
@@ -344,18 +344,18 @@ const LearningPath = () => {
                       const modLocked = isModuleLocked(activeWeekIdx, modIdx);
                       
                       return (
-                        <div key={modIdx} className={`bg-white border rounded-2xl overflow-hidden shadow-sm transition-shadow ${modLocked ? 'border-slate-100 opacity-75' : 'border-slate-200/60 hover:shadow-md'}`}>
+                        <div key={modIdx} className={`bg-white dark:bg-navy-850 border rounded-2xl overflow-hidden shadow-sm transition-shadow ${modLocked ? 'border-slate-100 dark:border-slate-800/60 opacity-75' : 'border-slate-200/60 dark:border-slate-800/80 hover:shadow-md'}`}>
                           
                           {/* Module Header */}
-                          <div className={`p-5 sm:p-6 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${modLocked ? 'bg-slate-50/30 border-slate-100' : 'bg-slate-50/50 border-slate-100'}`}>
+                          <div className={`p-5 sm:p-6 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${modLocked ? 'bg-slate-50/30 dark:bg-navy-900/40 border-slate-100 dark:border-slate-800' : 'bg-slate-50/50 dark:bg-navy-900/70 border-slate-100 dark:border-slate-800'}`}>
                             <div>
-                              <h3 className="text-lg font-bold text-blue-950 mb-1">{mod.title || `Module ${modIdx + 1}`}</h3>
-                              <p className="text-sm text-slate-500 line-clamp-2">{mod.content || "Explore the lessons and materials within this module."}</p>
+                              <h3 className="text-lg font-bold text-blue-950 dark:text-slate-100 mb-1">{mod.title || `Module ${modIdx + 1}`}</h3>
+                              <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">{mod.content || "Explore the lessons and materials within this module."}</p>
                             </div>
                             
                             {/* LOCKED vs UNLOCKED Button */}
                             {modLocked ? (
-                              <button disabled className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-bold rounded-xl cursor-not-allowed">
+                              <button disabled className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 text-sm font-bold rounded-xl cursor-not-allowed">
                                 <Lock size={14} /> Locked
                               </button>
                             ) : (
@@ -365,7 +365,7 @@ const LearningPath = () => {
                                   if (flatIdx === -1) flatIdx = flatItems.findIndex(i => i.weekIdx === activeWeekIdx && i.modIdx === modIdx);
                                   navigate(`/course-player/${course._id}`, { state: { flatIdx } });
                                 }}
-                                className="flex-shrink-0 px-5 py-2.5 bg-white border border-slate-200 text-slate-700 text-sm font-bold rounded-xl hover:bg-slate-50 transition-colors"
+                                className="flex-shrink-0 px-5 py-2.5 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-xl hover:bg-slate-50 dark:hover:bg-navy-750 transition-colors"
                               >
                                 {getModuleProgress(mod) === 0 ? "Start Module" : getModuleProgress(mod) === 1 ? "Review" : "Resume"}
                               </button>
@@ -373,15 +373,15 @@ const LearningPath = () => {
                           </div>
 
                           {/* Lessons List */}
-                          <div className="divide-y divide-slate-100">
+                          <div className="divide-y divide-slate-100 dark:divide-slate-800">
                             {mod.lessons?.map((lesson, lessonIdx) => {
                               const isCompleted = isItemCompleted({ type: "video", title: lesson.title });
                               const lessonLocked = isLessonLocked(activeWeekIdx, modIdx, lessonIdx);
 
                               return (
-                                <div key={lessonIdx} className={`p-4 sm:px-6 flex items-center gap-4 transition-colors ${lessonLocked ? '' : 'hover:bg-slate-50 group'}`}>
+                                <div key={lessonIdx} className={`p-4 sm:px-6 flex items-center gap-4 transition-colors ${lessonLocked ? '' : 'hover:bg-slate-50 dark:hover:bg-navy-800/60 group'}`}>
                                   {/* Lesson Icon Status */}
-                                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${isCompleted ? "bg-emerald-100 text-emerald-600" : lessonLocked ? "bg-slate-100 text-slate-400" : "bg-blue-50 text-blue-500 group-hover:bg-blue-100"}`}>
+                                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${isCompleted ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : lessonLocked ? "bg-slate-100 dark:bg-navy-800 text-slate-400 dark:text-slate-600" : "bg-blue-50 dark:bg-blue-500/15 text-blue-500 dark:text-blue-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-500/25"}`}>
                                     {isCompleted ? <CheckCircle size={14} /> : lessonLocked ? <Lock size={12} /> : <Play size={12} className="ml-0.5 fill-current"/>}
                                   </div>
                                   
@@ -394,12 +394,12 @@ const LearningPath = () => {
                                         const flatIdx = flatItems.findIndex(i => i.type === "video" && i.weekIdx === activeWeekIdx && i.modIdx === modIdx && i.lessonIdx === lessonIdx);
                                         navigate(`/course-player/${course._id}`, { state: { flatIdx } });
                                       }}
-                                      className={`text-sm font-bold text-left block truncate transition-colors ${lessonLocked ? "text-slate-400 cursor-not-allowed" : "text-slate-700 group-hover:text-blue-600"}`}
+                                      className={`text-sm font-bold text-left block truncate transition-colors ${lessonLocked ? "text-slate-400 dark:text-slate-600 cursor-not-allowed" : "text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400"}`}
                                     >
                                       {lesson.title}
                                     </button>
                                   </div>
-                                  {lesson.duration && <span className={`text-xs font-semibold ${lessonLocked ? 'text-slate-300' : 'text-slate-400'}`}>{lesson.duration}</span>}
+                                  {lesson.duration && <span className={`text-xs font-semibold ${lessonLocked ? 'text-slate-300 dark:text-slate-600' : 'text-slate-400 dark:text-slate-500'}`}>{lesson.duration}</span>}
                                 </div>
                               );
                             })}
@@ -408,7 +408,7 @@ const LearningPath = () => {
                       );
                     })
                   ) : (
-                    <div className="bg-white border border-slate-200/60 rounded-2xl p-10 text-center text-slate-500">
+                    <div className="bg-white dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800 rounded-2xl p-10 text-center text-slate-500 dark:text-slate-400">
                       No modules published for this week yet.
                     </div>
                   )}
@@ -418,15 +418,15 @@ const LearningPath = () => {
 
             {/* ── MATERIALS ── */}
             {activeSection === "materials" && (
-              <motion.div {...fadeUp(0)} className="bg-white border border-slate-200/60 rounded-2xl p-6 sm:p-8 shadow-sm">
-                <h3 className="text-xl font-bold text-blue-950 mb-6">Course Materials</h3>
+              <motion.div {...fadeUp(0)} className="bg-white dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h3 className="text-xl font-bold text-blue-950 dark:text-slate-100 mb-6">Course Materials</h3>
                 {materialsByModule.length === 0 ? (
-                  <p className="text-slate-500">No downloadable materials available.</p>
+                  <p className="text-slate-500 dark:text-slate-400">No downloadable materials available.</p>
                 ) : (
                   <div className="space-y-8">
                     {materialsByModule.map((mod, idx) => (
                       <div key={idx}>
-                        <h4 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">{mod.moduleTitle}</h4>
+                        <h4 className="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">{mod.moduleTitle}</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           {mod.pdfs.map((pdf, pdfIdx) => (
                             <button
@@ -435,11 +435,11 @@ const LearningPath = () => {
                                 const flatIdx = flatItems.findIndex(i => i.type === "pdf" && i.pdfUrl === pdf.pdfUrl);
                                 navigate(`/course-player/${course._id}`, { state: { flatIdx, pdfUrl: pdf.pdfUrl, isPdf: true, resourceName: pdf.pdfName } });
                               }}
-                              className="flex items-start gap-3 p-4 border border-slate-200 rounded-xl hover:border-blue-300 hover:shadow-md transition-all text-left group bg-slate-50/50"
+                              className="flex items-start gap-3 p-4 border border-slate-200 dark:border-slate-700/70 rounded-xl hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-md transition-all text-left group bg-slate-50/50 dark:bg-navy-900/70"
                             >
-                              <div className="p-2 bg-white rounded-lg shadow-sm group-hover:text-blue-600"><FileText size={18}/></div>
+                              <div className="p-2 bg-white dark:bg-navy-800 rounded-lg shadow-sm text-slate-500 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400"><FileText size={18}/></div>
                               <div>
-                                <p className="text-sm font-bold text-slate-700 group-hover:text-blue-700 line-clamp-1">{pdf.pdfName}</p>
+                                <p className="text-sm font-bold text-slate-700 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-400 line-clamp-1">{pdf.pdfName}</p>
                                 {pdf.lessonTitle && <p className="text-xs text-slate-400 mt-1 line-clamp-1">From: {pdf.lessonTitle}</p>}
                               </div>
                             </button>
@@ -456,41 +456,41 @@ const LearningPath = () => {
             {activeSection === "notes" && (
               <motion.div {...fadeUp(0)} className="space-y-4">
                 {notes.length === 0 ? (
-                  <div className="bg-white border border-slate-200/60 rounded-2xl p-10 text-center shadow-sm">
-                    <FileText size={32} className="mx-auto text-slate-300 mb-3"/>
-                    <h3 className="text-base font-bold text-slate-700 mb-1">No notes yet</h3>
-                    <p className="text-sm text-slate-500">Take notes in the video player, and they will appear here.</p>
+                  <div className="bg-white dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800 rounded-2xl p-10 text-center shadow-sm">
+                    <FileText size={32} className="mx-auto text-slate-300 dark:text-slate-600 mb-3"/>
+                    <h3 className="text-base font-bold text-slate-700 dark:text-slate-200 mb-1">No notes yet</h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">Take notes in the video player, and they will appear here.</p>
                   </div>
                 ) : (
                   notes.map((note) => (
-                    <div key={note._id} className="bg-white border border-slate-200/60 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                    <div key={note._id} className="bg-white dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
                       <div className="flex justify-between items-start mb-3">
                         <button
                           onClick={() => {
                             const flatIdx = flatItems.findIndex(i => i.title === note.lessonTitle && i.type === "video");
                             navigate(`/course-player/${courseId}`, { state: { flatIdx, highlightNote: { noteContent: note.noteContent, transcriptIdx: note.transcriptIdx } } });
                           }}
-                          className="text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors flex items-center gap-1.5"
+                          className="text-sm font-bold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors flex items-center gap-1.5"
                         >
                           <Play size={12} className="fill-current"/> {note.lessonTitle} <span className="text-slate-400 font-medium">({note.timestamp})</span>
                         </button>
                         
                         <div className="flex gap-2">
-                          <button onClick={() => { setEditingNoteId(note._id); setEditedContent(note.noteContent); }} className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors"><Edit3 size={16}/></button>
-                          <button onClick={() => handleDeleteNote(note)} className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"><Trash2 size={16}/></button>
+                          <button onClick={() => { setEditingNoteId(note._id); setEditedContent(note.noteContent); }} className="p-1.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/15 rounded-md transition-colors"><Edit3 size={16}/></button>
+                          <button onClick={() => handleDeleteNote(note)} className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 rounded-md transition-colors"><Trash2 size={16}/></button>
                         </div>
                       </div>
 
                       {editingNoteId === note._id ? (
                         <div className="mt-2">
-                          <textarea className="w-full border border-blue-200 p-3 rounded-xl bg-slate-50 text-sm focus:outline-none focus:ring-2 ring-blue-500/20" value={editedContent} onChange={(e) => setEditedContent(e.target.value)} rows={3} />
+                          <textarea className="w-full border border-blue-200 dark:border-slate-700 p-3 rounded-xl bg-slate-50 dark:bg-navy-900 text-slate-800 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 ring-blue-500/20" value={editedContent} onChange={(e) => setEditedContent(e.target.value)} rows={3} />
                           <div className="flex gap-2 mt-3">
                             <button onClick={() => { updateNote(note._id, editedContent).then(() => { fetchNotes(userId, courseId).then(res => setNotes(res.data)); setEditingNoteId(null); }); }} className="px-4 py-1.5 bg-blue-600 text-white text-xs font-bold rounded-lg hover:bg-blue-700">Save</button>
-                            <button onClick={() => setEditingNoteId(null)} className="px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg hover:bg-slate-200">Cancel</button>
+                            <button onClick={() => setEditingNoteId(null)} className="px-4 py-1.5 bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-lg hover:bg-slate-200 dark:hover:bg-navy-750">Cancel</button>
                           </div>
                         </div>
                       ) : (
-                        <p className="text-slate-700 text-sm leading-relaxed bg-yellow-50/50 p-4 rounded-xl border border-yellow-100">{note.noteContent}</p>
+                        <p className="text-slate-700 dark:text-slate-200 text-sm leading-relaxed bg-yellow-50/50 dark:bg-amber-500/10 p-4 rounded-xl border border-yellow-100 dark:border-amber-500/20">{note.noteContent}</p>
                       )}
                     </div>
                   ))
@@ -500,24 +500,24 @@ const LearningPath = () => {
 
             {/* ── GRADES & INFO ── */}
             {activeSection === "grades" && (
-              <motion.div {...fadeUp(0)} className="bg-white border border-slate-200/60 rounded-2xl p-10 text-center shadow-sm text-slate-500">
+              <motion.div {...fadeUp(0)} className="bg-white dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800 rounded-2xl p-10 text-center shadow-sm text-slate-500 dark:text-slate-400">
                 Grades and assessment features are coming soon.
               </motion.div>
             )}
 
             {activeSection === "info" && (
-              <motion.div {...fadeUp(0)} className="bg-white border border-slate-200/60 rounded-2xl p-6 sm:p-8 shadow-sm">
-                <h3 className="text-xl font-bold text-blue-950 mb-6">About this Course</h3>
+              <motion.div {...fadeUp(0)} className="bg-white dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h3 className="text-xl font-bold text-blue-950 dark:text-slate-100 mb-6">About this Course</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-10 text-sm">
-                  <div><p className="font-bold text-slate-400 uppercase tracking-wider mb-1">Domain</p><p className="font-semibold text-slate-800">{course.domain}</p></div>
-                  <div><p className="font-bold text-slate-400 uppercase tracking-wider mb-1">Duration</p><p className="font-semibold text-slate-800">{course.durationWeeks} Weeks</p></div>
+                  <div><p className="font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Domain</p><p className="font-semibold text-slate-800 dark:text-slate-200">{course.domain}</p></div>
+                  <div><p className="font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Duration</p><p className="font-semibold text-slate-800 dark:text-slate-200">{course.durationWeeks} Weeks</p></div>
                   <div className="md:col-span-2">
-                    <p className="font-bold text-slate-400 uppercase tracking-wider mb-2">Ideal Roles</p>
-                    <div className="flex flex-wrap gap-2">{Array.isArray(course.idealRoles) ? course.idealRoles.map((r, i) => <span key={i} className="bg-slate-100 px-3 py-1 rounded-full text-slate-600 font-medium">{r}</span>) : course.idealRoles}</div>
+                    <p className="font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Ideal Roles</p>
+                    <div className="flex flex-wrap gap-2">{Array.isArray(course.idealRoles) ? course.idealRoles.map((r, i) => <span key={i} className="bg-slate-100 dark:bg-navy-900 dark:border dark:border-slate-700/60 px-3 py-1 rounded-full text-slate-600 dark:text-slate-300 font-medium">{r}</span>) : course.idealRoles}</div>
                   </div>
                   <div className="md:col-span-2">
-                    <p className="font-bold text-slate-400 uppercase tracking-wider mb-2">Skills Covered</p>
-                    <div className="flex flex-wrap gap-2">{Array.isArray(course.skillsCovered) ? course.skillsCovered.map((s, i) => <span key={i} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full font-medium">{s}</span>) : course.skillsCovered}</div>
+                    <p className="font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Skills Covered</p>
+                    <div className="flex flex-wrap gap-2">{Array.isArray(course.skillsCovered) ? course.skillsCovered.map((s, i) => <span key={i} className="bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full font-medium">{s}</span>) : course.skillsCovered}</div>
                   </div>
                 </div>
               </motion.div>
@@ -529,20 +529,20 @@ const LearningPath = () => {
           <div className="w-full lg:w-[320px] flex-shrink-0">
             <div className="sticky top-6 space-y-6">
               
-              <div className="bg-white border border-slate-200/60 rounded-2xl p-6 shadow-sm">
-                <h3 className="text-base font-bold text-blue-950 mb-4">Remaining Effort</h3>
+              <div className="bg-white dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+                <h3 className="text-base font-bold text-blue-950 dark:text-slate-100 mb-4">Remaining Effort</h3>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
-                    <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600"><Video size={18}/></div>
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-navy-900 rounded-xl border border-slate-100 dark:border-slate-800">
+                    <div className="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-500/15 flex items-center justify-center text-blue-600 dark:text-blue-400"><Video size={18}/></div>
                     <div>
-                      <p className="text-lg font-bold text-slate-800 leading-tight">{courseStats.videoMinutesLeft} <span className="text-xs font-medium text-slate-500">mins</span></p>
+                      <p className="text-lg font-bold text-slate-800 dark:text-slate-100 leading-tight">{courseStats.videoMinutesLeft} <span className="text-xs font-medium text-slate-500 dark:text-slate-400">mins</span></p>
                       <p className="text-xs text-slate-400 font-medium">Video left</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
-                    <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600"><FileText size={18}/></div>
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-navy-900 rounded-xl border border-slate-100 dark:border-slate-800">
+                    <div className="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-500/15 flex items-center justify-center text-emerald-600 dark:text-emerald-400"><FileText size={18}/></div>
                     <div>
-                      <p className="text-lg font-bold text-slate-800 leading-tight">{courseStats.pdfsLeft} <span className="text-xs font-medium text-slate-500">files</span></p>
+                      <p className="text-lg font-bold text-slate-800 dark:text-slate-100 leading-tight">{courseStats.pdfsLeft} <span className="text-xs font-medium text-slate-500 dark:text-slate-400">files</span></p>
                       <p className="text-xs text-slate-400 font-medium">Readings left</p>
                     </div>
                   </div>

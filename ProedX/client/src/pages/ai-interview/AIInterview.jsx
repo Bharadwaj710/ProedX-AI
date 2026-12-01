@@ -8,8 +8,10 @@ import "react-toastify/dist/ReactToastify.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Bot, Camera, Mic, AlertTriangle, ShieldAlert, Timer, 
-  FastForward, ArrowRight, CheckCircle, XCircle, Activity 
+  FastForward, ArrowRight, CheckCircle, XCircle 
 } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
+import ThemeToggle from "../../components/ThemeToggle";
 
 // --- Animation Helpers ---
 const fadeUp = {
@@ -18,7 +20,7 @@ const fadeUp = {
   transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
 };
 
-const cardBaseClass = "bg-white border border-slate-200/80 rounded-2xl shadow-sm";
+const cardBaseClass = "bg-white dark:bg-navy-850 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm";
 
 const QUESTION_TIME = 120;
 const READING_TIME = 20;
@@ -554,14 +556,21 @@ const AIInterview = () => {
 
   const trimmedTranscript = liveTranscript?.trim() || "";
   const isEmptyAnswer = !trimmedTranscript;
+  const { isDark } = useTheme();
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] flex flex-col font-sans relative overflow-hidden">
-      <ToastContainer position="top-center" autoClose={3000} hideProgressBar={true} />
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 flex flex-col font-sans relative overflow-hidden transition-colors duration-300">
+      <ToastContainer position="top-center" autoClose={3000} hideProgressBar={true} theme={isDark ? "dark" : "light"} />
+
+      {step !== "interview" && (
+        <div className="fixed top-5 right-5 z-20">
+          <ThemeToggle variant="pill" />
+        </div>
+      )}
 
       {/* Ambient Backgrounds */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/10 blur-[120px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] rounded-full bg-indigo-400/10 blur-[120px] -z-10 pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/10 dark:bg-blue-500/10 blur-[120px] -z-10 pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] rounded-full bg-indigo-400/10 dark:bg-indigo-500/10 blur-[120px] -z-10 pointer-events-none" />
 
       <div className="flex-1 flex flex-col px-4 py-8 max-w-6xl mx-auto w-full z-10">
         
@@ -569,17 +578,17 @@ const AIInterview = () => {
         {step === "intro" && (
           <motion.div {...fadeUp} className="flex flex-col items-center justify-center h-full w-full max-w-3xl mx-auto mt-10">
             <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl mb-4 shadow-sm">
+              <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 rounded-2xl mb-4 shadow-sm border border-transparent dark:border-blue-500/30">
                 <Camera size={24} />
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">System Check</h2>
-              <p className="text-slate-500 text-base max-w-lg mx-auto leading-relaxed">
+              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-3">System Check</h2>
+              <p className="text-slate-500 dark:text-slate-400 text-base max-w-lg mx-auto leading-relaxed">
                 Ensure your face is clearly visible and your microphone is working. Suspicious behavior will automatically terminate the session.
               </p>
             </div>
 
-            <div className={`${cardBaseClass} p-3 w-full bg-white mb-8`}>
-              <div className="relative rounded-xl overflow-hidden bg-slate-900 aspect-video shadow-inner">
+            <div className={`${cardBaseClass} p-3 w-full mb-8`}>
+              <div className="relative rounded-xl overflow-hidden bg-slate-900 dark:bg-navy-950 aspect-video shadow-inner">
                 <video ref={videoRef} autoPlay muted className="w-full h-full object-cover -scale-x-100" />
                 <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-lg flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -601,19 +610,19 @@ const AIInterview = () => {
             {/* Header Stats */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm">
+                <div className="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-500/15 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-sm border border-transparent dark:border-blue-500/30">
                   {questionIndex + 1}/10
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-slate-900 leading-tight">Live Interview</p>
-                  <p className="text-xs text-slate-500 flex items-center gap-1"><ShieldAlert size={10}/> Proctored Environment</p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">Live Interview</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1"><ShieldAlert size={10}/> Proctored Environment</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-sm">
+                <div className="flex items-center gap-2 bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-lg shadow-sm">
                   <AlertTriangle size={14} className={remainingAttempts <= 1 ? "text-red-500" : "text-yellow-500"}/>
-                  <span className="text-xs font-bold text-slate-600">Attempts Left: <span className={remainingAttempts <= 1 ? "text-red-600" : "text-slate-900"}>{remainingAttempts}</span></span>
+                  <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Attempts Left: <span className={remainingAttempts <= 1 ? "text-red-600 dark:text-red-400" : "text-slate-900 dark:text-slate-100"}>{remainingAttempts}</span></span>
                 </div>
               </div>
             </div>
@@ -622,20 +631,20 @@ const AIInterview = () => {
             <AnimatePresence>
               {warningMessage && (
                 <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} 
-                  className="w-full mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3 shadow-sm">
-                  <AlertTriangle size={18} className="text-red-600 flex-shrink-0" />
-                  <p className="text-sm font-bold text-red-700 leading-snug">{warningMessage}</p>
+                  className="w-full mb-4 px-4 py-3 bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 rounded-xl flex items-center gap-3 shadow-sm">
+                  <AlertTriangle size={18} className="text-red-600 dark:text-red-400 flex-shrink-0" />
+                  <p className="text-sm font-bold text-red-700 dark:text-red-300 leading-snug">{warningMessage}</p>
                 </motion.div>
               )}
             </AnimatePresence>
 
             {/* Question Box */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 mb-6 shadow-sm relative">
-              <p className="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed pr-8">
+            <div className="bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 mb-6 shadow-sm relative">
+              <p className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 leading-relaxed pr-8">
                 {currentQuestion}
               </p>
               {skipped.includes(questionIndex) && (
-                <span className="inline-flex items-center gap-1 mt-3 px-2.5 py-1 bg-yellow-50 border border-yellow-200 text-yellow-700 text-[10px] font-bold uppercase tracking-wider rounded-md">
+                <span className="inline-flex items-center gap-1 mt-3 px-2.5 py-1 bg-yellow-50 dark:bg-yellow-500/15 border border-yellow-200 dark:border-yellow-500/30 text-yellow-700 dark:text-yellow-300 text-[10px] font-bold uppercase tracking-wider rounded-md">
                   <FastForward size={12}/> Revisiting Skipped
                 </span>
               )}
@@ -644,16 +653,16 @@ const AIInterview = () => {
             {/* Progress Bar */}
             <div className="mb-6">
               <div className="flex justify-between items-end mb-2">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
                   {phase === "reading" ? "Reading Time" : "Answering Time"}
                 </span>
                 <span className={`text-sm font-bold flex items-center gap-1.5 
-                  ${phase === "reading" ? "text-yellow-600" : timeLeft <= 20 ? "text-red-600" : "text-emerald-600"}
+                  ${phase === "reading" ? "text-yellow-600 dark:text-yellow-400" : timeLeft <= 20 ? "text-red-600 dark:text-red-400" : "text-emerald-600 dark:text-emerald-400"}
                 `}>
                   <Timer size={14} /> {timeLeft}s
                 </span>
               </div>
-              <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-slate-200 dark:bg-navy-800 rounded-full overflow-hidden">
                 <div 
                   className={`h-full transition-all duration-1000 linear
                     ${phase === "reading" ? "bg-yellow-400" : timeLeft <= 20 ? "bg-red-500" : "bg-emerald-500"}
@@ -667,7 +676,7 @@ const AIInterview = () => {
             <div className="flex flex-col lg:flex-row gap-6 mb-8 h-[350px] sm:h-[400px]">
               
               {/* Video Feed */}
-              <div className="w-full lg:w-2/3 h-full bg-slate-900 rounded-2xl overflow-hidden shadow-sm relative border border-slate-200/50">
+              <div className="w-full lg:w-2/3 h-full bg-slate-900 dark:bg-navy-950 rounded-2xl overflow-hidden shadow-sm relative border border-slate-200/50 dark:border-slate-800">
                 <video ref={videoRef} autoPlay muted className="w-full h-full object-cover -scale-x-100" />
                 <div className="absolute top-4 left-4 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-lg flex items-center gap-2">
                   <div className={`w-2 h-2 rounded-full animate-pulse ${recording ? "bg-red-500" : "bg-emerald-400"}`} />
@@ -678,21 +687,21 @@ const AIInterview = () => {
               </div>
 
               {/* Transcript Pane */}
-              <div className="w-full lg:w-1/3 h-full bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col overflow-hidden">
-                <div className="px-5 py-4 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
-                  <Mic size={16} className={phase === "answering" ? "text-blue-500" : "text-slate-400"} />
-                  <h4 className="text-sm font-bold text-slate-800">Live Transcript</h4>
+              <div className="w-full lg:w-1/3 h-full bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm flex flex-col overflow-hidden">
+                <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-navy-900/70 flex items-center gap-2">
+                  <Mic size={16} className={phase === "answering" ? "text-blue-500" : "text-slate-400 dark:text-slate-500"} />
+                  <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">Live Transcript</h4>
                 </div>
                 <div className="flex-1 p-5 overflow-y-auto scrollbar-thin">
                   {phase === "reading" ? (
                     <div className="h-full flex flex-col items-center justify-center text-center opacity-60">
-                      <Timer size={24} className="text-slate-400 mb-2"/>
-                      <p className="text-sm font-medium text-slate-500">Read the question carefully.<br/>Microphone activates shortly.</p>
+                      <Timer size={24} className="text-slate-400 dark:text-slate-500 mb-2"/>
+                      <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Read the question carefully.<br/>Microphone activates shortly.</p>
                     </div>
                   ) : isEmptyAnswer ? (
-                    <p className="text-sm text-slate-400 italic">Listening... start speaking when ready.</p>
+                    <p className="text-sm text-slate-400 dark:text-slate-500 italic">Listening... start speaking when ready.</p>
                   ) : (
-                    <p className="text-sm font-medium text-slate-700 leading-relaxed whitespace-pre-line">
+                    <p className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
                       {liveTranscript}
                     </p>
                   )}
@@ -702,11 +711,11 @@ const AIInterview = () => {
             </div>
 
             {/* Controls */}
-            <div className="flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-slate-200/60 pt-6">
+            <div className="flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-slate-200/60 dark:border-slate-800 pt-6">
               <button
                 onClick={() => handleSkip()}
                 disabled={phase === "reading" || skipDisabled || timeLeft > 60}
-                className="w-full sm:w-auto px-6 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-xl font-bold text-sm hover:bg-slate-50 hover:text-slate-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                className="w-full sm:w-auto px-6 py-2.5 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-xl font-bold text-sm hover:bg-slate-50 dark:hover:bg-navy-750 hover:text-slate-900 dark:hover:text-slate-100 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
               >
                 Skip for now
               </button>
@@ -731,39 +740,39 @@ const AIInterview = () => {
         {step === "analyzing" && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center h-[70vh] text-center max-w-lg mx-auto">
             <div className="relative w-24 h-24 mb-8 flex items-center justify-center">
-              <div className="absolute inset-0 border-4 border-blue-100 rounded-full"></div>
-              <div className="absolute inset-0 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-              <Bot size={32} className="text-blue-600" />
+              <div className="absolute inset-0 border-4 border-blue-100 dark:border-blue-500/20 rounded-full"></div>
+              <div className="absolute inset-0 border-4 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full animate-spin"></div>
+              <Bot size={32} className="text-blue-600 dark:text-blue-400" />
             </div>
             
-            <h3 className="text-2xl font-bold text-slate-900 mb-2">Processing Interview</h3>
-            <p className="text-sm font-medium text-slate-500 mb-8 animate-pulse">{analysisMessage}</p>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">Processing Interview</h3>
+            <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-8 animate-pulse">{analysisMessage}</p>
 
-            <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden mb-2">
-              <div className="bg-blue-600 h-full transition-all duration-700 ease-out" style={{ width: `${progress}%` }} />
+            <div className="w-full bg-slate-200 dark:bg-navy-800 rounded-full h-2 overflow-hidden mb-2">
+              <div className="bg-blue-600 dark:bg-blue-500 h-full transition-all duration-700 ease-out" style={{ width: `${progress}%` }} />
             </div>
-            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{progress}% Complete</p>
+            <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{progress}% Complete</p>
           </motion.div>
         )}
 
         {/* --- 4. COMPLETION / TERMINATION STATES --- */}
         {step === "complete" && (
           <motion.div {...fadeUp} className="flex flex-col items-center justify-center h-[70vh] text-center max-w-md mx-auto">
-            <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-6 shadow-sm border border-emerald-200">
+            <div className="w-20 h-20 bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mb-6 shadow-sm border border-emerald-200 dark:border-emerald-500/30">
               <CheckCircle size={40} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-2">Interview Complete</h3>
-            <p className="text-sm text-slate-500">Your responses have been saved and are ready for review.</p>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">Interview Complete</h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Your responses have been saved and are ready for review.</p>
           </motion.div>
         )}
 
         {step === "terminated" && !analyzing && (
           <motion.div {...fadeUp} className="flex flex-col items-center justify-center h-[70vh] text-center max-w-md mx-auto">
-            <div className="w-20 h-20 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-6 shadow-sm border border-red-200">
+            <div className="w-20 h-20 bg-red-100 dark:bg-red-500/15 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mb-6 shadow-sm border border-red-200 dark:border-red-500/30">
               <XCircle size={40} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-2">Interview Terminated</h3>
-            <p className="text-sm text-slate-500">Multiple system violations were detected. The session was ended automatically.</p>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">Interview Terminated</h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Multiple system violations were detected. The session was ended automatically.</p>
           </motion.div>
         )}
 

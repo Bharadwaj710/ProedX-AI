@@ -403,13 +403,13 @@ const CoursePlayer = () => {
   }, [aiInterviewEnabled, allLessonsCompleted, userId, courseId]);
 
   if (!courseData || !courseData.weeks) return (
-    <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center">
-      <div className="w-10 h-10 border-2 border-blue-200 border-t-blue-800 rounded-full animate-spin"/>
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 flex items-center justify-center transition-colors duration-200">
+      <div className="w-10 h-10 border-2 border-blue-200 dark:border-slate-800 border-t-blue-800 dark:border-t-blue-500 rounded-full animate-spin"/>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] font-sans text-slate-800 flex flex-col">
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-navy-950 font-sans text-slate-800 dark:text-slate-100 flex flex-col transition-colors duration-200">
       <StudentNavbar />
       
       {/* MAIN LAYOUT */}
@@ -418,20 +418,20 @@ const CoursePlayer = () => {
         {/* ─── SIDEBAR (Course Content) ─── */}
         {/* Mobile Backdrop */}
         {sidebarOpen && (
-          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />
+          <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/70 backdrop-blur-sm z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />
         )}
 
-        <div className={`fixed lg:static inset-y-0 left-0 z-50 w-80 xl:w-96 bg-white border-r border-slate-200/80 flex flex-col transform transition-transform duration-300 ease-in-out ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
+        <div className={`fixed lg:static inset-y-0 left-0 z-50 w-80 xl:w-96 bg-white dark:bg-navy-850 border-r border-slate-200/80 dark:border-slate-800/80 flex flex-col transform transition-transform duration-300 ease-in-out ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
           
           {/* Sidebar Header */}
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-navy-900/70">
             <div>
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Course Path</p>
-              <h2 className="text-[15px] font-bold text-blue-950 leading-snug line-clamp-2" title={courseData.title}>
+              <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Course Path</p>
+              <h2 className="text-[15px] font-bold text-blue-950 dark:text-slate-100 leading-snug line-clamp-2" title={courseData.title}>
                 {courseData.title}
               </h2>
             </div>
-            <button onClick={() => setSidebarOpen(false)} className="lg:hidden p-2 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-slate-800">
+            <button onClick={() => setSidebarOpen(false)} aria-label="Close course sidebar" className="lg:hidden p-2 rounded-lg bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white">
               <X size={18} />
             </button>
           </div>
@@ -443,14 +443,14 @@ const CoursePlayer = () => {
                 // Default to open (true) if the key hasn't been set yet
                 const isWeekOpen = weekOpen[weekIdx] !== false;
                 return (
-                  <div key={weekIdx} className="mb-3 border border-slate-200/80 rounded-xl overflow-hidden shadow-sm">
+                  <div key={weekIdx} className="mb-3 border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
                   
                     {/* Week Toggle */}
                     <button
-                      className="w-full text-left px-4 py-3.5 bg-slate-50 hover:bg-slate-100 transition-colors flex items-center justify-between"
+                      className="w-full text-left px-4 py-3.5 bg-slate-50 dark:bg-navy-900/80 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors flex items-center justify-between"
                       onClick={() => setWeekOpen((prev) => ({ ...prev, [weekIdx]: !isWeekOpen }))}
                     >
-                      <span className="font-bold text-blue-950 text-[14px]">
+                      <span className="font-bold text-blue-950 dark:text-slate-100 text-[14px]">
                         Week {weekIdx + 1}{week.title ? ` — ${week.title}` : ""}
                       </span>
                       <span className="text-slate-400 text-xs">
@@ -460,11 +460,11 @@ const CoursePlayer = () => {
 
                     {/* Modules & Lessons */}
                     {isWeekOpen && (
-                      <div className="bg-white pb-2">
+                      <div className="bg-white dark:bg-navy-850 pb-2">
                         {week.modules?.map((mod, modIdx) => (
                           <div key={modIdx} className="pt-2">
                             {mod.title && (
-                              <div className="px-4 py-2 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">
+                              <div className="px-4 py-2 text-[11px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                                 {mod.title}
                               </div>
                             )}
@@ -487,24 +487,24 @@ const CoursePlayer = () => {
                                     disabled={locked}
                                     onClick={() => !locked && handleLessonClick(flatIdx)}
                                     className={`w-full text-left px-3 py-3 flex items-start gap-3 rounded-lg transition-all duration-200
-                                      ${isActive ? "bg-blue-50 border border-blue-200/60 shadow-sm" : "border border-transparent hover:bg-slate-50"}
+                                      ${isActive ? "bg-blue-50 dark:bg-blue-500/15 border border-blue-200/60 dark:border-blue-500/30 shadow-sm" : "border border-transparent hover:bg-slate-50 dark:hover:bg-navy-800"}
                                       ${locked ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
                                     `}
                                   >
                                     <div className="mt-0.5 flex-shrink-0">
                                       {completed ? (
-                                        <CheckCircle size={16} className="text-emerald-500" />
+                                        <CheckCircle size={16} className="text-emerald-500 dark:text-emerald-400" />
                                       ) : locked ? (
-                                        <Lock size={16} className="text-slate-400" />
+                                        <Lock size={16} className="text-slate-400 dark:text-slate-500" />
                                       ) : (
-                                        <Play size={16} className={isActive ? "text-blue-600 fill-current" : "text-slate-400"} />
+                                        <Play size={16} className={isActive ? "text-blue-600 dark:text-blue-400 fill-current" : "text-slate-400"} />
                                       )}
                                     </div>
                                     <div className="flex-1 min-w-0 pr-2">
-                                      <p className={`text-[14px] font-semibold leading-snug ${isActive ? "text-blue-900" : "text-slate-700"}`}>
+                                      <p className={`text-[14px] font-semibold leading-snug ${isActive ? "text-blue-900 dark:text-blue-300" : "text-slate-700 dark:text-slate-200"}`}>
                                         {lesson.title}
                                       </p>
-                                      {lesson.duration && <p className="text-[12px] font-medium text-slate-400 mt-0.5">{lesson.duration}</p>}
+                                      {lesson.duration && <p className="text-[12px] font-medium text-slate-400 dark:text-slate-500 mt-0.5">{lesson.duration}</p>}
                                     </div>
                                   </button>
 
@@ -514,9 +514,9 @@ const CoursePlayer = () => {
                                       disabled={quizLocked}
                                       onClick={() => !quizLocked && setQuizModalOpen(true) & setOpenQuizLessonIdx(flatIdx)}
                                       className={`w-full text-left px-3 py-2.5 flex items-center justify-between rounded-lg border text-[13px] font-bold transition-all duration-200
-                                        ${quizLocked ? "bg-slate-50 border-slate-100 text-slate-400 cursor-not-allowed" : "bg-yellow-50 hover:bg-yellow-100 border-yellow-200 text-yellow-800 shadow-sm"}
-                                        ${quizPassed ? "!bg-emerald-50 !border-emerald-200 !text-emerald-800" : ""}
-                                        ${quizResult && !quizPassed ? "!bg-red-50 !border-red-200 !text-red-800" : ""}
+                                        ${quizLocked ? "bg-slate-50 dark:bg-navy-900 border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed" : "bg-yellow-50 dark:bg-amber-500/15 hover:bg-yellow-100 dark:hover:bg-amber-500/25 border-yellow-200 dark:border-amber-500/30 text-yellow-800 dark:text-amber-300 shadow-sm"}
+                                        ${quizPassed ? "!bg-emerald-50 dark:!bg-emerald-500/15 !border-emerald-200 dark:!border-emerald-500/30 !text-emerald-800 dark:!text-emerald-300" : ""}
+                                        ${quizResult && !quizPassed ? "!bg-red-50 dark:!bg-red-500/15 !border-red-200 dark:!border-red-500/30 !text-red-800 dark:!text-red-300" : ""}
                                       `}
                                     >
                                       <div className="flex items-center gap-2">
@@ -545,22 +545,22 @@ const CoursePlayer = () => {
               {/* AI Interview — shown below all lessons */}
               {aiInterviewEnabled && (
                 <div className="mt-4 p-3">
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-3">AI Interview</p>
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-900 p-4">
+                    <p className="text-[11px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-3">AI Interview</p>
                     {loadingInterviewStatus ? (
-                      <div className="flex items-center justify-center p-2 text-sm font-semibold text-slate-500">Checking status...</div>
+                      <div className="flex items-center justify-center p-2 text-sm font-semibold text-slate-500 dark:text-slate-400">Checking status...</div>
                     ) : interviewStatus === "completed" || interviewStatus === "terminated" ? (
                       sessionData?.hasReport ? (
-                        <button onClick={() => navigate(`/ai-interview-analysis/${reportId || sessionData?._id}`)} className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-950 text-white text-sm font-bold rounded-xl hover:bg-blue-900 shadow-md transition-all hover:-translate-y-0.5">
+                        <button onClick={() => navigate(`/ai-interview-analysis/${reportId || sessionData?._id}`)} className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-950 dark:bg-blue-600 text-white text-sm font-bold rounded-xl hover:bg-blue-900 dark:hover:bg-blue-500 shadow-md transition-all hover:-translate-y-0.5">
                           <Sparkles size={16}/> View AI Report
                         </button>
                       ) : interviewStatus === "analyzing-timeout" ? (
-                        <button onClick={() => window.location.reload()} className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-50 border border-red-200 text-red-600 text-sm font-bold rounded-xl hover:bg-red-100 transition-all">
+                        <button onClick={() => window.location.reload()} className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-400 text-sm font-bold rounded-xl hover:bg-red-100 dark:hover:bg-red-500/25 transition-all">
                           <AlertCircle size={16}/> Retry Analysis
                         </button>
                       ) : (
-                        <button disabled className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-yellow-50 border border-yellow-200 text-yellow-700 text-sm font-bold rounded-xl opacity-70 cursor-wait">
-                          <div className="w-4 h-4 border-2 border-yellow-600 border-t-transparent rounded-full animate-spin"/> Analyzing...
+                        <button disabled className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-yellow-50 dark:bg-amber-500/15 border border-yellow-200 dark:border-amber-500/30 text-yellow-700 dark:text-amber-300 text-sm font-bold rounded-xl opacity-70 cursor-wait">
+                          <div className="w-4 h-4 border-2 border-yellow-600 dark:border-amber-400 border-t-transparent rounded-full animate-spin"/> Analyzing...
                         </button>
                       )
                     ) : (
@@ -568,7 +568,7 @@ const CoursePlayer = () => {
                         onClick={() => allLessonsCompleted && navigate(`/ai-interview-instructions?courseId=${courseId}`)}
                         disabled={!allLessonsCompleted}
                         className={`w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 shadow-sm
-                          ${allLessonsCompleted ? "bg-blue-600 text-white hover:bg-blue-700 hover:-translate-y-0.5" : "bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-300/50"}
+                          ${allLessonsCompleted ? "bg-blue-600 text-white hover:bg-blue-700 hover:-translate-y-0.5" : "bg-slate-200 dark:bg-navy-800 text-slate-400 dark:text-slate-500 cursor-not-allowed border border-slate-300/50 dark:border-slate-700/50"}
                         `}
                       >
                         <Video size={16}/> Start AI Interview
@@ -586,11 +586,11 @@ const CoursePlayer = () => {
         </div>
 
         {/* ─── MAIN PLAYER AREA ─── */}
-        <div className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#F8F9FA] relative">
+        <div className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#F8F9FA] dark:bg-navy-950 relative transition-colors duration-200">
           
           {/* Mobile Menu Bar */}
-          <div className="lg:hidden bg-white border-b border-slate-200 p-4 sticky top-0 z-30 flex items-center shadow-sm">
-            <button onClick={() => setSidebarOpen(true)} className="flex items-center gap-2 text-slate-600 font-bold text-sm bg-slate-100 px-3 py-1.5 rounded-lg">
+          <div className="lg:hidden bg-white dark:bg-navy-850 border-b border-slate-200 dark:border-slate-800 p-4 sticky top-0 z-30 flex items-center shadow-sm">
+            <button onClick={() => setSidebarOpen(true)} className="flex items-center gap-2 text-slate-600 dark:text-slate-200 font-bold text-sm bg-slate-100 dark:bg-navy-800 px-3 py-1.5 rounded-lg">
               <Menu size={16} /> Course Contents
             </button>
           </div>
@@ -599,12 +599,12 @@ const CoursePlayer = () => {
             
             {/* Player Header */}
             <div className="mb-4">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2">
                 {currentItemObj.week && <span>Week {currentItemObj.weekIdx + 1}</span>}
                 {currentItemObj.mod && <span>• Module {currentItemObj.modIdx + 1}</span>}
                 {currentItemObj.type === "video" ? <span>• Lesson</span> : currentItemObj.type === "pdf" ? <span>• Reading</span> : ""}
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-blue-950 leading-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold text-blue-950 dark:text-slate-100 leading-tight">
                 {currentItemObj.title}
               </h1>
             </div>
@@ -629,7 +629,7 @@ const CoursePlayer = () => {
                   onStateChange={handleStateChange}
                 />
               ) : (
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-500 bg-slate-100">
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-navy-900">
                   <Video size={48} className="mb-4 opacity-20"/>
                   <p className="font-semibold">Media not available</p>
                 </div>
@@ -637,35 +637,35 @@ const CoursePlayer = () => {
             </div>
 
             {/* Player Controls Bar */}
-            <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+            <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-navy-850 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm">
               <button
                 onClick={handleMarkAsCompleted}
                 disabled={isCompleted}
                 className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold transition-all duration-200 shadow-sm
-                  ${isCompleted ? "bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-not-allowed" : "bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md hover:-translate-y-0.5"}
+                  ${isCompleted ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 cursor-not-allowed" : "bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md hover:-translate-y-0.5"}
                 `}
               >
                 <CheckCircle size={18} /> {isCompleted ? "Completed" : "Mark as Completed"}
               </button>
               
               <div className="flex items-center gap-3 w-full sm:w-auto">
-                <button onClick={goPrev} disabled={currentFlatIdx === 0} className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-4 py-3 rounded-xl bg-slate-100 text-slate-600 font-bold hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                <button onClick={goPrev} disabled={currentFlatIdx === 0} className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-4 py-3 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-200 font-bold hover:bg-slate-200 dark:hover:bg-navy-750 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
                   <ChevronLeft size={16}/> Prev
                 </button>
-                <button onClick={goNext} disabled={currentFlatIdx === flatItems.length - 1} className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-4 py-3 rounded-xl bg-slate-100 text-slate-600 font-bold hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                <button onClick={goNext} disabled={currentFlatIdx === flatItems.length - 1} className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-4 py-3 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-200 font-bold hover:bg-slate-200 dark:hover:bg-navy-750 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
                   Next <ChevronRight size={16}/>
                 </button>
               </div>
             </div>
 
             {/* Content Tabs (Transcript, Notes, Materials) */}
-            <div className="mt-8 bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
-              <div className="flex border-b border-slate-100 overflow-x-auto hide-scrollbar bg-slate-50/50">
+            <div className="mt-8 bg-white dark:bg-navy-850 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm overflow-hidden">
+              <div className="flex border-b border-slate-100 dark:border-slate-800 overflow-x-auto hide-scrollbar bg-slate-50/50 dark:bg-navy-900/70">
                 {TABS.map((tab) => (
                   <button
                     key={tab.key}
                     className={`flex-1 sm:flex-none px-6 py-4 font-bold text-sm transition-colors whitespace-nowrap border-b-2
-                      ${activeTab === tab.key ? "text-blue-700 border-blue-600 bg-white" : "text-slate-500 border-transparent hover:text-slate-800 hover:bg-slate-100/50"}
+                      ${activeTab === tab.key ? "text-blue-700 dark:text-blue-400 border-blue-600 dark:border-blue-500 bg-white dark:bg-navy-850" : "text-slate-500 dark:text-slate-400 border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-navy-800/60"}
                     `}
                     onClick={() => setActiveTab(tab.key)}
                   >
@@ -674,7 +674,7 @@ const CoursePlayer = () => {
                 ))}
               </div>
 
-              <div className="p-0 bg-white min-h-[300px]">
+              <div className="p-0 bg-white dark:bg-navy-850 min-h-[300px]">
                 
                 {/* Transcript Tab */}
                 {activeTab === "transcript" && (
@@ -708,14 +708,14 @@ const CoursePlayer = () => {
                                 key={idx} ref={(el) => (transcriptRefs.current[idx] = el)}
                                 onClick={() => player && player.seekTo(seg.start, true)}
                                 className={`group flex gap-4 px-4 py-3 rounded-xl cursor-pointer transition-all duration-200 border border-transparent
-                                  ${idx === activeTranscriptIdx ? "bg-blue-50 border-blue-100 shadow-sm" : "hover:bg-slate-50"}
+                                  ${idx === activeTranscriptIdx ? "bg-blue-50 dark:bg-blue-500/15 border-blue-100 dark:border-blue-500/30 shadow-sm" : "hover:bg-slate-50 dark:hover:bg-navy-800"}
                                 `}
                               >
-                                <span className={`w-12 flex-shrink-0 text-xs font-bold pt-0.5 select-none ${idx === activeTranscriptIdx ? "text-blue-600" : "text-slate-400 group-hover:text-slate-500"}`}>
+                                <span className={`w-12 flex-shrink-0 text-xs font-bold pt-0.5 select-none ${idx === activeTranscriptIdx ? "text-blue-600 dark:text-blue-400" : "text-slate-400 group-hover:text-slate-500 dark:group-hover:text-slate-300"}`}>
                                   {Math.floor(seg.start / 60).toString().padStart(2, "0")}:{Math.floor(seg.start % 60).toString().padStart(2, "0")}
                                 </span>
                                 <p
-                                  className={`flex-1 text-[15px] leading-relaxed note-selectable ${idx === activeTranscriptIdx ? "text-blue-950 font-medium" : "text-slate-600"}`}
+                                  className={`flex-1 text-[15px] leading-relaxed note-selectable ${idx === activeTranscriptIdx ? "text-blue-950 dark:text-slate-100 font-medium" : "text-slate-600 dark:text-slate-300"}`}
                                   data-index={idx}
                                   style={{ userSelect: "text" }}
                                   onMouseUp={(e) => handleTextSelection(seg, idx, e)}
@@ -743,27 +743,27 @@ const CoursePlayer = () => {
                     ) : (
                       <div className="space-y-4">
                         {notes.filter((n) => n.lessonTitle === currentLessonData.title).map((note) => (
-                          <div key={note._id} className="p-5 border border-yellow-200/60 rounded-xl bg-yellow-50/50 shadow-sm">
+                          <div key={note._id} className="p-5 border border-yellow-200/60 dark:border-amber-500/25 rounded-xl bg-yellow-50/50 dark:bg-amber-500/10 shadow-sm">
                             <div className="flex justify-between items-start mb-3">
-                              <div className="font-bold text-yellow-800 flex items-center gap-2">
+                              <div className="font-bold text-yellow-800 dark:text-amber-300 flex items-center gap-2">
                                 <FileText size={14}/> {note.lessonTitle}
                               </div>
                               <div className="flex gap-1.5">
-                                <button onClick={() => handleEditNote(note._id, note.noteContent)} className="p-1.5 bg-white border border-slate-200 rounded-md text-slate-500 hover:text-blue-600 hover:border-blue-200 transition-colors shadow-sm"><Pencil size={14} /></button>
-                                <button onClick={() => handleDeleteNote(note._id)} className="p-1.5 bg-white border border-slate-200 rounded-md text-slate-500 hover:text-red-600 hover:border-red-200 transition-colors shadow-sm"><Trash2 size={14} /></button>
+                                <button onClick={() => handleEditNote(note._id, note.noteContent)} className="p-1.5 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 rounded-md text-slate-500 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 transition-colors shadow-sm"><Pencil size={14} /></button>
+                                <button onClick={() => handleDeleteNote(note._id)} className="p-1.5 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 rounded-md text-slate-500 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 transition-colors shadow-sm"><Trash2 size={14} /></button>
                               </div>
                             </div>
                             
                             {editingNoteId === note._id ? (
                               <div className="mt-2">
-                                <textarea className="w-full p-3 border border-blue-200 rounded-xl bg-white text-sm focus:ring-2 ring-blue-500/20 outline-none" value={editContent} onChange={(e) => setEditContent(e.target.value)} rows={3} />
+                                <textarea className="w-full p-3 border border-blue-200 dark:border-slate-700 rounded-xl bg-white dark:bg-navy-900 text-slate-800 dark:text-slate-100 text-sm focus:ring-2 ring-blue-500/20 outline-none" value={editContent} onChange={(e) => setEditContent(e.target.value)} rows={3} />
                                 <div className="flex gap-2 mt-3">
                                   <button className="bg-blue-600 text-white font-bold text-xs px-4 py-2 rounded-lg hover:bg-blue-700" onClick={() => handleSaveEdit(note._id)}>Save Changes</button>
-                                  <button className="bg-slate-200 text-slate-700 font-bold text-xs px-4 py-2 rounded-lg hover:bg-slate-300" onClick={() => setEditingNoteId(null)}>Cancel</button>
+                                  <button className="bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-200 font-bold text-xs px-4 py-2 rounded-lg hover:bg-slate-300 dark:hover:bg-navy-750" onClick={() => setEditingNoteId(null)}>Cancel</button>
                                 </div>
                               </div>
                             ) : (
-                              <p className="text-slate-700 text-sm leading-relaxed">{note.noteContent}</p>
+                              <p className="text-slate-700 dark:text-slate-200 text-sm leading-relaxed">{note.noteContent}</p>
                             )}
                           </div>
                         ))}
@@ -790,11 +790,11 @@ const CoursePlayer = () => {
                                 <button
                                   key={pdfIdx}
                                   onClick={() => handleOpenPdf(flatItems.findIndex((item) => item.type === "pdf" && item.pdfUrl === pdf.pdfUrl), pdf.pdfUrl, pdf.pdfName)}
-                                  className="flex items-start gap-3 p-4 border border-slate-200/80 rounded-xl hover:border-blue-300 hover:shadow-md hover:bg-blue-50/30 transition-all text-left group bg-white"
+                                  className="flex items-start gap-3 p-4 border border-slate-200/80 dark:border-slate-700/70 rounded-xl hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-md hover:bg-blue-50/30 dark:hover:bg-navy-800 transition-all text-left group bg-white dark:bg-navy-900/70"
                                 >
-                                  <div className="p-2 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors"><FileText size={18} /></div>
+                                  <div className="p-2 bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors"><FileText size={18} /></div>
                                   <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-bold text-slate-800 group-hover:text-blue-700 truncate">{pdf.pdfName}</p>
+                                    <p className="text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-400 truncate">{pdf.pdfName}</p>
                                     {pdf.lessonTitle && <p className="text-xs text-slate-400 mt-0.5 truncate">From: {pdf.lessonTitle}</p>}
                                   </div>
                                 </button>

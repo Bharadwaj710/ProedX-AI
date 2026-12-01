@@ -82,9 +82,9 @@ const Student = () => {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-lg shadow border bg-white">
-        <table className="min-w-full table-auto text-sm text-gray-700">
-          <thead className="bg-gray-100">
+      <div className="overflow-x-auto rounded-xl shadow border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-850">
+        <table className="min-w-full table-auto text-sm text-gray-700 dark:text-slate-300">
+          <thead className="bg-gray-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300">
             <tr>
               <th className="p-3 text-left font-semibold">Name</th>
               <th className="p-3 text-left font-semibold">Email</th>
@@ -96,13 +96,13 @@ const Student = () => {
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan="5" className="text-center text-gray-400 p-6">
+                <td colSpan="5" className="text-center text-gray-400 dark:text-slate-500 p-6">
                   No students found
                 </td>
               </tr>
             ) : (
               filtered.map((s) => (
-                <tr key={s._id} className="hover:bg-gray-50 border-t">
+                <tr key={s._id} className="hover:bg-gray-50 dark:hover:bg-navy-800/60 border-t border-slate-200 dark:border-slate-800">
                   <td className="p-3 font-medium">{s.name}</td>
                   <td className="p-3">{s.email}</td>
                   <td className="p-3">{s.college || "Not updated"}</td>
@@ -152,18 +152,18 @@ const Student = () => {
       </div>
 
       {selectedStudent && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center px-4">
-          <div className="bg-white rounded-xl p-6 shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-y-auto relative">
+        <div className="fixed inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center px-4">
+          <div className="bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-700/60 text-slate-900 dark:text-slate-100 rounded-xl p-6 shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-y-auto relative">
             <button
               onClick={() => setSelectedStudent(null)}
-              className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-gray-700"
+              className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-gray-700 dark:hover:text-slate-200"
             >
               &times;
             </button>
-            <h3 className="text-2xl font-bold mb-4 text-blue-700">
+            <h3 className="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400">
               Student Details
             </h3>
-            <div className="space-y-2 text-sm text-gray-700">
+            <div className="space-y-2 text-sm text-gray-700 dark:text-slate-300">
               <p>
                 <strong>Name:</strong> {selectedStudent.name}
               </p>
@@ -193,7 +193,7 @@ const Student = () => {
               </p>
             </div>
             <div className="mt-6">
-              <h4 className="text-lg font-semibold mb-3 text-gray-800">
+              <h4 className="text-lg font-semibold mb-3 text-gray-800 dark:text-slate-100">
                 Enrolled Courses
               </h4>
               {selectedStudent.course?.length > 0 ? (
@@ -202,10 +202,10 @@ const Student = () => {
                     selectedStudent.courseProgressMap?.[course._id] || 0;
                   return (
                     <div key={course._id} className="mb-4">
-                      <div className="font-semibold text-gray-800 mb-1">
+                      <div className="font-semibold text-gray-800 dark:text-slate-200 mb-1">
                         {course.title}
                       </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="w-full bg-gray-200 dark:bg-navy-900 rounded-full h-2">
                         <div
                           className={`h-2 rounded-full ${getProgressColor(
                             progress
@@ -213,14 +213,14 @@ const Student = () => {
                           style={{ width: `${progress}%` }}
                         ></div>
                       </div>
-                      <div className="text-xs text-right text-gray-500 mt-1">
+                      <div className="text-xs text-right text-gray-500 dark:text-slate-400 mt-1">
                         {progress}% completed
                       </div>
                     </div>
                   );
                 })
               ) : (
-                <p className="text-gray-500">No courses enrolled.</p>
+                <p className="text-gray-500 dark:text-slate-400">No courses enrolled.</p>
               )}
             </div>
           </div>

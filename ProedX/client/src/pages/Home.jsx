@@ -16,21 +16,21 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white dark:bg-navy-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
       <Hero handleNavigation={handleNavigation} />
-      <div className="border-t border-slate-200">
+      <div className="border-t border-slate-200 dark:border-slate-800/80">
         <Features />
       </div>
-      <div className="border-t border-slate-200">
+      <div className="border-t border-slate-200 dark:border-slate-800/80">
         <HowItWorks />
       </div>
-      <div className="border-t border-slate-200">
+      <div className="border-t border-slate-200 dark:border-slate-800/80">
         <Showcase />
       </div>
-      <div className="border-t border-slate-200">
+      <div className="border-t border-slate-200 dark:border-slate-800/80">
         <AITechnology />
       </div>
-      <div className="border-t border-slate-200">
+      <div className="border-t border-slate-200 dark:border-slate-800/80">
         <CTA handleNavigation={handleNavigation} />
       </div>
       <Footer />

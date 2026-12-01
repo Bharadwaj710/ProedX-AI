@@ -6,6 +6,8 @@ import apiClient from "../../api/apiClient";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { GoogleLogin } from "@react-oauth/google";
+import { useTheme } from "../../context/ThemeContext";
+import ThemeToggle from "../../components/ThemeToggle";
 
 const EASE = [0.32, 0.72, 0, 1];
 
@@ -123,8 +125,8 @@ function RegisterIllustration() {
   );
 }
 
-const INPUT = "w-full px-4 py-3 text-[14px] text-slate-800 placeholder:text-slate-400 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-all duration-150 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";
-const LABEL = "block text-[13px] font-medium text-slate-700 mb-1.5";
+const INPUT = "w-full px-4 py-3 text-[14px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 dark:focus:border-blue-500 transition-all duration-150 disabled:cursor-not-allowed disabled:bg-slate-50 dark:disabled:bg-navy-900 disabled:text-slate-500";
+const LABEL = "block text-[13px] font-medium text-slate-700 dark:text-slate-300 mb-1.5";
 
 const Register = () => {
   const [formData, setFormData] = useState({ name: "", email: "", password: "", confirmPassword: "", role: "student" });
@@ -134,6 +136,7 @@ const Register = () => {
   const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
   const submitLockRef = useRef(false);
   const navigate = useNavigate();
+  const { isDark } = useTheme();
 
   const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{4,}$/;
 
@@ -204,27 +207,33 @@ const Register = () => {
 
   return (
     <div className="min-h-screen w-full flex overflow-hidden">
-      <ToastContainer position="top-right" autoClose={3000} theme="light" />
+      <ToastContainer position="top-right" autoClose={3000} theme={isDark ? "dark" : "light"} />
       <div className="hidden lg:block" style={{ width: "38%", minWidth: 380, flexShrink: 0 }}>
         <RegisterIllustration />
       </div>
-      <div className="flex-1 min-h-screen bg-white flex flex-col overflow-y-auto">
+      <div className="flex-1 min-h-screen bg-white dark:bg-navy-950 flex flex-col overflow-y-auto relative transition-colors duration-200">
+        <div className="flex items-center justify-between lg:justify-end px-6 pt-5">
+          <Link to="/" className="lg:hidden text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            Proedx<span className="text-blue-600 dark:text-blue-500">.</span>
+          </Link>
+          <ThemeToggle />
+        </div>
         <div className="flex-1 flex items-center justify-center px-6 py-8">
           <motion.div className="w-full max-w-[480px]" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}>
             <div className="mb-7">
-              <h1 className="text-[26px] font-semibold text-slate-900 tracking-tight leading-snug">Create your account</h1>
-              <p className="mt-1.5 text-[13.5px] text-slate-500">Already have an account? <Link to="/login" className="text-blue-600 hover:text-blue-700 font-medium transition-colors">Sign in</Link></p>
+              <h1 className="text-[26px] font-semibold text-slate-900 dark:text-slate-100 tracking-tight leading-snug">Create your account</h1>
+              <p className="mt-1.5 text-[13.5px] text-slate-500 dark:text-slate-400">Already have an account? <Link to="/login" className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium transition-colors">Sign in</Link></p>
             </div>
             <div className="mb-4">
-              <GoogleLogin onSuccess={handleGoogleSignup} onError={() => console.log("Google Signup Failed")} width="480" shape="rectangular" theme="outline" text="signup_with" size="large" />
-              {isGoogleSubmitting && <p className="mt-2 text-center text-[12px] font-medium text-slate-500">Creating account with Google...</p>}
+              <GoogleLogin onSuccess={handleGoogleSignup} onError={() => console.log("Google Signup Failed")} width="480" shape="rectangular" theme={isDark ? "filled_black" : "outline"} text="signup_with" size="large" />
+              {isGoogleSubmitting && <p className="mt-2 text-center text-[12px] font-medium text-slate-500 dark:text-slate-400">Creating account with Google...</p>}
             </div>
-            <div className="flex items-center gap-3 mb-5"><div className="flex-1 h-px bg-slate-200" /><span className="text-[11.5px] text-slate-400 tracking-widest uppercase">or with email</span><div className="flex-1 h-px bg-slate-200" /></div>
+            <div className="flex items-center gap-3 mb-5"><div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" /><span className="text-[11.5px] text-slate-400 dark:text-slate-500 tracking-widest uppercase">or with email</span><div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" /></div>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div><label htmlFor="name" className={LABEL}>Full name</label><input id="name" name="name" type="text" required placeholder="Arjun Kumar" value={formData.name} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} /></div>
               <div><label htmlFor="email" className={LABEL}>Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com" value={formData.email} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} /></div>
-              <div><label htmlFor="password" className={LABEL}>Password</label><input id="password" name="password" type="password" required placeholder="Create a strong password" value={formData.password} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} />{passwordError && <p className="text-[11.5px] text-red-500 mt-1.5 leading-snug">{passwordError}</p>}</div>
-              <div><label htmlFor="confirmPassword" className={LABEL}>Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" required placeholder="Re-enter password" value={formData.confirmPassword} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} />{confirmError && <p className="text-[11.5px] text-red-500 mt-1.5">{confirmError}</p>}</div>
+              <div><label htmlFor="password" className={LABEL}>Password</label><input id="password" name="password" type="password" required placeholder="Create a strong password" value={formData.password} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} />{passwordError && <p className="text-[11.5px] text-red-500 dark:text-red-400 mt-1.5 leading-snug">{passwordError}</p>}</div>
+              <div><label htmlFor="confirmPassword" className={LABEL}>Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" required placeholder="Re-enter password" value={formData.confirmPassword} onChange={handleChange} disabled={isSubmitting || isGoogleSubmitting} className={INPUT} />{confirmError && <p className="text-[11.5px] text-red-500 dark:text-red-400 mt-1.5">{confirmError}</p>}</div>
               <button type="submit" disabled={isSubmitting || isGoogleSubmitting} className={`w-full py-3 mt-1 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 text-white text-[14px] font-medium tracking-wide shadow-sm transition-all duration-150 flex items-center justify-center gap-2 ${isSubmitting || isGoogleSubmitting ? "opacity-75 cursor-not-allowed" : "hover:brightness-105 hover:shadow-md hover:shadow-blue-500/20"}`}>
                 {isSubmitting ? (
                   <>
@@ -236,7 +245,7 @@ const Register = () => {
                 )}
               </button>
             </form>
-            <p className="mt-5 text-[11.5px] text-slate-400 leading-relaxed text-center">By creating an account, you agree to our <a href="/terms" className="underline underline-offset-2 hover:text-slate-600 transition-colors">Terms of Service</a> and <a href="/privacy" className="underline underline-offset-2 hover:text-slate-600 transition-colors">Privacy Policy</a>.</p>
+            <p className="mt-5 text-[11.5px] text-slate-400 dark:text-slate-500 leading-relaxed text-center">By creating an account, you agree to our <a href="/terms" className="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">Terms of Service</a> and <a href="/privacy" className="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">Privacy Policy</a>.</p>
           </motion.div>
         </div>
       </div>

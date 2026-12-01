@@ -193,12 +193,12 @@ const QuizSection = ({
     : 0;
 
   if (loading || !initialAttemptLoaded) {
-    return <div className="p-4 text-center text-gray-500">Loading quiz...</div>;
+    return <div className="p-4 text-center text-gray-500 dark:text-slate-400">Loading quiz...</div>;
   }
 
   if (!quiz || !Array.isArray(quiz.questions) || quiz.questions.length === 0) {
     return (
-      <div className="p-4 text-center text-gray-500">
+      <div className="p-4 text-center text-gray-500 dark:text-slate-400">
         No quiz for this lesson.
       </div>
     );
@@ -206,7 +206,7 @@ const QuizSection = ({
 
   if (disabled) {
     return (
-      <div className="p-6 bg-white shadow rounded-xl text-gray-400 flex items-center justify-center min-h-[70vh]">
+      <div className="p-6 bg-white dark:bg-navy-850 border border-transparent dark:border-slate-800 shadow rounded-xl text-gray-400 dark:text-slate-400 flex items-center justify-center min-h-[70vh]">
         <Lock className="w-6 h-6 mr-2" />
         <span>Quiz is locked. Complete the lesson first.</span>
       </div>
@@ -219,18 +219,18 @@ const QuizSection = ({
     const lessonIdStr = typeof lessonId === "string" ? lessonId : lessonId?._id;
 
     return (
-      <div className="p-10 bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative">
+      <div className="p-10 bg-white dark:bg-navy-850 border border-transparent dark:border-slate-700/60 text-slate-900 dark:text-slate-100 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative">
         {/* Close button at top right */}
         <button
-          className="absolute top-4 right-6 text-xs text-gray-400 hover:text-blue-600 z-10"
+          className="absolute top-4 right-6 text-xs text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 z-10"
           onClick={onClose}
         >
           Close
         </button>
-        <div className="text-2xl font-bold text-blue-700 mb-4">Quiz Result</div>
+        <div className="text-2xl font-bold text-blue-700 dark:text-blue-400 mb-4">Quiz Result</div>
 
         {result.error ? (
-          <div className="text-red-600 text-lg">{result.error}</div>
+          <div className="text-red-600 dark:text-red-400 text-lg">{result.error}</div>
         ) : (
           <>
             <div className="text-xl mb-4">
@@ -238,8 +238,8 @@ const QuizSection = ({
               <span
                 className={
                   result.totalScore >= 60
-                    ? "text-green-600 font-bold"
-                    : "text-red-600 font-bold"
+                    ? "text-green-600 dark:text-emerald-400 font-bold"
+                    : "text-red-600 dark:text-red-400 font-bold"
                 }
               >
                 {result.totalScore}%
@@ -250,28 +250,28 @@ const QuizSection = ({
               {quiz.questions.map((q, idx) => (
                 <li
                   key={idx}
-                  className="mb-4 border border-gray-200 rounded-lg p-4 bg-gray-50"
+                  className="mb-4 border border-gray-200 dark:border-slate-800 rounded-lg p-4 bg-gray-50 dark:bg-navy-900/80"
                 >
-                  <div className="font-semibold mb-1">
+                  <div className="font-semibold mb-1 dark:text-slate-100">
                     {idx + 1}. {q.question}
                   </div>
                   <div className="flex items-center gap-2 mb-1">
                     {result.feedback?.[idx] === "Correct" ? (
-                      <CheckCircle className="w-5 h-5 text-green-500" />
+                      <CheckCircle className="w-5 h-5 text-green-500 dark:text-emerald-400" />
                     ) : (
-                      <span className="text-red-500 font-bold text-lg">✗</span>
+                      <span className="text-red-500 dark:text-red-400 font-bold text-lg">✗</span>
                     )}
                     <span
                       className={
                         result.feedback?.[idx] === "Correct"
-                          ? "text-green-700"
-                          : "text-red-700"
+                          ? "text-green-700 dark:text-emerald-300"
+                          : "text-red-700 dark:text-red-300"
                       }
                     >
                       {result.feedback?.[idx]}
                     </span>
                   </div>
-                  <div className="text-xs text-gray-500 mt-1">
+                  <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">
                     Your answer:{" "}
                     <span className="font-mono">
                       {result.answers?.[idx] || <i>Blank</i>}
@@ -279,7 +279,7 @@ const QuizSection = ({
                   </div>
                   {/* Show correct answer from q.answer or q.correctAnswer for compatibility */}
                   {(q.answer || q.correctAnswer) && (
-                    <div className="text-xs text-green-700 mt-1">
+                    <div className="text-xs text-green-700 dark:text-emerald-400 mt-1">
                       Correct answer:{" "}
                       <span className="font-mono">
                         {q.answer || q.correctAnswer}
@@ -287,7 +287,7 @@ const QuizSection = ({
                     </div>
                   )}
                   {q.explanation && (
-                    <div className="text-xs text-blue-700 mt-1">
+                    <div className="text-xs text-blue-700 dark:text-blue-400 mt-1">
                       Explanation: {q.explanation}
                     </div>
                   )}
@@ -299,10 +299,10 @@ const QuizSection = ({
             <div
               className={`text-base font-semibold px-4 py-3 rounded-lg mb-6 ${
                 result.totalScore >= 60
-                  ? "bg-green-100 text-green-800"
+                  ? "bg-green-100 text-green-800 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border dark:border-emerald-500/25"
                   : result.totalScore < 30
-                  ? "bg-red-100 text-red-800"
-                  : "bg-yellow-100 text-yellow-800"
+                  ? "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300 dark:border dark:border-red-500/25"
+                  : "bg-yellow-100 text-yellow-800 dark:bg-amber-500/15 dark:text-amber-300 dark:border dark:border-amber-500/25"
               }`}
             >
               {result.totalScore >= 60
@@ -347,40 +347,40 @@ const QuizSection = ({
 
   // 🔹 Quiz questions view
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
-      <div className="p-10 bg-white rounded-2xl shadow-2xl w-full max-w-5xl min-h-[80vh] flex flex-col justify-between relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+      <div className="p-10 bg-white dark:bg-navy-850 border border-transparent dark:border-slate-700/60 text-slate-900 dark:text-slate-100 rounded-2xl shadow-2xl w-full max-w-5xl min-h-[80vh] flex flex-col justify-between relative">
         {showHeader && (
-          <div className="text-2xl font-bold mb-6 text-blue-700 flex justify-between items-center">
+          <div className="text-2xl font-bold mb-6 text-blue-700 dark:text-blue-400 flex justify-between items-center">
             <span>Quiz</span>
-            <span className="text-sm font-mono text-red-500">
+            <span className="text-sm font-mono text-red-500 dark:text-red-400">
               Time left: {Math.floor(timeLeft / 60)}:
               {(timeLeft % 60).toString().padStart(2, "0")}
             </span>
           </div>
         )}
         <div className="mb-4">
-          <div className="flex justify-between mb-2 text-sm text-gray-500 font-mono">
+          <div className="flex justify-between mb-2 text-sm text-gray-500 dark:text-slate-400 font-mono">
             <span>
               Question {currentIdx + 1} of {quiz.questions.length}
             </span>
             <span>{progressPercent}%</span>
           </div>
-          <div className="h-2 rounded bg-gray-200 mb-4 overflow-hidden">
+          <div className="h-2 rounded bg-gray-200 dark:bg-navy-900 mb-4 overflow-hidden">
             <div
-              className="h-2 bg-blue-600 transition-all"
+              className="h-2 bg-blue-600 dark:bg-blue-500 transition-all"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
-          <div className="mb-3 text-lg font-semibold">{q.question}</div>
+          <div className="mb-3 text-lg font-semibold dark:text-slate-100">{q.question}</div>
           {q.type === "mcq" ? (
             <div className="flex flex-col gap-3 mb-6">
               {q.options.map((opt, idx) => (
                 <label
                   key={idx}
-                  className={`flex items-center gap-3 px-3 py-2 rounded-lg border cursor-pointer ${
+                  className={`flex items-center gap-3 px-3 py-2 rounded-lg border cursor-pointer transition-colors ${
                     answers[currentIdx]?.answer === opt
-                      ? "border-blue-500 bg-blue-50"
-                      : "border-gray-200 hover:bg-gray-50"
+                      ? "border-blue-500 bg-blue-50 dark:bg-blue-500/15 dark:text-blue-200"
+                      : "border-gray-200 dark:border-slate-700/70 hover:bg-gray-50 dark:hover:bg-navy-800"
                   }`}
                 >
                   <input
@@ -398,7 +398,7 @@ const QuizSection = ({
             </div>
           ) : q.type === "fill" ? (
             <input
-              className="w-full p-3 mb-6 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 mb-6 border border-gray-200 dark:border-slate-700/70 bg-white dark:bg-navy-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={answers[currentIdx]?.answer || ""}
               onChange={(e) => handleChange(e.target.value)}
               disabled={submitting}
@@ -408,7 +408,7 @@ const QuizSection = ({
           ) : (
             <textarea
               rows={4}
-              className="w-full p-3 mb-6 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              className="w-full p-3 mb-6 border border-gray-200 dark:border-slate-700/70 bg-white dark:bg-navy-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
               value={answers[currentIdx]?.answer || ""}
               onChange={(e) => handleChange(e.target.value)}
               disabled={submitting}
@@ -422,7 +422,7 @@ const QuizSection = ({
           <button
             onClick={handlePrev}
             disabled={currentIdx === 0}
-            className="px-5 py-2 rounded-lg bg-gray-200 text-gray-700 font-semibold hover:bg-gray-300 disabled:opacity-50"
+            className="px-5 py-2 rounded-lg bg-gray-200 dark:bg-navy-800 text-gray-700 dark:text-slate-200 font-semibold hover:bg-gray-300 dark:hover:bg-navy-750 disabled:opacity-50"
           >
             Previous
           </button>

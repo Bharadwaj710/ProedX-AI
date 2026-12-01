@@ -18,7 +18,7 @@ const CourseCatalogGraphic = () => {
   const courses = [
     {
       badge: "HIGHLY RECOMMENDED",
-      badgeCls: "text-emerald-700 bg-emerald-50 border-emerald-200",
+      badgeCls: "text-emerald-700 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-500/15 dark:border-emerald-500/25",
       accentCls: "from-emerald-400 to-teal-400",
       title: "AWS Basics for Cloud Engineers",
       subtitle: "Quick-start for AWS core services.",
@@ -27,7 +27,7 @@ const CourseCatalogGraphic = () => {
     },
     {
       badge: "RECOMMENDED",
-      badgeCls: "text-amber-700 bg-amber-50 border-amber-200",
+      badgeCls: "text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-500/15 dark:border-amber-500/25",
       accentCls: "from-amber-400 to-orange-400",
       title: "CSS Intermediate Course",
       subtitle: "Flexbox, Grid & advanced CSS.",
@@ -37,9 +37,9 @@ const CourseCatalogGraphic = () => {
   ];
 
   return (
-    <div className="relative w-full h-full bg-[#f8fafc] flex items-center justify-center p-3 md:p-5 overflow-hidden">
-      <div className="absolute top-0 right-0 w-48 h-48 rounded-full bg-blue-100/40 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-32 h-32 rounded-full bg-violet-100/30 blur-3xl pointer-events-none" />
+    <div className="relative w-full h-full bg-[#f8fafc] dark:bg-navy-950 flex items-center justify-center p-3 md:p-5 overflow-hidden transition-colors duration-200">
+      <div className="absolute top-0 right-0 w-48 h-48 rounded-full bg-blue-100/40 dark:bg-blue-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-32 h-32 rounded-full bg-violet-100/30 dark:bg-violet-500/10 blur-3xl pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, y: 14 }}
@@ -52,13 +52,13 @@ const CourseCatalogGraphic = () => {
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-1 mb-0.5">
-              <Sparkles className="w-2.5 h-2.5 text-blue-500" />
-              <span className="text-[8px] font-bold uppercase tracking-[0.12em] text-blue-500">Library</span>
+              <Sparkles className="w-2.5 h-2.5 text-blue-500 dark:text-blue-400" />
+              <span className="text-[8px] font-bold uppercase tracking-[0.12em] text-blue-500 dark:text-blue-400">Library</span>
             </div>
-            <p className="text-[13px] font-bold text-slate-800 leading-tight">Course Catalog</p>
-            <p className="text-[9px] text-slate-400 mt-0.5">AI-curated to your goals & skills</p>
+            <p className="text-[13px] font-bold text-slate-800 dark:text-slate-100 leading-tight">Course Catalog</p>
+            <p className="text-[9px] text-slate-400 dark:text-slate-400 mt-0.5">AI-curated to your goals & skills</p>
           </div>
-          <div className="flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 bg-white text-[8px] text-slate-500 font-semibold shadow-sm">
+          <div className="flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700/70 bg-white dark:bg-navy-850 text-[8px] text-slate-500 dark:text-slate-300 font-semibold shadow-sm">
             <RefreshCw className="w-2.5 h-2.5" />
             Refresh
           </div>
@@ -71,13 +71,13 @@ const CourseCatalogGraphic = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1, duration: 0.4 }}
-            className="w-[86px] shrink-0 bg-white rounded-xl border border-slate-200 shadow-sm p-2.5 flex flex-col gap-1.5"
+            className="w-[86px] shrink-0 bg-white dark:bg-navy-850 rounded-xl border border-slate-200 dark:border-slate-700/60 shadow-sm p-2.5 flex flex-col gap-1.5"
           >
-            <div className="flex items-center gap-1.5 pb-1.5 border-b border-slate-100">
+            <div className="flex items-center gap-1.5 pb-1.5 border-b border-slate-100 dark:border-slate-800">
               <div className="w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-violet-500 flex items-center justify-center shrink-0">
                 <span className="text-[7px] font-bold text-white">K</span>
               </div>
-              <span className="text-[8px] font-bold text-slate-700 leading-tight">Your Profile</span>
+              <span className="text-[8px] font-bold text-slate-700 dark:text-slate-200 leading-tight">Your Profile</span>
             </div>
 
             {[
@@ -86,18 +86,18 @@ const CourseCatalogGraphic = () => {
               { lbl: "DOMAIN", val: "Tech & AI" },
             ].map((r) => (
               <div key={r.lbl}>
-                <p className="text-[6.5px] font-bold tracking-[0.1em] text-slate-400 uppercase mb-0.5">{r.lbl}</p>
-                <span className="text-[7.5px] font-medium text-slate-600 bg-slate-50 border border-slate-100 rounded px-1 py-0.5 inline-block leading-none">
+                <p className="text-[6.5px] font-bold tracking-[0.1em] text-slate-400 dark:text-slate-500 uppercase mb-0.5">{r.lbl}</p>
+                <span className="text-[7.5px] font-medium text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-navy-900 border border-slate-100 dark:border-slate-700/50 rounded px-1 py-0.5 inline-block leading-none">
                   {r.val}
                 </span>
               </div>
             ))}
 
             <div>
-              <p className="text-[6.5px] font-bold tracking-[0.1em] text-slate-400 uppercase mb-1">SKILLS</p>
+              <p className="text-[6.5px] font-bold tracking-[0.1em] text-slate-400 dark:text-slate-500 uppercase mb-1">SKILLS</p>
               <div className="flex flex-wrap gap-0.5">
                 {["JS", "Python", "AWS", "CSS"].map((s) => (
-                  <span key={s} className="text-[6.5px] bg-blue-50 text-blue-600 border border-blue-100 rounded px-1 py-0.5 leading-none">{s}</span>
+                  <span key={s} className="text-[6.5px] bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300 border border-blue-100 dark:border-blue-500/25 rounded px-1 py-0.5 leading-none">{s}</span>
                 ))}
               </div>
             </div>
@@ -112,7 +112,7 @@ const CourseCatalogGraphic = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.18 + i * 0.14, duration: 0.38 }}
-                className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden"
+                className="bg-white dark:bg-navy-850 rounded-xl border border-slate-200 dark:border-slate-700/60 shadow-sm overflow-hidden"
               >
                 <div className={`h-[2.5px] w-full bg-gradient-to-r ${c.accentCls}`} />
                 <div className="p-2.5">
@@ -120,20 +120,20 @@ const CourseCatalogGraphic = () => {
                     <span className={`text-[6.5px] font-bold px-1.5 py-0.5 rounded border leading-none ${c.badgeCls}`}>
                       {c.badge}
                     </span>
-                    <div className="flex items-center gap-0.5 bg-emerald-50 border border-emerald-200 rounded px-1 py-0.5 shrink-0">
-                      <CheckCircle2 className="w-2 h-2 text-emerald-500" />
-                      <span className="text-[6.5px] font-bold text-emerald-600 leading-none">Enrolled</span>
+                    <div className="flex items-center gap-0.5 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/25 rounded px-1 py-0.5 shrink-0">
+                      <CheckCircle2 className="w-2 h-2 text-emerald-500 dark:text-emerald-400" />
+                      <span className="text-[6.5px] font-bold text-emerald-600 dark:text-emerald-300 leading-none">Enrolled</span>
                     </div>
                   </div>
-                  <p className="text-[9px] font-bold text-slate-800 leading-snug mb-0.5">{c.title}</p>
-                  <p className="text-[7.5px] text-slate-400 leading-snug mb-1.5">{c.subtitle}</p>
+                  <p className="text-[9px] font-bold text-slate-800 dark:text-slate-100 leading-snug mb-0.5">{c.title}</p>
+                  <p className="text-[7.5px] text-slate-400 dark:text-slate-400 leading-snug mb-1.5">{c.subtitle}</p>
                   <div className="flex items-center justify-between">
                     <div className="flex flex-wrap gap-0.5">
                       {c.skills.map((s) => (
-                        <span key={s} className="text-[6.5px] bg-slate-100 text-slate-500 rounded px-1 py-0.5 leading-none">{s}</span>
+                        <span key={s} className="text-[6.5px] bg-slate-100 dark:bg-navy-800 text-slate-500 dark:text-slate-300 rounded px-1 py-0.5 leading-none">{s}</span>
                       ))}
                     </div>
-                    <span className="text-[7px] font-bold text-slate-500">Score: {c.score}</span>
+                    <span className="text-[7px] font-bold text-slate-500 dark:text-slate-400">Score: {c.score}</span>
                   </div>
                 </div>
               </motion.div>
@@ -159,7 +159,7 @@ const InterviewTranscriptGraphic = () => {
   ];
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center p-3 md:p-5 bg-[#f8fafc] overflow-hidden">
+    <div className="relative w-full h-full flex items-center justify-center p-3 md:p-5 bg-[#f8fafc] dark:bg-navy-950 overflow-hidden transition-colors duration-200">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className="w-64 h-48 rounded-full bg-indigo-500/6 blur-3xl" />
       </div>
@@ -273,34 +273,34 @@ const QuizResultGraphic = () => {
   ];
 
   const cfg = {
-    correct: { Icon: CheckCircle2, iconCls: "text-emerald-500", bg: "bg-emerald-50", border: "border-emerald-100", label: "Correct", labelCls: "text-emerald-600" },
-    partial: { Icon: AlertCircle, iconCls: "text-amber-500", bg: "bg-amber-50", border: "border-amber-100", label: "Partially correct", labelCls: "text-amber-600" },
-    wrong: { Icon: XCircle, iconCls: "text-rose-500", bg: "bg-rose-50", border: "border-rose-100", label: "Incorrect", labelCls: "text-rose-600" },
+    correct: { Icon: CheckCircle2, iconCls: "text-emerald-500 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-500/10", border: "border-emerald-100 dark:border-emerald-500/25", label: "Correct", labelCls: "text-emerald-600 dark:text-emerald-300" },
+    partial: { Icon: AlertCircle, iconCls: "text-amber-500 dark:text-amber-400", bg: "bg-amber-50 dark:bg-amber-500/10", border: "border-amber-100 dark:border-amber-500/25", label: "Partially correct", labelCls: "text-amber-600 dark:text-amber-300" },
+    wrong: { Icon: XCircle, iconCls: "text-rose-500 dark:text-rose-400", bg: "bg-rose-50 dark:bg-rose-500/10", border: "border-rose-100 dark:border-rose-500/25", label: "Incorrect", labelCls: "text-rose-600 dark:text-rose-300" },
   };
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center bg-white p-3 md:p-5 overflow-hidden">
-      <div className="absolute top-4 left-6 w-36 h-36 rounded-full bg-emerald-50/80 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-4 right-4 w-28 h-28 rounded-full bg-blue-50/60 blur-3xl pointer-events-none" />
+    <div className="relative w-full h-full flex items-center justify-center bg-white dark:bg-navy-950 p-3 md:p-5 overflow-hidden transition-colors duration-200">
+      <div className="absolute top-4 left-6 w-36 h-36 rounded-full bg-emerald-50/80 dark:bg-emerald-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-4 right-4 w-28 h-28 rounded-full bg-blue-50/60 dark:bg-blue-500/10 blur-3xl pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="relative w-full max-w-[290px] bg-white rounded-2xl border border-slate-200 overflow-hidden"
+        className="relative w-full max-w-[290px] bg-white dark:bg-navy-850 rounded-2xl border border-slate-200 dark:border-slate-700/70 overflow-hidden"
         style={{ boxShadow: "0 12px 40px -8px rgba(0,0,0,0.10), 0 0 0 1px rgba(148,163,184,0.15)" }}
       >
         {/* Header */}
-        <div className="px-4 pt-3.5 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div className="px-4 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div>
-            <p className="text-[12px] font-bold text-slate-800">Quiz Result</p>
+            <p className="text-[12px] font-bold text-slate-800 dark:text-slate-100">Quiz Result</p>
             <p className="text-[8px] text-slate-400 mt-0.5">CSS Fundamentals · 4 questions</p>
           </div>
           {/* Score ring */}
           <div className="relative w-10 h-10">
             <svg width="40" height="40" viewBox="0 0 40 40">
-              <circle cx="20" cy="20" r="16" fill="none" stroke="#f1f5f9" strokeWidth="3.5" />
+              <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" className="text-slate-100 dark:text-navy-800" strokeWidth="3.5" />
               <motion.circle
                 cx="20" cy="20" r="16"
                 fill="none"
@@ -322,15 +322,15 @@ const QuizResultGraphic = () => {
               </defs>
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-[9px] font-bold text-slate-800">90%</span>
+              <span className="text-[9px] font-bold text-slate-800 dark:text-slate-100">90%</span>
             </div>
           </div>
         </div>
 
         {/* Score strip */}
-        <div className="px-4 py-2 bg-slate-50/80 border-b border-slate-100 flex items-center gap-1.5">
-          <span className="text-[8.5px] text-slate-500">Score:</span>
-          <span className="text-[10px] font-bold text-emerald-600">90%</span>
+        <div className="px-4 py-2 bg-slate-50/80 dark:bg-navy-900/70 border-b border-slate-100 dark:border-slate-800 flex items-center gap-1.5">
+          <span className="text-[8.5px] text-slate-500 dark:text-slate-400">Score:</span>
+          <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">90%</span>
           <div className="ml-auto flex items-center gap-2">
             {[{ dot: "bg-emerald-400", lbl: "3 correct" }, { dot: "bg-amber-400", lbl: "1 partial" }].map((s) => (
               <div key={s.lbl} className="flex items-center gap-0.5">
@@ -357,12 +357,12 @@ const QuizResultGraphic = () => {
                 <div className="flex items-start gap-1.5">
                   <c.Icon className={`w-3 h-3 mt-0.5 shrink-0 ${c.iconCls}`} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-[8px] font-semibold text-slate-700 leading-snug mb-0.5 truncate">
+                    <p className="text-[8px] font-semibold text-slate-700 dark:text-slate-200 leading-snug mb-0.5 truncate">
                       {i + 1}. {item.q}
                     </p>
                     <div className="flex items-center justify-between gap-1">
                       <span className={`text-[7px] font-semibold ${c.labelCls}`}>{c.label}</span>
-                      <code className="text-[7px] text-slate-500 bg-white/80 border border-slate-100 rounded px-1 py-0.5 font-mono leading-none shrink-0">
+                      <code className="text-[7px] text-slate-500 dark:text-slate-300 bg-white/80 dark:bg-navy-900/90 border border-slate-100 dark:border-slate-700/60 rounded px-1 py-0.5 font-mono leading-none shrink-0">
                         {item.ans}
                       </code>
                     </div>
@@ -541,7 +541,7 @@ const TextCell = ({ index, title, description, isDark = false, children, classNa
     className={`relative flex flex-col justify-center p-6 md:p-10 lg:p-14 overflow-hidden
       ${isDark
         ? "bg-gradient-to-br from-blue-600 via-blue-700 to-violet-700"
-        : "bg-white border border-slate-200"
+        : "bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800/80"
       } ${className}`}
   >
     {isDark && (
@@ -552,17 +552,17 @@ const TextCell = ({ index, title, description, isDark = false, children, classNa
     )}
 
     {index && (
-      <span className={`text-[11px] font-medium tracking-[0.2em] uppercase mb-4 block ${isDark ? "text-white/50" : "text-blue-600/80"}`}>
+      <span className={`text-[11px] font-medium tracking-[0.2em] uppercase mb-4 block ${isDark ? "text-white/50" : "text-blue-600/80 dark:text-blue-400"}`}>
         {index}
       </span>
     )}
     {title && (
-      <h3 className={`text-2xl lg:text-3xl font-medium tracking-tight mb-4 leading-snug ${isDark ? "text-white" : "text-slate-800"}`}>
+      <h3 className={`text-2xl lg:text-3xl font-medium tracking-tight mb-4 leading-snug ${isDark ? "text-white" : "text-slate-800 dark:text-slate-100"}`}>
         {title}
       </h3>
     )}
     {description && (
-      <p className={`text-[15px] font-light leading-relaxed max-w-sm ${isDark ? "text-blue-100/80" : "text-slate-500"}`}>
+      <p className={`text-[15px] font-light leading-relaxed max-w-sm ${isDark ? "text-blue-100/80" : "text-slate-500 dark:text-slate-400"}`}>
         {description}
       </p>
     )}
@@ -576,7 +576,7 @@ const GraphicCell = ({ children, className = "" }) => (
     whileInView={{ opacity: 1 }}
     viewport={{ once: true }}
     transition={{ duration: 0.6 }}
-    className={`relative border border-slate-200 overflow-hidden min-h-[350px] lg:min-h-0 lg:h-[500px] ${className}`}
+    className={`relative border border-slate-200 dark:border-slate-800/80 overflow-hidden min-h-[350px] lg:min-h-0 lg:h-[500px] ${className}`}
   >
     {children}
   </motion.div>
@@ -600,7 +600,7 @@ const GraphicCell = ({ children, className = "" }) => (
 //   [05 Strict Integrity — text + inline proctoring widget]
 // ─────────────────────────────────────────────────────────────────────────────
 const Features = () => (
-  <section className="bg-white pt-24 pb-0 overflow-hidden border-t border-slate-100">
+  <section className="bg-white dark:bg-navy-950 pt-24 pb-0 overflow-hidden border-t border-slate-100 dark:border-slate-800/80 transition-colors duration-200">
 
     {/* Section header */}
     <div className="max-w-6xl mx-auto px-6 lg:px-12 mb-16">
@@ -611,13 +611,13 @@ const Features = () => (
         transition={{ duration: 0.48 }}
         className="text-center flex flex-col items-center"
       >
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-blue-600/80 mb-4">
+        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-blue-600/80 dark:text-blue-400 mb-4">
           Platform Capabilities
         </p>
-        <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-slate-800 leading-tight">
+        <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-slate-800 dark:text-slate-100 leading-tight">
           Built for AI-driven career readiness.
         </h2>
-        <p className="mt-5 text-[17px] font-light text-slate-500 max-w-2xl leading-relaxed">
+        <p className="mt-5 text-[17px] font-light text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
           A structured system that assesses skills, accelerates learning, simulates interviews,
           and surfaces real hiring readiness signals.
         </p>
@@ -625,10 +625,10 @@ const Features = () => (
     </div>
 
     {/* ── BENTO GRID ── */}
-    <div className="border-t border-slate-200">
+    <div className="border-t border-slate-200 dark:border-slate-800/80">
 
       {/* ── ROW 1 ── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-slate-200">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-slate-200 dark:border-slate-800/80">
         <TextCell
           index="01"
           title="Personalized Course Path"
@@ -643,28 +643,28 @@ const Features = () => (
           title="AI Career Assessment"
           description="Students complete structured assessments and video interviews. Our AI analyzes technical depth, communication clarity, and behavioral signals."
           isDark
-          className="min-h-[350px] lg:min-h-0 lg:h-[500px] lg:border-l lg:border-r border-slate-200"
+          className="min-h-[350px] lg:min-h-0 lg:h-[500px] lg:border-l lg:border-r border-slate-200 dark:border-slate-800/80"
         />
         <TextCell
           index="03"
           title="Adaptive Interview Engine"
           description="Mock interviews dynamically adjust based on performance. Questions evolve in real-time to match proficiency and domain focus."
-          className="min-h-[350px] lg:min-h-0 lg:h-[500px] lg:border-r border-slate-200"
+          className="min-h-[350px] lg:min-h-0 lg:h-[500px] lg:border-r border-slate-200 dark:border-slate-800/80"
         />
       </div>
 
       {/* ── ROW 2 ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
-        <GraphicCell className="lg:border-r border-slate-200">
+        <GraphicCell className="lg:border-r border-slate-200 dark:border-slate-800/80">
           <InterviewTranscriptGraphic />
         </GraphicCell>
         <TextCell
           index="04"
           title="Transcript & Quiz Automation"
           description="Video lessons are automatically transcribed, summarized, and converted into AI-generated quizzes — with instant graded feedback."
-          className="min-h-[350px] lg:min-h-0 lg:h-[500px] lg:border-r border-slate-200"
+          className="min-h-[350px] lg:min-h-0 lg:h-[500px] lg:border-r border-slate-200 dark:border-slate-800/80"
         />
-        <GraphicCell className="lg:border-r border-slate-200">
+        <GraphicCell className="lg:border-r border-slate-200 dark:border-slate-800/80">
           <QuizResultGraphic />
         </GraphicCell>
         <TextCell
